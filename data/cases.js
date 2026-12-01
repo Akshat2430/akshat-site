@@ -1,4 +1,6 @@
 // featured: card shows in the homepage "Selected work" list.
+// category: Strategy | Systems | Scale (the Work page buckets, in that order).
+// Every entry ends with a trailing comma, so appending a case can't break the file.
 // highlight: card gets the star + emphasis treatment on the work page (one per bucket).
 const allCases = [
   {
@@ -7,7 +9,7 @@ const allCases = [
     updated: "2026-09-24",
     question: "How do you sell to customers who think they don't need you?",
     subtitle: "Limited penetration → 115% YoY growth",
-    category: "Entering",
+    category: "Strategy",
     client: "Novo Nordisk",
     context: "India",
     featured: false,
@@ -99,10 +101,11 @@ const allCases = [
     updated: "2026-09-24",
     question: "How do you enter the world's most complex healthcare market?",
     subtitle: "Vast market → 5 target states, 7 channels, first 100 customers",
-    category: "Entering",
+    category: "Strategy",
     client: "AI startup",
     context: "Singapore",
-    featured: false,
+    featured: true,
+    homeTag: "Strategy",
     highlight: true,
     problem: "A Singapore-based AI startup had developed birth defect screening technology with real potential in India. What they didn't have was a strategy for entering a market of 1.4 billion people, wildly different healthcare systems, and complex regulatory landscapes. The conventional advice (target major metros, build brand awareness, scale gradually) would have burned their runway chasing the wrong customers.",
     what_i_did: "Built a market entry strategy from scratch using PCPNDT Act registration data as an unconventional TAM proxy. Developed a multi-factor scoring model across healthcare infrastructure and market readiness indicators to identify 5 priority states. Mapped 7 distinct acquisition channels and built a detailed database of the first 100 target customers: not just names, but decision-maker contacts, AI readiness scores, and warm introduction pathways.",
@@ -123,11 +126,10 @@ const allCases = [
     updated: "2026-09-24",
     question: "How do you find patterns across 7000 people in 7 countries?",
     subtitle: "Fragmented research → one global consumer framework",
-    category: "Finding",
+    category: "Systems",
     client: "Novo Nordisk",
     context: "Denmark",
     featured: false,
-    highlight: true,
     problem: "Novo Nordisk's obesity care business was growing rapidly but had a fundamental problem: no unified understanding of who they were serving. Research was scattered across markets, built on different methodologies that made cross-market comparison impossible. Regional teams were operating on local assumptions. Without a consistent consumer view, the global brand strategy would be built on bias rather than truth.",
     what_i_did: "Designed and executed a global consumer segmentation from scratch. Facilitated cross-market stakeholder alignment to separate universal constructs from genuine local variation. Led cluster analysis that identified 4 universal segments across all markets. Built an interactive dashboard giving global and regional teams a common consumer language for the first time.",
     outcomes: [
@@ -195,7 +197,7 @@ const allCases = [
     updated: "2026-09-24",
     question: "How do you build an AI pilot that actually works?",
     subtitle: "10% time reduction, new team formation",
-    category: "Building",
+    category: "Scale",
     client: "Novo Nordisk",
     context: "Denmark",
     featured: false,
@@ -266,12 +268,12 @@ const allCases = [
     updated: "2026-09-24",
     question: "How do you roll out Generative AI across 30+ countries?",
     subtitle: "A licence everyone has → a tool the majority actually use",
-    category: "Building",
+    category: "Scale",
     client: "Clinton Health Access Initiative",
     context: "USA",
     featured: true,
     highlight: true,
-    homeTag: "Adoption",
+    homeTag: "Scale",
     problem: "CHAI bought access to generative AI tools for teams in 30+ countries. That decision took an afternoon. Getting people to use them was the real problem: thousands of staff, each in a different healthcare system, each starting from a different level of technical comfort, each choosing every day whether to open the tool or fall back on the way they already knew. Some workflows touched sensitive health data, which raised the stakes for anyone trying it for the first time. The brief read like a software rollout. The work was behaviour change at organisational scale.",
     what_i_did: "Ran it in stages instead of one launch. Progressive pilots to find which use cases actually stuck. Internal resources and training so people had a low-stakes way in. Governance for the things that matter, sensitive data especially, so a first-timer could use AI without worrying they'd break something. That took the organisation from a handful of early adopters to the majority of staff. The question has since shifted from 'is anyone using this' to 'what are the best users doing,' surfacing those use cases and scaling them across teams. Part-time engagement with CHAI's US HQ, ongoing.",
     outcomes: [
@@ -291,7 +293,7 @@ const allCases = [
     updated: "2026-09-24",
     question: "How do you shape a market for AI-assisted ultrasound?",
     subtitle: "Niche idea → program design, donor narrative, and playbook",
-    category: "Finding",
+    category: "Strategy",
     client: "Clinton Health Access Initiative",
     context: "USA",
     featured: false,
@@ -336,11 +338,12 @@ const allCases = [
     updated: "2026-09-24",
     question: "How do you build a CEO an AI workforce that actually holds?",
     subtitle: "Hundred small extractions → one dedicated agent each",
-    category: "Building",
+    category: "Systems",
     client: "$2.6B public tech company",
     context: "USA",
     featured: true,
-    homeTag: "Agent build",
+    highlight: true,
+    homeTag: "Systems",
     problem: "A public company CEO's time wasn't disappearing into big decisions. It was leaking into the hundred small extractions that come before one: dig through this report, summarise that call, draft the first pass of everything. A single assistant trying to cover all of that just becomes one more thing to manage.",
     what_i_did: "Mapped where the hours actually went, not where he assumed they went. Built one agent per job (research, synthesis, meeting prep, drafting), each wired directly into the tools he already used. The requirement: the system had to run without hand-holding through a day that changes every 20 minutes. Now expanding the same architecture company-wide.",
     outcomes: [
@@ -359,11 +362,10 @@ const allCases = [
     updated: "2026-09-24",
     question: "How do you define a brand for millions of people across 15 countries?",
     subtitle: "Double-digit global preference boost",
-    category: "Building",
+    category: "Strategy",
     client: "Novo Nordisk",
     context: "Denmark",
-    featured: true,
-    homeTag: "Brand & GTM",
+    featured: false,
     problem: "Novo Nordisk needed brand positioning that worked for millions of people across 15+ countries with different healthcare systems, cultural attitudes, and regulatory environments. GLP-1 market had evolved from niche specialty to consumer-influenced phenomenon. The brand needed to succeed in both clinical credibility with healthcare providers and consumer appeal with patients...simultaneously, globally.",
     what_i_did: "Served on the core team developing global brand strategy for Novo Nordisk's leading obesity medication. Structured analysis across three lines of inquiry: market dynamics, consumer psychology, and clinical differentiation. Translated the 7000-person segmentation research into actionable positioning inputs. Developed the positioning framework balancing emotional and functional benefits, tested across stakeholder groups, built for global consistency with local flexibility.",
     outcomes: [
@@ -383,7 +385,7 @@ const allCases = [
     updated: "2026-09-24",
     question: "How do you turn a thousand updates into one brief a team actually reads?",
     subtitle: "Thousand daily updates → one standing brief for a 10-person team",
-    category: "Finding",
+    category: "Systems",
     client: "Foodtech PE firm",
     context: "USA",
     featured: false,
@@ -397,7 +399,53 @@ const allCases = [
       "Cutting volume mattered more than speeding delivery up.",
       "The actual work was editorial judgement: deciding what didn't need to reach anyone."
     ]
-  }
+  },
+  {
+    slug: "ai-roadmap-that-pays-back",
+    published: "2026-12-01",
+    updated: "2026-12-01",
+    question: "How do you turn AI wish lists into ROI?",
+    subtitle: "6 wish lists → 29 use cases, each tied to revenue or cost",
+    category: "Strategy",
+    client: "Large enterprise",
+    context: "Southeast Asia",
+    featured: false,
+    problem: "A large enterprise wanted a fast answer to where AI would pay off. Business units came with their own wishes. Each list made sense on its own. Put together, they overlapped, competed for the same budget, and none of them said what the return would be.",
+    what_i_did: "Started with the outside view: where AI is already paying off in the sector and where it is still mostly slides. Ran on-site workshops with all business units. Then built the business case: every use case tied to a revenue or cost lever, with build and run costs, go-live timing, a three- and five-year value view. Added what keeps it honest after the workshop: a scoring model, risk framework where every tier has a named approver, and an operating model that says who owns what. Closed by picking the first process to redesign end to end, with its own value and ROI case.",
+    outcomes: [
+      { number: "29", label: "use cases sized by revenue or cost lever" },
+      { number: "3 & 5 yr", label: "value case" },
+      { number: "30", label: "working days, kickoff to final roadmap" }
+    ],
+    learnings: [
+      "Adoption costs as much as the build. The recommendation was at least $1 of change (training, process redesign) for every $1 spent building.",
+      "Every use case had to name its lever: revenue or cost. Exciting isn't a lever.",
+      "We parked one promising use case because it had no baseline numbers. You can't prove ROI against nothing."
+    ]
+  },
+  {
+    slug: "youtube-channel-to-media-tech-business",
+    published: "2026-12-01",
+    updated: "2026-12-01",
+    question: "How do you build a media-tech business?",
+    subtitle: "1M+ → nearly 2M subscribers, on a data and AI stack the team runs",
+    category: "Systems",
+    client: "Creator-led media business",
+    context: "United States",
+    featured: false,
+    problem: "The channel had gone from tens of thousands to over a million subscribers in months. Growth wasn't the problem. Repeating it was. Which idea to make, which title and thumbnail to ship, where viewers drop off and what they watch next: all of it ran on instinct and one or two people's memory, with hundreds of past wins sitting in screenshots nobody could search.",
+    what_i_did: "Came in as the founder's Chief Strategy and AI Officer (their name for the role) and turned the channel's decisions into systems. Built the data layer first: past tests, analytics exports and transcripts in one place. Then the tools on top of it: a forecast for every new upload, a weekly early warning, a list of older videos worth a new title or thumbnail, a scorecard for each upload's team review, a competitor radar, and AI assistants the team uses to check hooks and audience fit. The packaging checklist rewrites itself every day from the newest tests. Everything runs on a schedule, without anyone maintaining it.",
+    outcomes: [
+      { number: "1M+ → ~2M", label: "subscribers over the engagement" },
+      { number: "10+", label: "live tools and AI assistants built for the team" },
+      { number: "407", label: "past tests turned into rules that update daily" }
+    ],
+    learnings: [
+      "Growth wasn't the problem; repeating it was. The job was to find the decision behind every number.",
+      "Documents are static. Agent loops that keep themselves current.",
+      "Turning screenshots into rows was the unglamorous step everything else depends on."
+    ]
+  },
 ];
 
 // Archived cases stay here for reference but are hidden everywhere: build, listings, browser fallbacks.

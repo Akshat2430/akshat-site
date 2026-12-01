@@ -173,9 +173,9 @@ nav {
 .tag-Translator { background: var(--tag-trans-bg); color: var(--tag-trans-text); }
 .tag-Builder { background: var(--tag-build-bg); color: var(--tag-build-text); }
 .tag-Orchestrator { background: var(--tag-orch-bg); color: var(--tag-orch-text); }
-.tag-Entering { background: var(--tag-nav-bg); color: var(--tag-nav-text); }
-.tag-Finding { background: var(--tag-trans-bg); color: var(--tag-trans-text); }
-.tag-Building { background: var(--tag-build-bg); color: var(--tag-build-text); }
+.tag-Strategy { background: #F3E1BC; color: #6F480B; }
+.tag-Systems { background: #DDE5DA; color: #1F3A2B; }
+.tag-Scale { background: #1F3A2B; color: #DDE5DA; }
 
 /* ---- BUTTONS ---- */
 .btn {
