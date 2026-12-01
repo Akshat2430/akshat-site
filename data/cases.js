@@ -442,7 +442,7 @@ const allCases = [
     ],
     learnings: [
       "Growth wasn't the problem; repeating it was. The job was to find the decision behind every number.",
-      "Documents are static. Agent loops that keep themselves current.",
+      "Documents are static. Agent loops keep themselves current.",
       "Turning screenshots into rows was the unglamorous step everything else depends on."
     ]
   },
