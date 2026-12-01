@@ -4,12 +4,13 @@
 
 ## Work with me
 - [Working with Akshat](https://akshatkharbanda.com/operator): what the work is and how to start
-- [Case studies](https://akshatkharbanda.com/work): 9 projects across new markets, research, and building systems
+- [Case studies](https://akshatkharbanda.com/work): 11 projects across strategy, systems and scale
 - [AI Scorecard](https://akshatkharbanda.com/tools/adoption-scorecard): three questions that show where your AI work is stuck, with one move for this week
 
 ## Selected case studies
 - [Scaling AI across 30 countries](https://akshatkharbanda.com/work/scale-ai-across-30-countries)
 - [Building a CEO an AI workforce](https://akshatkharbanda.com/work/build-a-ceo-an-ai-workforce)
+- [Turning a YouTube channel into a media-tech business](https://akshatkharbanda.com/work/build-a-media-tech-business)
 - [Entering the world's most complex healthcare market](https://akshatkharbanda.com/work/enter-worlds-most-complex-healthcare-market)
 - [Patterns from 7,000 people in 7 countries](https://akshatkharbanda.com/work/patterns-7000-people-7-countries)
 
