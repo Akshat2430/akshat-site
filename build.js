@@ -242,7 +242,9 @@ function renderArtefact(slug) {
 }
 
 function renderFeaturedCards() {
-  const rows = cases.filter(c => c.featured).map(c => `
+  // Featured rows follow the bucket order (Strategy, Systems, Scale).
+  const order = ['Strategy', 'Systems', 'Scale'];
+  const rows = cases.filter(c => c.featured).sort((a, z) => order.indexOf(a.category) - order.indexOf(z.category)).map(c => `
         <a href="work/${c.slug}" class="work-row">
           <span class="tag tag-${c.category}">${c.homeTag || c.category}</span>
           <div class="work-row-body">
@@ -270,9 +272,9 @@ function buildIndex() {
 /* ------------------------------------------------------- work page buckets */
 
 const bucketMeta = [
-  { key: 'Entering', title: 'Entering new markets', blurb: 'Category creation, first-mover GTM, and strategy for spaces with no precedent.' },
-  { key: 'Finding', title: 'Finding signal in noise', blurb: 'Cross-cultural research, consumer insight, and competitive intelligence.' },
-  { key: 'Building', title: "Building what didn't exist", blurb: 'Frameworks, pilots, capabilities, and systems built from scratch.' }
+  { key: 'Strategy', title: 'Strategy', blurb: "Picking the few bets that matter: where to play and how to win." },
+  { key: 'Systems', title: 'Systems', blurb: "Building the first version with AI, so growth compounds." },
+  { key: 'Scale', title: 'Scale', blurb: "Staying until the 3-person experiment becomes the 300-person operating reality." }
 ];
 
 function caseCard(c) {
