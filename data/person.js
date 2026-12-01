@@ -13,7 +13,7 @@ const person = {
   "url": `${SITE}/`,
   "image": `${SITE}/public/images/akshat-avatar.jpg`,
   "jobTitle": "Independent Strategist | 0→1 Strategy & Operations",
-  "description": "Akshat Kharbanda (The Business Backpacker). I build the system behind ambitious business bets, from market shaping and product strategy to AI systems and adoption.",
+  "description": "Akshat Kharbanda (The Business Backpacker). Independent strategist who helps teams pick the few bets that matter, build the first version of the system with AI, and stay until people actually use it. Then he hands it over.",
   "knowsAbout": [
     "0→1 strategy",
     "Go-to-market strategy",

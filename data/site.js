@@ -52,8 +52,8 @@ const site = {
   capacity: {
     perQuarter: 3,
     open: 1,
-    quarterLabel: 'Q4 2026',
-    validUntil: '2026-12-31'
+    quarterLabel: 'Q1 2027',
+    validUntil: '2027-03-31'
   },
 
   // Operator "Bets I got wrong". Real stories only, 2-3 max. An empty array

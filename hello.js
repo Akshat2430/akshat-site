@@ -7,7 +7,7 @@
     'The best marketer among engineers built this.\n' +
     '(The best engineer among marketers debugged it.)\n' +
     "If you're reading this, we should probably talk: workwithakshatkharbanda@gmail.com",
-    'font: 600 16px/1.6 Georgia, serif; color: #B5542A;',
+    'font: 600 16px/1.6 Georgia, serif; color: #E0A43C;',
     'font: 13px/1.6 system-ui, sans-serif; color: inherit;'
   );
 })();

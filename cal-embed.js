@@ -26,7 +26,7 @@
       const ns = calLink.split('/').pop();
       if (!initialisedNs[ns]) {
         window.Cal('init', ns, { origin: 'https://cal.com' });
-        window.Cal.ns[ns]('ui', { hideEventTypeDetails: false, layout: 'month_view' });
+        window.Cal.ns[ns]('ui', { hideEventTypeDetails: false, layout: 'month_view', theme: 'light', cssVarsPerTheme: { light: { 'cal-brand': '#1F3A2B', 'cal-brand-text': '#DDE5DA' } } });
         window.Cal.ns[ns]('on', {
           action: 'bookingSuccessful',
           callback: function () {

@@ -46,3 +46,22 @@ Behavioural-science pass: one primary CTA sitewide ("Bring me the gap ↗"), one
 - **Honest scarcity:** the capacity line only renders when all values are set and before `validUntil`; after that the build hides it and warns.
 - **Analytics events:** `cta_click {cta, section}` (hero, nav), `doodle_click {state, step}`, `consultation_click {source:'operator_contact'}` (Cal), `tool_entry_click {source:'operator_hero'|'operator_scorecard'|'not_found', tool}`, `mailto_click {location:'operator_contact'}`, `obsession_reroll`, `not_found {path}`. Note the existing `tool_entry_click {source:'chooser', tool:'operator'|'creator'}` is the homepage fork, not a tool.
 - `404.html` uses absolute asset paths because Vercel serves it at any depth. `hello.js` (console note) loads on every page, tools and generated case pages included.
+
+## Brand green (Dec 2026, branch `brand-green`)
+Recoloured to match the LinkedIn banners. Spec colours: racing green `#1F3A2B` (background), marigold `#E0A43C` (accent), pale green `#DDE5DA` (text and illustrations). Fonts unchanged (DM Serif Display / DM Sans / Caveat).
+
+- **Hybrid model.** Reading surfaces stay light (`#EEF2EA`, racing-green ink). Green bands: nav, footer, the hero on home/operator/creator (full-bleed via `box-shadow` + `clip-path`, no overflow), `.cta-block`, `.diagnostic-feature`.
+- **Token flip, not per-component colours.** `styles.css` defines the light tokens on `:root, .light-scope` and redefines the same tokens on the green selectors. Anything built on `--text-*`, `--accent`, `--border*`, `--surface` flips automatically. Add `.green-scope` or `.light-scope` to a new element rather than hardcoding colours.
+- **Marigold contrast.** Marigold on light is 1.7:1, so on light surfaces `--accent` is ochre `#8A5A0E` (small text) and `--accent-display` is `#A06A14` (24px+ only). Marigold proper is for green bands, buttons (`--marigold` fill, green text, 5.6:1) and decorative strokes. `--green`, `--marigold`, `--pale` are always the raw brand values.
+- SVGs: `field-marks.svg#coffee` mirrors the banner (marigold disc, pale glass, green linework; steam/dashes use `currentColor`). `page-doodles.svg` uses `#C98A1E` accents. Tools carry their own token blocks; Cal embed brand colour is set in `cal-embed.js`.
+- Checked: text-contrast scan over 15 pages (index, operator, creator, work, about, content, writing, speaking, sidequests, resources, method, 404, a case page, both tools) with zero first-party failures; mobile menu and 390px layouts reviewed.
+
+## Pruning and scorecard (Dec 2026, same branch)
+Driven by Vercel Analytics (5 Oct to 1 Dec 2026, ~360 visitors).
+
+- **Pages removed:** Method, Writing, Content, Speaking, Side Quests, Resources, First-agent picker. Each has a permanent redirect in `vercel.json` (Method/Resources/picker → `/operator`, Writing/Content/Speaking → `/creator`, Side Quests → `/about`), with and without `.html`.
+- **Merged content:** Creator now holds all six talks (real links), the three featured articles plus a "More bylines and press" list, and the upGrad series line. About holds "Picked up along the way" (credentials, builds, given back, taught) and a "Bring me the gap ↗" button after the intro.
+- **Archived cases:** 8 cases carry `archived: true` in `data/cases.js`. `cases.js` exports only non-archived cases, so build, listings, sitemap and browser fallbacks all skip them; their URLs redirect to `/work`. Un-archive by deleting the flag and rebuilding.
+- **Nav:** operator zone is Work · About · Bring me the gap ↗ (footer: Writing & speaking). Creator zone is About · Let's talk (footer: Working with me).
+- **Mobile homepage (≤700px):** pure-CSS reorder. `.chooser-intro`, `.chooser-hero-row` and its inner div become `display: contents`; `.chooser-wrap` is a one-column grid; a `::before` paints the green band behind rows 1 to 3 (label, headline, note); the doors are row 4; obsession and coffee art follow on light tokens. Every item must have `grid-column: 1` or the band pushes it into an implicit column.
+- **AI Scorecard (`tools/adoption-scorecard`):** now 3 questions, one option per situation (ideas / head / pilot). Majority wins; a three-way split goes to question 1. Events: `tool_start`, `tool_answer {q, step, situation}`, `tool_complete {situation}`, `consultation_click {source:'scorecard_result', situation}`, all with `version:'3q'`.

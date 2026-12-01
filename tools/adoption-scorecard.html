@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Adoption Scorecard · Akshat Kharbanda</title>
-<meta name="description" content="Ten questions, two minutes. Get a named pattern for your AI rollout, your two weakest spots, and what unused seats are quietly costing you." />
+<title>AI Scorecard: where is your AI work stuck? · Akshat Kharbanda</title>
+<meta name="description" content="Three questions, under a minute. Find out whether your AI work is stuck on too many ideas, in one person's head, or in a pilot that never spread, and get one move for this week." />
 <meta name="author" content="Akshat Kharbanda" />
 <link rel="canonical" href="https://akshatkharbanda.com/tools/adoption-scorecard" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="AI Adoption Scorecard · Akshat Kharbanda" />
-<meta property="og:description" content="You bought the AI seats. Will your team actually use them? Ten questions, two minutes, a named pattern for your rollout." />
+<meta property="og:title" content="AI Scorecard: where is your AI work stuck? · Akshat Kharbanda" />
+<meta property="og:description" content="Three questions, under a minute. Find out whether your AI work is stuck on too many ideas, in one person's head, or in a pilot that never spread, and get one move for this week." />
 <meta property="og:url" content="https://akshatkharbanda.com/tools/adoption-scorecard" />
 <meta property="og:image" content="https://akshatkharbanda.com/public/images/og-image.jpeg" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="AI Adoption Scorecard · Akshat Kharbanda" />
-<meta name="twitter:description" content="Ten questions, two minutes. Get a named pattern for your AI rollout." />
+<meta name="twitter:title" content="AI Scorecard: where is your AI work stuck? · Akshat Kharbanda" />
+<meta name="twitter:description" content="Three questions, under a minute. Find out whether your AI work is stuck on too many ideas, in one person's head, or in a pilot that never spread, and get one move for this week." />
 <meta name="twitter:image" content="https://akshatkharbanda.com/public/images/og-image.jpeg" />
 <link rel="icon" type="image/jpeg" href="/public/images/akshat-avatar.jpg" />
 <link rel="apple-touch-icon" href="/public/images/akshat-avatar.jpg" />
@@ -23,18 +23,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
   :root{
-    --cream:#f8f3e9;
-    --card:#FCFAF4;
-    --ink:#35251f;
-    --body:#66544a;
-    --muted:#756254;
-    --clay:#a74320;
-    --clay-dark:#9E3B22;
-    --teal:#3F7A6B;
-    --line:#E0D6C2;
-    --wash:#F1E7D6;
-    --teal-wash:#E9F0EC;
-    --teal-soft:#CBDED5;
+    --cream:#EEF2EA;
+    --card:#F7F9F4;
+    --ink:#1F3A2B;
+    --body:#4A5E51;
+    --muted:#56685B;
+    --clay:#8A5A0E;
+    --clay-dark:#6F480B;
+    --teal:#35604A;
+    --line:#C9D4C5;
+    --wash:#F3E1BC;
+    --teal-wash:#E3EADF;
+    --teal-soft:#C9D4C5;
     --serif:'Newsreader',Georgia,'Times New Roman',serif;
     --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
     --mono:'IBM Plex Mono',ui-monospace,monospace;
@@ -96,8 +96,8 @@
 
   .nav{display:flex;justify-content:space-between;align-items:center;margin-top:26px}
   .btn{font:inherit;font-weight:600;cursor:pointer;border-radius:9px;padding:13px 22px;border:1px solid transparent}
-  .btn-primary{background:var(--clay);color:#fff}
-  .btn-primary:hover{background:var(--clay-dark)}
+  .btn-primary{background:#E0A43C;color:#1F3A2B;font-weight:600}
+  .btn-primary:hover{background:#EBB65A}
   .btn-ghost{background:transparent;color:var(--muted);padding-left:0}
   .btn-ghost:hover{color:var(--ink)}
   .btn-line{background:var(--card);color:var(--ink);border-color:var(--line)}
@@ -141,10 +141,14 @@
 
 :focus-visible { outline:2px solid var(--clay); outline-offset:4px; }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
-::selection { background: var(--clay); color: #fff9f0; }
+::selection { background: #E0A43C; color: #1F3A2B; }
+.situation-move{border-left:3px solid #E0A43C;background:var(--card);padding:16px 18px;margin:18px 0}
+.situation-move span{display:block;font-family:var(--sans);text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:600;color:var(--teal);margin-bottom:6px}
+.next .btn{text-decoration:none}
+.situation-what{font-family:var(--serif);font-size:22px;line-height:1.3;color:var(--ink);margin:22px 0 4px}
 </style>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "WebApplication", "name": "AI Adoption Scorecard", "url": "https://akshatkharbanda.com/tools/adoption-scorecard", "description": "Ten questions, two minutes. Get a named pattern for your AI rollout, your two weakest spots, and what unused seats are quietly costing you.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "creator": {"@type": "Person", "@id": "https://akshatkharbanda.com/#person", "name": "Akshat Kharbanda"}}
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "AI Scorecard", "url": "https://akshatkharbanda.com/tools/adoption-scorecard", "description": "Three questions, under a minute. Find out whether your AI work is stuck on too many ideas, in one person’s head, or in a pilot that never spread, and get one move for this week.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "creator": {"@type": "Person", "@id": "https://akshatkharbanda.com/#person", "name": "Akshat Kharbanda"}}
 </script>
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -154,7 +158,7 @@
 </head>
 <body>
 <main class="wrap">
-  <div class="brand"><span class="kick">AI Adoption Scorecard</span><a class="by" href="/operator" style="text-decoration:none">The Business Backpacker</a></div>
+  <div class="brand"><span class="kick">AI Scorecard</span><a class="by" href="/operator" style="text-decoration:none">The Business Backpacker</a></div>
 
   <div id="progress" style="display:none">
     <div class="top"><span class="count" id="count"></span></div>
@@ -164,11 +168,11 @@
   <!-- INTRO -->
   <section class="screen on" id="intro">
     <div style="height:26px"></div>
-    <h1>You bought the AI seats. Will your team <em>actually</em> use them?</h1>
-    <p class="lede">Ten questions, about two minutes. It scores the part that decides adoption, i.e. whether people change how they work with AI.</p>
+    <h1>Where is your AI work <em>actually</em> stuck?</h1>
+    <p class="lede">Three questions, under a minute. Most stuck AI work is stuck in one of three places: too many ideas, one person's head, or a pilot that never became a playbook. This tells you which.</p>
     <ul class="meta">
       <li>No email needed to see your result.</li>
-      <li>You'll get a named pattern, your two weakest spots, and what a stalled rollout is costing you.</li>
+      <li>You'll get the situation you're in, what I'd do about it, and one move for this week.</li>
     </ul>
     <div class="nav" style="justify-content:flex-start">
       <button class="btn btn-primary" onclick="start()">Start the scorecard &rarr;</button>
@@ -180,7 +184,6 @@
     <div class="q-num" id="qnum"></div>
     <h2 class="q" id="qtext"></h2>
     <div class="opts" id="opts"></div>
-    <div id="extra"></div>
     <div class="nav">
       <button class="btn btn-ghost" id="back" onclick="back()">Back</button>
       <button class="btn btn-primary" id="next" onclick="next()" disabled>Next</button>
@@ -192,161 +195,61 @@
 </main>
 
 <script>
-/* ---------- content ---------- */
+/* Three situations, one per option in every question:
+   ideas = too many ideas (pick), head = lives in one person's head (build),
+   pilot = the pilot never became a playbook (stay). */
 const Q = [
-  { id:'leadership', driver:true, dim:'Leadership',
-    text:'When did you last see a specific senior leader show something they personally made with AI? Not talk about it. Show their own output.',
+  { id:'stuck', text:'Where is AI work stuck in your team right now?',
     opts:[
-      {t:'This week', p:3},
-      {t:'This month', p:2},
-      {t:"I can't recall one", p:1},
-      {t:"They talk about it constantly, but I've never seen anything they made", p:0},
+      {t:"We have a long list of ideas and haven't committed to any", s:'ideas'},
+      {t:'One or two people do clever things nobody else can repeat', s:'head'},
+      {t:'We ran a pilot that worked, and it never spread', s:'pilot'},
     ]},
-  { id:'felt', driver:false,
-    text:'Which of these is closest to the truth about your team and AI right now?',
+  { id:'leaves', text:'If your most AI-fluent person left tomorrow, what would you lose?',
     opts:[
-      {t:'Most have access, most never open it', p:0, pat:'shelfware'},
-      {t:'A few get enormous value, everyone else has drifted off', p:1, pat:'island'},
-      {t:'Lots of people poke at it, but nothing has changed how the work gets done', p:1, pat:'wideshallow'},
-      {t:'People would use it more, but they worry about looking replaceable or breaking some rule', p:1, pat:'fearfrozen'},
-      {t:"It's part of how we work now", p:3, pat:'holding'},
+      {t:"Not much. We haven't built anything that depends on them yet", s:'ideas'},
+      {t:'The workflows only they know how to run', s:'head'},
+      {t:"The momentum. They're the one keeping the pilot alive", s:'pilot'},
     ]},
-  { id:'firstwin', driver:true, dim:'First win',
-    text:'Take the last person who got access. How long until they used AI to do something real in their job?',
+  { id:'win', text:'What would make next quarter a win?',
     opts:[
-      {t:'Same day', p:3},
-      {t:'Within two weeks', p:2},
-      {t:"No idea, we don't track that", p:1},
-      {t:"They still haven't, or we don't onboard anyone to it", p:0},
+      {t:'Agreeing on the two or three bets that matter, and dropping the rest', s:'ideas'},
+      {t:"Getting the process out of someone's head and into a system the team can run", s:'head'},
+      {t:'The people it was built for using it without being chased', s:'pilot'},
     ]},
-  { id:'safety', driver:true, dim:'Safety',
-    text:'Someone finishes in an hour what used to take a day. What do they most likely do?',
-    opts:[
-      {t:"Tell everyone, it's a win", p:3},
-      {t:"Depends who's asking", p:2},
-      {t:'Quietly pocket the saved time', p:1},
-      {t:'Say nothing to anyone', p:0},
-    ]},
-  { id:'champions', driver:true, dim:'Champions',
-    text:'Your most capable AI users. Is helping others written into their job, with hours protected for it?',
-    opts:[
-      {t:"Yes, it's in their role and they have the time", p:3},
-      {t:'They help, but it\u2019s goodwill piled on top of their real work', p:2},
-      {t:"We don't really have standout users yet", p:1},
-      {t:'We\u2019ve named champions, but nothing changed for them', p:0},
-    ]},
-  { id:'workflow', driver:true, dim:'Workflow',
-    text:'Where does AI live for most of your team?',
-    opts:[
-      {t:'Built into the systems where the real work happens', p:3},
-      {t:'Inside a tool they already used daily', p:2},
-      {t:'A separate tab they open on purpose', p:1},
-      {t:'Mostly personal accounts on their phones', p:0},
-    ]},
-  { id:'governance', driver:true, dim:'Governance',
-    text:'If I stopped three of your people in the corridor, could they tell me what they\u2019re allowed to put into an AI tool?',
-    opts:[
-      {t:'Yes, and all three would say the same rules', p:3},
-      {t:'Roughly, but each would say something different', p:2},
-      {t:'There are no rules yet', p:1},
-      {t:"They'd say they're not sure, so they steer clear", p:0},
-    ]},
-  { id:'measurement', driver:true, dim:'Measurement',
-    text:'When did someone last look at who is and isn\u2019t using the tools you pay for, and act on it?',
-    opts:[
-      {t:'In the last month', p:3},
-      {t:'Once, at rollout', p:2},
-      {t:"We can't see the numbers", p:1},
-      {t:'We can see the numbers, but nobody acts on them', p:0},
-    ]},
-  { id:'incentive', driver:true, dim:'Incentive',
-    text:'Picture your strongest performer leaning on AI hard for a quarter. When review time comes, what has it done for them?',
-    opts:[
-      {t:'Helped them hit their targets, and it shows in how they\u2019re rated', p:3},
-      {t:"Made no difference, it isn't part of how anyone here is judged", p:1},
-      {t:"Bought them breathing room they've kept to themselves", p:1},
-      {t:'Landed them more work, because the time they freed up got refilled', p:0},
-    ]},
-  { id:'breadth', driver:false, dim:'Breadth',
-    text:'Of the people with access, how many use it in a normal week?',
-    opts:[
-      {t:'Over 70%', p:3, mid:0.80},
-      {t:'40 to 70%', p:2, mid:0.55},
-      {t:'20 to 40%', p:1, mid:0.30},
-      {t:'Under 20%', p:0, mid:0.10},
-    ],
-    extra:'cost' },
 ];
 
-const EXPERIMENT = {
-  Leadership:  { action:'One senior leader shares something they made with AI \u2014 a doc, analysis, or draft \u2014 at the next team meeting or in the team channel.', owner:'The most senior leader willing to go first.', baseline:'Ask three people if they\u2019ve seen a leader\u2019s own AI work. Count the yeses.', outcome:'Whether anyone references that leader\u2019s example in their own work the following week.' },
-  Safety:      { action:'Next time someone finishes fast with AI, their manager says so out loud, framed as a win.', owner:'Direct manager of the team\u2019s fastest AI adopter.', baseline:'Note whether AI-assisted wins are currently mentioned openly or kept quiet.', outcome:'Whether that person, or others, mention AI use openly again the following week.' },
-  Incentive:   { action:'Add one explicit line crediting AI-assisted efficiency as a positive in the next review conversation.', owner:'The manager running that review.', baseline:'Whether AI use is currently part of any review criteria, yes or no.', outcome:'Whether that person keeps using AI visibly after the review.' },
-  'First win': { action:'Sit the next new hire down with one real, finishable task on day one, using AI start to finish.', owner:'Whoever runs onboarding.', baseline:'How long it took the last new hire to do something real with AI.', outcome:'Whether they use AI again unprompted in week two.' },
-  Workflow:    { action:'Move the AI step for one recurring task into the tool people already use for it, out of a separate tab.', owner:'Owner of that recurring task or process.', baseline:'Where AI currently lives for that task \u2014 separate tab, or embedded.', outcome:'Whether the embedded step keeps getting used without reminders a week later.' },
-  Governance:  { action:'Write exactly three rules \u2014 what\u2019s fine, what\u2019s off-limits, who to ask \u2014 and post them where the team will actually see them.', owner:'Owner of AI or compliance policy.', baseline:'Ask three people what they think the rules are today. Count how many different answers you get.', outcome:'Ask the same three people again in a week. Check for consistency.' },
-  Champions:   { action:'Give one named champion two protected hours this week to help three colleagues finish one real task each.', owner:'The champion\u2019s manager, who has to approve the time.', baseline:'Rough count of who that champion has informally helped in the last month.', outcome:'How many of the three colleagues use it again unprompted the following week.' },
-  Measurement: { action:'Pull this week\u2019s usage report, find the lowest 20% of users, and have one real conversation with one of them about why.', owner:'Owner of the AI tooling budget or admin console.', baseline:'Current usage report, or \u201cwe can\u2019t see this yet\u201d as the honest starting point.', outcome:'Whether that person\u2019s usage changes at all after the conversation.' },
+const SITUATION = {
+  ideas: { name:'Too many ideas.',
+    body:"Everyone has a list. Nobody has picked. Every idea gets a little attention, so none of them gets enough to work. The fix isn't another idea. It's a shorter list.",
+    what:'Pick the few bets that matter.',
+    move:'Write down every AI idea in flight. Next to each, write who owns it and which decision it would change. Cross out every line where either answer is blank.',
+    caseLink:{ href:'../work/enter-worlds-most-complex-healthcare-market', label:'From a vast market to 5 states, 7 channels and the first 100 customers' } },
+  head: { name:"It lives in one person's head.",
+    body:"Something works, but only because one person knows how to run it. It can't grow past them, and it walks out the door when they do.",
+    what:'Build the first version of the system with AI.',
+    move:'Ask that person to record themselves doing the task once, start to finish, talking out loud. That recording is the spec for the first version.',
+    caseLink:{ href:'../work/build-a-ceo-an-ai-workforce', label:"A CEO's hundred small daily look-ups, now one agent each" } },
+  pilot: { name:'The pilot never became a playbook.',
+    body:"The pilot worked. Then the people it was built for went back to the old way, or its champion moved on. A pilot proves the tool works. A playbook changes what people do.",
+    what:'Stay until people actually use it. Then hand it over.',
+    move:'Pick one person who should be using the pilot and isn’t. Sit with them for 30 minutes while they do one real task with it. Write down every place they get stuck.',
+    caseLink:{ href:'../work/scale-ai-across-30-countries', label:'How CHAI went from a licence everyone has to a tool most people use' },
+    resource:{ href:'../public/downloads/internal-ai-champions-playbook.pdf', label:'AI Champions Playbook (PDF)' } },
 };
 
-/* Rationale text for "your answers suggest" \u2014 grounded in derivePattern()'s actual branches, not invented. */
-const SUPPORT = {
-  shelfware:   'the clearest signal is breadth: you said fewer than 1 in 5 people with access use it in a normal week.',
-  compliance:  'the clearest signal is leadership: you couldn\u2019t recall a specific leader showing their own AI work.',
-  island:      'the clearest signal is champions and measurement: your standout users aren\u2019t backed with protected time, and usage isn\u2019t spreading past them.',
-  wideshallow: 'the clearest signal is workflow: AI mostly lives outside where the real work happens, even with a lot of people trying it.',
-  fearfrozen:  'the clearest signal is safety or incentive: showing AI did the work isn\u2019t clearly safe or rewarded here yet.',
-  holding:     'the clearest signal is breadth: most of the drivers below scored high, including regular use across the team.',
-};
-
-/* Case/resource pairings per pattern \u2014 judgement calls, see docs/growth-audit/day5-result-content-sheet.md */
-const CASE_LINK = {
-  shelfware:   { href:'../work/scale-ai-across-30-countries', label:'How CHAI took AI from early adopters to majority active use' },
-  compliance:  { href:'../work/ai-pilot-that-actually-works', label:'How a Novo Nordisk pilot started with leadership modelling the behaviour first' },
-  island:      { href:'../work/scale-ai-across-30-countries', label:'How CHAI spread AI use beyond the first pilots' },
-  wideshallow: { href:'../work/give-executives-time-back', label:'How scattered effort at Viacom18 became one system people actually used' },
-  fearfrozen:  { href:'../work/scale-ai-across-30-countries', label:'How governance let nervous first-timers try AI safely at CHAI' },
-  holding:     { href:'../work/scale-ai-across-30-countries', label:'How CHAI got AI use to hold without ongoing hand-holding' },
-};
-const RESOURCE_LINK = {
-  shelfware:   { href:'../public/downloads/internal-ai-champions-playbook.pdf', label:'AI Champions Playbook (PDF)' },
-  compliance:  { href:'../public/downloads/internal-ai-champions-playbook.pdf', label:'AI Champions Playbook (PDF)' },
-  island:      { href:'../public/downloads/internal-ai-champions-playbook.pdf', label:'AI Champions Playbook (PDF)' },
-  wideshallow: null,
-  fearfrozen:  null,
-  holding:     null,
-};
-
-const PATTERN = {
-  shelfware:   { name:'Shelfware',
-    body:"You\u2019re paying for access nobody opens. The invoice lands every month whether or not a single person logs in. This is the expensive kind of quiet, and it rarely traces to the tools. It\u2019s two or three things about how the rollout was run, and they\u2019re fixable." },
-  compliance:  { name:'Compliance theatre',
-    body:"The mandate comes from the top, but the people issuing it don\u2019t use the thing themselves. Your team reads that instantly. Nobody adopts a tool their leaders only talk about, so the usage you do get stays performative. This turns around the day a leader shows their own work, flops included." },
-  island:      { name:'Island of excellence',
-    body:"A handful of your people get real value from AI. Everyone else watches from dry land. Good in one sense, you have proof it works. Stuck in another, because brilliance sitting in a few heads doesn\u2019t spread on its own. Time-backed champions and wins other people can copy will move it." },
-  wideshallow: { name:'Wide and shallow',
-    body:"Lots of people have tried it. Nothing has changed how the work gets done. This looks like adoption on a usage dashboard and evaporates the moment the novelty does. Leave it, and six months from now you\u2019re back where you started, wondering where the enthusiasm went. It sticks only when it lives inside the work." },
-  fearfrozen:  { name:'Fear-frozen',
-    body:"Your people are capable. They\u2019re holding back anyway, because using AI in the open feels risky: replaceable, rule-breaking, or just unrewarded. Permission and payoff are the issue. Until it\u2019s safe to say \u201cAI did half of this\u201d and that helps rather than hurts, your best users keep it hidden and the rest never start." },
-  holding:     { name:"It\u2019s holding",
-    body:"Rare, and worth saying plainly: AI is part of how your team works, and it would keep going if you stepped back tomorrow. You don\u2019t need someone to run this for you. What\u2019s below is where the next gains hide, mostly in the branches you scored a notch lower." },
-};
-
-/* ---------- state ---------- */
 const answers = {};
-let seats = null, cost = null, cur = '$';
 let i = 0;
+const track = (name, data) => { if(typeof va==='function'){ va('event',{name, data:Object.assign({tool:'adoption_scorecard', version:'3q'}, data)}); } };
 
-/* ---------- flow ---------- */
-function start(){ i = 0; show('question'); render(); document.getElementById('progress').style.display='block'; if(typeof va==='function'){va('event',{name:'tool_start',data:{tool:'adoption_scorecard'}})} }
+function start(){ i = 0; show('question'); render(); document.getElementById('progress').style.display='block'; track('tool_start', {}); }
 
 function render(){
   const q0 = Q[i];
   document.getElementById('qnum').textContent = 'Question ' + (i+1);
   document.getElementById('count').textContent = (i+1) + ' / ' + Q.length;
-  document.getElementById('fill').style.width = ((i)/(Q.length))*100 + '%';
+  document.getElementById('fill').style.width = (i/Q.length)*100 + '%';
   document.getElementById('qtext').textContent = q0.text;
-
   const wrap = document.getElementById('opts');
   wrap.innerHTML = '';
   q0.opts.forEach((o, idx)=>{
@@ -356,215 +259,57 @@ function render(){
     b.onclick = ()=>{ answers[q0.id]=idx; render(); };
     wrap.appendChild(b);
   });
-
-  const extra = document.getElementById('extra');
-  extra.innerHTML = '';
-  if(q0.extra==='cost'){
-    extra.innerHTML =
-      '<p class="hint">Optional, and it stays on this page. Add these two and the result shows what unused access is costing you.</p>'+
-      '<div class="fields">'+
-        '<div class="field" style="max-width:90px"><label>Currency</label>'+
-          '<select id="cur"><option>$</option><option>\u00a3</option><option>\u20ac</option><option>\u20b9</option></select></div>'+
-        '<div class="field"><label>Seats you pay for</label><input id="seats" type="number" min="0" inputmode="numeric" placeholder="e.g. 200"></div>'+
-        '<div class="field"><label>Rough cost per seat / year</label><input id="cost" type="number" min="0" inputmode="numeric" placeholder="e.g. 300"></div>'+
-      '</div>';
-    const cs=document.getElementById('cur'); cs.value=cur; cs.onchange=e=>cur=e.target.value;
-    const se=document.getElementById('seats'); if(seats!=null) se.value=seats; se.oninput=e=>seats=e.target.value?+e.target.value:null;
-    const ce=document.getElementById('cost'); if(cost!=null) ce.value=cost; ce.oninput=e=>cost=e.target.value?+e.target.value:null;
-  }
-
   document.getElementById('back').style.visibility = i===0 ? 'hidden':'visible';
   document.getElementById('next').innerHTML = i===Q.length-1 ? 'See my result &rarr;' : 'Next &rarr;';
   document.getElementById('next').disabled = answers[q0.id]===undefined;
 }
 
-function next(){ if(i<Q.length-1){ i++; render(); } else { finish(); } }
+function next(){
+  const q0 = Q[i];
+  track('tool_answer', { q:q0.id, step:i+1, situation:q0.opts[answers[q0.id]].s });
+  if(i<Q.length-1){ i++; render(); } else { finish(); }
+}
 function back(){ if(i>0){ i--; render(); } }
 
-/* ---------- scoring ---------- */
-function total(){ return Q.reduce((s,x)=> s + (answers[x.id]!==undefined ? x.opts[answers[x.id]].p : 0), 0); }
-function pts(id){ return q(id).opts[answers[id]].p; }
-function q(id){ return Q.find(x=>x.id===id); }
-
-function bandLabel(t){
-  if(t<=11) return 'paying for shelfware';
-  if(t<=19) return 'pockets of use, no spread';
-  if(t<=26) return 'adopted, but fragile';
-  return "it's holding";
-}
-
-function derivePattern(t){
-  const breadth = pts('breadth');
-  if(t>=27 && breadth>=2) return 'holding';
-  if(breadth===0) return 'shelfware';
-  if(pts('leadership')===0) return 'compliance';
-  if(pts('safety')===0 || pts('incentive')===0) return 'fearfrozen';
-  if(pts('champions')<=1 && breadth<=1 && (pts('firstwin')>=2 || pts('workflow')>=2)) return 'island';
-  if(pts('workflow')<=1 && breadth>=2) return 'wideshallow';
-  const branch = {
-    compliance: pts('leadership'),
-    fearfrozen: Math.min(pts('safety'), pts('incentive'), pts('governance')),
-    wideshallow:(pts('firstwin')+pts('workflow'))/2,
-    island:     (pts('champions')+pts('measurement'))/2,
-  };
-  return Object.keys(branch).reduce((a,b)=> branch[b]<branch[a]?b:a);
-}
-
-function feltPattern(){ return q('felt').opts[answers['felt']].pat; }
-
-function weakest(){
-  const drivers = Q.filter(x=>x.driver);
-  const scored = drivers.map(x=>({dim:x.dim, p:pts(x.id)}));
-  scored.sort((a,b)=> a.p-b.p);
-  return [scored[0], scored[1]];
-}
-
-function costLine(){
-  if(!seats || !cost) return null;
-  const opt = q('breadth').opts[answers['breadth']];
-  const mid = opt.mid;
-  const unused = seats * cost * (1-mid);
-  const fmt = n => cur + Math.round(n).toLocaleString();
-  return { spend:fmt(seats*cost), unused:fmt(unused), bandLabel:opt.t, midPct:Math.round(mid*100) };
-}
-
-/* ---------- result ---------- */
-function weakCardHTML(w){
-  const e = EXPERIMENT[w.dim];
-  return '<div class="weak-card"><b>'+w.dim+'</b>'+
-    '<span class="weak-experiment">'+e.action+'</span>'+
-    '<div class="weak-meta">'+
-      '<div><span class="weak-meta-label">Owner</span>'+e.owner+'</div>'+
-      '<div><span class="weak-meta-label">Baseline</span>'+e.baseline+'</div>'+
-      '<div><span class="weak-meta-label">Check after 7 days</span>'+e.outcome+'</div>'+
-    '</div></div>';
-}
-
-function costPanelHTML(c){
-  return '<div class="cost">'+
-    '<div class="big">You\u2019re paying <em>'+c.spend+'</em> a year across these seats.</div>'+
-    '<p>Estimated spend associated with seats not used weekly: <strong>'+c.unused+'</strong>. Based on the band you selected (\u201c'+c.bandLabel+'\u201d), assuming about '+c.midPct+'% actual weekly use.</p>'+
-    '<p>Infrequent use isn\u2019t automatically wasted spend \u2014 someone using AI for one high-value task a week can be worth more than daily light use elsewhere. Treat this as a starting number for a conversation, not a verdict.</p>'+
-  '</div>';
-}
-
-function buildPlanText(w1, w2, p, key, c){
-  const e1 = EXPERIMENT[w1.dim], e2 = EXPERIMENT[w2.dim];
-  const caseLink = CASE_LINK[key];
-  const lines = [
-    'AI ADOPTION SCORECARD \u2014 RESULT',
-    'Pattern: ' + p.name,
-    '',
-    w1.dim + ': ' + e1.action,
-    '  Owner: ' + e1.owner,
-    '  Baseline: ' + e1.baseline,
-    '  Check after 7 days: ' + e1.outcome,
-    '',
-    w2.dim + ': ' + e2.action,
-    '  Owner: ' + e2.owner,
-    '  Baseline: ' + e2.baseline,
-    '  Check after 7 days: ' + e2.outcome,
-  ];
-  if(c){
-    lines.push('', 'Spend: ' + c.spend + '/yr total \u00b7 ~' + c.unused + ' estimated as spend on seats not used weekly (band: ' + c.bandLabel + ').');
-  }
-  if(caseLink){
-    lines.push('', 'Related case: ' + caseLink.label);
-  }
-  lines.push('', 'akshatkharbanda.com/tools/adoption-scorecard');
-  return lines.join('\n');
-}
-
-function fallbackCopy(text, cb){
-  const ta = document.createElement('textarea');
-  ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
-  document.body.appendChild(ta); ta.select();
-  try{ document.execCommand('copy'); cb(); } catch(e){}
-  document.body.removeChild(ta);
-}
-
-function copyPlan(){
-  const text = window.__planText || '';
-  const flag = document.getElementById('copiedFlag');
-  const showCopied = () => { if(flag){ flag.hidden = false; setTimeout(() => { flag.hidden = true; }, 2000); } };
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(showCopied).catch(() => fallbackCopy(text, showCopied));
-  } else {
-    fallbackCopy(text, showCopied);
-  }
+/* Majority wins. If all three answers differ, the first (most direct) question decides. */
+function situation(){
+  const picks = Q.map(q => q.opts[answers[q.id]].s);
+  const count = {};
+  picks.forEach(s => count[s] = (count[s]||0) + 1);
+  const top = Object.keys(count).find(s => count[s] >= 2);
+  return top || picks[0];
 }
 
 function finish(){
-  const t = total();
   document.getElementById('fill').style.width='100%';
   document.getElementById('progress').style.display='none';
-  const key = derivePattern(t);
-  const p = PATTERN[key];
-  const felt = feltPattern();
-
-  let mismatch = '';
-  const feltName = { shelfware:'Shelfware', island:'Island of excellence', wideshallow:'Wide and shallow', fearfrozen:'Fear-frozen', holding:"It's holding" }[felt];
-  if(feltName && feltName !== p.name){
-    const w = weakest()[0];
-    mismatch = '<div class="callout">You said <b>'+feltName.toLowerCase()+'</b>. Your answers read more like <b>'+p.name.toLowerCase()+'</b>. The tell is '+w.dim.toLowerCase()+', your lowest-scoring area.</div>';
-  }
-
-  const [w1,w2] = weakest();
-  const c = costLine();
-  const route = routing(t, key);
-  const caseLink = CASE_LINK[key];
-  const resourceLink = RESOURCE_LINK[key];
-
+  const key = situation();
+  const r = SITUATION[key];
+  const cal = 'https://cal.com/akshatkharbanda/strategy-call';
   let html =
-    '<p class="r-kicker">Your adoption pattern</p>'+
-    '<h2 class="r-pattern">'+p.name+'</h2>'+
-    '<p class="r-band">Score '+t+' / 30 &nbsp;\u00b7&nbsp; '+bandLabel(t)+'</p>'+
-    mismatch+
-    '<p class="r-body"><strong>Your answers suggest '+p.name.toLowerCase()+'.</strong> '+SUPPORT[key]+' This is a self-report read from ten questions, not a definitive diagnosis of your organisation \u2014 treat it as a hypothesis to check against what you actually see.</p>'+
-    '<p class="r-body">'+p.body+'</p>'+
-    '<p class="sec-h">Your two weakest areas \u2014 one seven-day experiment each</p>'+
-    '<div class="weak">'+ weakCardHTML(w1) + weakCardHTML(w2) +'</div>';
-
-  if(c){
-    html += costPanelHTML(c);
-  }
-
-  if(caseLink || resourceLink){
-    html += '<div class="related">' +
-      (caseLink ? '<div class="related-item"><span>See it done</span><a href="'+caseLink.href+'">'+caseLink.label+' &rarr;</a></div>' : '') +
-      (resourceLink ? '<div class="related-item"><span>Free resource</span><a href="'+resourceLink.href+'" target="_blank" rel="noopener">'+resourceLink.label+' &rarr;</a></div>' : '') +
-    '</div>';
-  }
-
-  html +=
+    '<p class="r-kicker">Where your AI work is stuck</p>'+
+    '<h2 class="r-pattern">'+r.name+'</h2>'+
+    '<p class="r-body">'+r.body+'</p>'+
+    '<p class="situation-what">What I’d do: '+r.what+'</p>'+
+    '<div class="situation-move"><span>One move this week</span>'+r.move+'</div>'+
+    '<p class="r-body" style="font-size:13px">A read from three answers, not a diagnosis. Check it against what you actually see.</p>'+
+    '<div class="related">'+
+      '<div class="related-item"><span>See it done</span><a href="'+r.caseLink.href+'">'+r.caseLink.label+' &rarr;</a></div>'+
+      (r.resource ? '<div class="related-item"><span>Free resource</span><a href="'+r.resource.href+'" target="_blank" rel="noopener">'+r.resource.label+' &rarr;</a></div>' : '')+
+    '</div>'+
     '<div class="next">'+
-      '<p class="sec-h">Where to go from here</p>'+
-      '<p>'+route.text+'</p>'+
-      '<a class="btn btn-primary" href="'+route.href+'" target="_blank" rel="noopener" onclick="if(typeof va===\'function\'){va(\'event\',{name:\'consultation_click\',data:{source:\'scorecard_result\',tool:\'adoption_scorecard\'}})}">'+route.cta+'</a>'+
-      '<div class="action-row">'+
-        '<button class="btn btn-line" type="button" onclick="copyPlan()">Copy action plan <span class="copied-flag" id="copiedFlag" hidden>Copied &#10003;</span></button>'+
-        '<button class="btn btn-line" type="button" onclick="window.print()">Print / Save as PDF</button>'+
-      '</div>'+
+      '<p class="sec-h">Want me to look at yours?</p>'+
+      '<p>Bring the half-formed version. You’ll leave the call with a clearer next step, whether or not we work together.</p>'+
+      '<a class="btn btn-primary" href="'+cal+'" target="_blank" rel="noopener" onclick="track(\'consultation_click\',{source:\'scorecard_result\',situation:\''+key+'\'})">Bring me the gap &#8599;</a>'+
     '</div>'+
     '<div class="restart"><button class="btn btn-ghost" onclick="location.reload()">Start again</button></div>'+
-    '<p class="return-link"><a href="../resources">&larr; Back to free resources</a></p>';
-
+    '<p class="return-link"><a href="/operator">&larr; Back to working with me</a></p>';
   document.getElementById('result').innerHTML = html;
   show('result');
   window.scrollTo({top:0, behavior:'smooth'});
-  window.__planText = buildPlanText(w1, w2, p, key, c);
-  if(typeof va==='function'){va('event',{name:'tool_complete',data:{tool:'adoption_scorecard',pattern_id:key}})}
+  track('tool_complete', { situation:key });
 }
 
-function routing(t, key){
-  const cal = 'https://cal.com/akshatkharbanda/strategy-call';
-  if(key==='holding'){
-    return { text:"You don\u2019t need me to run this. But if you want a second pair of eyes on keeping it holding, grab a slot.", cta:'Book a slot &rarr;', href:cal };
-  }
-  return { text:"Want a second pair of eyes on this? Send me your rollout and let\u2019s talk through where it\u2019s stuck.", cta:'Discuss your rollout &rarr;', href:cal };
-}
-
-/* ---------- helpers ---------- */
 function show(id){
   ['intro','question','result'].forEach(s=>{
     document.getElementById(s).classList.toggle('on', s===id);

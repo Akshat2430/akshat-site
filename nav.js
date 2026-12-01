@@ -8,13 +8,7 @@ function getCurrentPage() {
   if (path === '/' || path.endsWith('/')) return '';
   if (path.includes('/operator')) return 'operator';
   if (path.includes('/creator')) return 'creator';
-  if (path.includes('/method')) return 'method';
   if (path.includes('/work')) return 'work';
-  if (path.includes('/resources')) return 'resources';
-  if (path.includes('/writing')) return 'writing';
-  if (path.includes('/speaking')) return 'speaking';
-  if (path.includes('/content')) return 'content';
-  if (path.includes('/sidequests')) return 'sidequests';
   if (path.includes('/about')) return 'about';
   return '';
 }
@@ -27,8 +21,8 @@ function getRoot() {
 
 function getZone(current) {
   if (current === '') return 'chooser';
-  if (['operator', 'work', 'resources', 'method'].includes(current)) return 'operator';
-  if (['creator', 'writing', 'speaking', 'content', 'sidequests'].includes(current)) return 'creator';
+  if (['operator', 'work'].includes(current)) return 'operator';
+  if (current === 'creator') return 'creator';
   return 'operator'; // about and any unmatched page default here
 }
 
@@ -66,14 +60,9 @@ function injectNav() {
     const primaryLinks = isOperator
       ? [
           { href: `${root}work`, label: 'Work', key: 'work' },
-          { href: `${root}resources`, label: 'Free Tools', key: 'resources' },
           { href: `${root}about`, label: 'About', key: 'about' },
         ]
       : [
-          { href: `${root}writing`, label: 'Writing', key: 'writing' },
-          { href: `${root}speaking`, label: 'Speaking', key: 'speaking' },
-          { href: `${root}content`, label: 'Content', key: 'content' },
-          { href: `${root}sidequests`, label: 'Side Quests', key: 'sidequests' },
           { href: `${root}about`, label: 'About', key: 'about' },
         ];
     // Operator zone uses the sitewide primary CTA label; creator keeps its own.
@@ -83,7 +72,6 @@ function injectNav() {
     const talkHTML = `<a href="${talkLink.href}" class="nav-talk"${talkLink.track ? ` onclick="if(typeof va==='function'){va('event',{name:'cta_click',data:{cta:'primary',section:'nav'}})}"` : ''}>${talkLink.label}</a>`;
     const secondaryLinks = isOperator
       ? [
-          { href: `${root}method`, label: 'Method', key: 'method' },
           { href: `${root}creator`, label: 'Writing & speaking', key: 'creator' },
         ]
       : [
