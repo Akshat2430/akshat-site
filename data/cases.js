@@ -424,7 +424,7 @@ const allCases = [
     ]
   },
   {
-    slug: "youtube-channel-to-media-tech-business",
+    slug: "build-a-media-tech-business",
     published: "2026-12-01",
     updated: "2026-12-01",
     question: "How do you build a media-tech business?",
