@@ -1,6 +1,6 @@
 // featured: card shows in the homepage "Selected work" list.
 // highlight: card gets the star + emphasis treatment on the work page (one per bucket).
-const cases = [
+const allCases = [
   {
     slug: "sell-to-customers-who-dont-need-you",
     published: "2026-04-24",
@@ -26,6 +26,7 @@ const cases = [
   },
   {
     slug: "edtech-market-that-doesnt-exist",
+    archived: true, // Dec 2026: off-frame for the current positioning. Not built or listed; URL redirects to /work.
     published: "2026-04-24",
     updated: "2026-09-24",
     question: "How do you define an edtech market that doesn't exist yet?",
@@ -48,6 +49,7 @@ const cases = [
   },
   {
     slug: "policy-ambition-to-business-strategy",
+    archived: true, // Dec 2026: off-frame for the current positioning. Not built or listed; URL redirects to /work.
     published: "2026-04-24",
     updated: "2026-09-24",
     question: "How do you turn policy ambition into business strategy?",
@@ -70,6 +72,7 @@ const cases = [
   },
   {
     slug: "pharma-ecommerce-first-mover",
+    archived: true, // Dec 2026: off-frame for the current positioning. Not built or listed; URL redirects to /work.
     published: "2026-04-24",
     updated: "2026-09-24",
     question: "How do you become a first-mover in pharma e-commerce distribution?",
@@ -140,6 +143,7 @@ const cases = [
   },
   {
     slug: "manage-300k-across-10-partners",
+    archived: true, // Dec 2026: off-frame for the current positioning. Not built or listed; URL redirects to /work.
     published: "2026-04-24",
     updated: "2026-09-24",
     question: "How do you manage £300k across 10 partners you've never worked with?",
@@ -163,6 +167,7 @@ const cases = [
   },
   {
     slug: "launch-campaign-social-media-suspended",
+    archived: true, // Dec 2026: off-frame for the current positioning. Not built or listed; URL redirects to /work.
     published: "2026-04-24",
     updated: "2026-09-24",
     question: "How do you launch a campaign when social media got you suspended?",
@@ -209,6 +214,7 @@ const cases = [
   },
   {
     slug: "give-executives-time-back",
+    archived: true, // Dec 2026: off-frame for the current positioning. Not built or listed; URL redirects to /work.
     published: "2026-04-24",
     updated: "2026-09-24",
     question: "How do you give busy execs time back?",
@@ -232,6 +238,7 @@ const cases = [
   },
   {
     slug: "fix-customer-feedback-nobody-trusts",
+    archived: true, // Dec 2026: off-frame for the current positioning. Not built or listed; URL redirects to /work.
     published: "2026-04-24",
     updated: "2026-09-24",
     question: "How do you fix a customer feedback system that nobody trusts?",
@@ -304,6 +311,7 @@ const cases = [
   },
   {
     slug: "find-signal-in-ai-hype",
+    archived: true, // Dec 2026: off-frame for the current positioning. Not built or listed; URL redirects to /work.
     published: "2026-04-24",
     updated: "2026-09-24",
     question: "How do you find the signal in AI hype?",
@@ -391,5 +399,8 @@ const cases = [
     ]
   }
 ];
+
+// Archived cases stay here for reference but are hidden everywhere: build, listings, browser fallbacks.
+const cases = allCases.filter(c => !c.archived);
 
 if (typeof module !== 'undefined') module.exports = cases;

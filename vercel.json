@@ -5,7 +5,12 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.akshatkharbanda.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.akshatkharbanda.com"
+        }
+      ],
       "destination": "https://akshatkharbanda.com/:path*",
       "permanent": true
     },
@@ -17,6 +22,156 @@
     {
       "source": "/index.html",
       "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/method",
+      "destination": "/operator",
+      "permanent": true
+    },
+    {
+      "source": "/method.html",
+      "destination": "/operator",
+      "permanent": true
+    },
+    {
+      "source": "/writing",
+      "destination": "/creator",
+      "permanent": true
+    },
+    {
+      "source": "/writing.html",
+      "destination": "/creator",
+      "permanent": true
+    },
+    {
+      "source": "/content",
+      "destination": "/creator",
+      "permanent": true
+    },
+    {
+      "source": "/content.html",
+      "destination": "/creator",
+      "permanent": true
+    },
+    {
+      "source": "/speaking",
+      "destination": "/creator",
+      "permanent": true
+    },
+    {
+      "source": "/speaking.html",
+      "destination": "/creator",
+      "permanent": true
+    },
+    {
+      "source": "/sidequests",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/sidequests.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/resources",
+      "destination": "/operator",
+      "permanent": true
+    },
+    {
+      "source": "/resources.html",
+      "destination": "/operator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/first-agent-picker",
+      "destination": "/operator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/first-agent-picker.html",
+      "destination": "/operator",
+      "permanent": true
+    },
+    {
+      "source": "/work/edtech-market-that-doesnt-exist",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/work/edtech-market-that-doesnt-exist.html",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/work/policy-ambition-to-business-strategy",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/work/policy-ambition-to-business-strategy.html",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/work/pharma-ecommerce-first-mover",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/work/pharma-ecommerce-first-mover.html",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/work/manage-300k-across-10-partners",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/work/manage-300k-across-10-partners.html",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/work/launch-campaign-social-media-suspended",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/work/launch-campaign-social-media-suspended.html",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/work/give-executives-time-back",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/work/give-executives-time-back.html",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/work/fix-customer-feedback-nobody-trusts",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/work/fix-customer-feedback-nobody-trusts.html",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/work/find-signal-in-ai-hype",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/work/find-signal-in-ai-hype.html",
+      "destination": "/work",
       "permanent": true
     }
   ]

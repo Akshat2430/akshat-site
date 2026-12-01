@@ -25,7 +25,9 @@ const path = require('path');
 
 const ROOT = __dirname;
 const { execSync } = require('child_process');
-const cases = require('./data/cases.js');
+// Archived cases keep their content in data/cases.js but are not built, listed or
+// put in the sitemap. Their URLs redirect to /work (see vercel.json).
+const cases = require('./data/cases.js').filter(c => !c.archived);
 const { SITE, PERSON_ID, person } = require('./data/person.js');
 const site = require('./data/site.js');
 
@@ -452,14 +454,7 @@ const sitemapPages = [
   ['creator.html', '0.95'],
   ['about.html', '0.9'],
   ['work.html', '0.9'],
-  ['resources.html', '0.9'],
-  ['tools/adoption-scorecard.html', '0.8'],
-  ['tools/first-agent-picker.html', '0.8'],
-  ['method.html', '0.8'],
-  ['writing.html', '0.8'],
-  ['speaking.html', '0.8'],
-  ['content.html', '0.7'],
-  ['sidequests.html', '0.6']
+  ['tools/adoption-scorecard.html', '0.8']
 ];
 
 function cleanUrl(file) {
