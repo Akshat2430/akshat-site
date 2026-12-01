@@ -173,6 +173,16 @@
       "source": "/work/find-signal-in-ai-hype.html",
       "destination": "/work",
       "permanent": true
+    },
+    {
+      "source": "/work/youtube-channel-to-media-tech-business",
+      "destination": "/work/build-a-media-tech-business",
+      "permanent": true
+    },
+    {
+      "source": "/work/youtube-channel-to-media-tech-business.html",
+      "destination": "/work/build-a-media-tech-business",
+      "permanent": true
     }
   ]
 }

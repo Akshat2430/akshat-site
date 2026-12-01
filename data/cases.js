@@ -424,7 +424,7 @@ const allCases = [
     ]
   },
   {
-    slug: "youtube-channel-to-media-tech-business",
+    slug: "build-a-media-tech-business",
     published: "2026-12-01",
     updated: "2026-12-01",
     question: "How do you build a media-tech business?",
@@ -442,7 +442,7 @@ const allCases = [
     ],
     learnings: [
       "Growth wasn't the problem; repeating it was. The job was to find the decision behind every number.",
-      "Documents are static. Agent loops that keep themselves current.",
+      "Documents are static. Agent loops keep themselves current.",
       "Turning screenshots into rows was the unglamorous step everything else depends on."
     ]
   },
