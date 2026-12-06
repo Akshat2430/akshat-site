@@ -1444,6 +1444,7 @@ iframe.talk-embed {
   pointer-events: none;
 }
 .ig-tile:hover { transform: translateY(-2px); }
+.ig-tile-caption {
   position: relative;
   z-index: 1;
   font-size: 11px;
@@ -2053,7 +2054,7 @@ footer {
 }
 /* Light reading surfaces. Marigold fails contrast as small text on light,
    so --accent is a deep ochre; --accent-display is for large type only. */
-:root, .light-scope, .result-preview {
+:root, .light-scope {
   --bg: #EEF2EA; --surface: #E3EADF; --surface-hover: #D8E1D4;
   --text-primary: #1F3A2B; --text-secondary: #4A5E51; --text-tertiary: #56685B;
   --accent: #8A5A0E; --accent-display: #A06A14; --accent-light: #F3E1BC;
@@ -2062,7 +2063,7 @@ footer {
   --paper-bright: #FAFBF8; --ink-deep: #0D1711; /* tinted stand-ins for #fff / #000 */
 }
 /* Green bands: the banner look. Anything built on tokens flips inside. */
-body > nav, footer, .green-scope, .cta-block, .diagnostic-feature,
+body > nav, footer, .green-scope, .cta-block,
 .page-chooser .chooser-intro, :is(.page-operator,.page-creator) .page > .container > .hero {
   --bg: var(--green); --surface: #284A37; --surface-hover: #2F5541;
   --text-primary: var(--pale); --text-secondary: #B9C7BC; --text-tertiary: #A9BAAD;

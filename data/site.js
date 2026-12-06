@@ -60,7 +60,10 @@ const site = {
   // hides the whole section, so empty it if you want to ship before writing.
   // Both drawn from Akshat's own case-study learnings (Viacom18 dashboard,
   // Novo Nordisk AI pilot).
-  pratfalls: [
+  // Taken off Operator on 2026-12-06 at Akshat's request. The two stories are
+  // kept below so they can be reused or restored: move them back into the array.
+  pratfalls: [],
+  /*
     {
       believed: 'A good dashboard shows everything.',
       happened: 'Too many metrics. Adoption only went up once I cut it back to the essentials.',
@@ -71,7 +74,7 @@ const site = {
       happened: 'I underestimated how much change management it needed.',
       now: 'I plan adoption from day one: start with power users, appoint champions, scale once it’s proven.'
     }
-  ],
+  */
 
   // Optional "messy artefact" per featured case card: a whiteboard photo,
   // early ugly draft, sticky notes. `image` is a path under public/images/.
