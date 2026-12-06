@@ -11,6 +11,9 @@
  *   - index.html, about.html Person JSON-LD from data/person.js
  *   - sitemap.xml           regenerated from the page list below (lastmod from git)
  *   - operator.html, index.html  the "Alchemy" bits from data/site.js
+ *   - every page using nav.js     the nav and footer, from navMarkup() in nav.js,
+ *                                 so crawlers that skip JavaScript see every link
+ *   - operator, creator, work     page-level JSON-LD (Service, ProfilePage, CollectionPage)
  *
  * Placeholders: any [[AKSHAT: ...]] left in data/site.js or a served page is
  * highlighted locally and on previews, and fails the build on Vercel
@@ -30,6 +33,7 @@ const { execSync } = require('child_process');
 const cases = require('./data/cases.js').filter(c => !c.archived);
 const { SITE, PERSON_ID, person } = require('./data/person.js');
 const site = require('./data/site.js');
+const { navMarkup } = require('./nav.js');
 
 const STRICT = process.argv.includes('--strict') || process.env.VERCEL_ENV === 'production';
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -82,8 +86,7 @@ function ph(text) {
 function renderCaseBody(c, prev, next) {
   return `
     <div class="case-hero">
-      <a href="../work" class="case-back">← Back to work</a>
-      <span class="tag tag-${c.category}">${c.category}</span>
+      <a href="../work" class="case-back">Back to work</a>
       <h1 class="case-title">${c.question}</h1>
       <p class="case-subtitle">${c.subtitle}</p>
       <div class="case-meta">
@@ -149,14 +152,14 @@ function renderCaseBody(c, prev, next) {
       <h2 class="cta-title">Got a similar problem?</h2>
       <p class="cta-sub">Tell me what you're working on. I'll tell you if it's a fit.</p>
       <div class="contact-form-mount" data-location="case_${c.slug}"></div>
-      <p class="cta-fallback">Prefer email? <a href="mailto:workwithakshatkharbanda@gmail.com" onclick="if(typeof va==='function'){va('event',{name:'mailto_click',data:{location:'case_${c.slug}'}})}">workwithakshatkharbanda@gmail.com →</a></p>
+      <p class="cta-fallback">Prefer email? <a href="mailto:workwithakshatkharbanda@gmail.com" onclick="if(typeof va==='function'){va('event',{name:'mailto_click',data:{location:'case_${c.slug}'}})}">workwithakshatkharbanda@gmail.com</a></p>
     </div>
 
     <hr class="divider" />
 
     <div class="case-nav">
-      ${prev ? `<a href="${prev.slug}" class="case-nav-btn">← ${prev.question.substring(0, 40)}…</a>` : '<span></span>'}
-      ${next ? `<a href="${next.slug}" class="case-nav-btn">${next.question.substring(0, 40)}… →</a>` : '<span></span>'}
+      ${prev ? `<a href="${prev.slug}" class="case-nav-link"><span class="case-nav-dir">Previous case</span><span class="case-nav-q">${prev.question}</span></a>` : '<span></span>'}
+      ${next ? `<a href="${next.slug}" class="case-nav-link case-nav-next"><span class="case-nav-dir">Next case</span><span class="case-nav-q">${next.question}</span></a>` : '<span></span>'}
     </div>
   `;
 }
@@ -250,7 +253,7 @@ function renderFeaturedCards() {
           <div class="work-row-body">
             <div class="work-row-q">${c.question}</div>
             <div class="work-row-meta">${c.client} · ${c.context}</div>
-            <span class="work-row-outcome">${c.outcomes.map(o => `${o.number} ${o.label}`).join(" · ")}</span>${renderArtefact(c.slug)}
+            <span class="work-row-outcome">${c.outcomes.map(o => `<span>${o.number} ${o.label}</span>`).join("")}</span>${renderArtefact(c.slug)}
           </div>
           <div class="work-row-arrow">→</div>
         </a>`).join('');
@@ -369,8 +372,7 @@ function renderPratfalls() {
       <hr class="divider" />
 
       <section class="pratfall-section" aria-labelledby="pratfall-title">
-        <p class="section-label">04 / Detours</p>
-        <h2 id="pratfall-title" class="section-title">Bets I got <em>wrong.</em></h2>
+        <h2 id="pratfall-title" class="section-title">Bets I got wrong</h2>
         <p class="pratfall-sub">(You learn more from the detours.)</p>
         <ol class="pratfall-list">${items.map(p => `
           <li class="pratfall">
@@ -494,8 +496,95 @@ function buildSitemap() {
   return urls.length;
 }
 
+
+/* ------------------------------------------------- nav + footer pre-render */
+
+// [file, current page key nav.js uses, relative root]
+const chromePages = [
+  ['index.html', '', './'],
+  ['operator.html', 'operator', './'],
+  ['creator.html', 'creator', './'],
+  ['about.html', 'about', './'],
+  ['work.html', 'work', './'],
+  [path.join('work', '_template.html'), 'work', '../']
+];
+
+// Adds the BUILD:nav / BUILD:footer markers on first run, then fills them.
+function withChrome(html, current, root) {
+  if (!html.includes('<!--BUILD:nav-->')) {
+    html = html.replace(/(<body[^>]*>)/, '$1\n  <!--BUILD:nav--><!--/BUILD:nav-->');
+    html = html.replace(/(<\/main>)/, '$1\n  <!--BUILD:footer--><!--/BUILD:footer-->');
+  }
+  if (!/<main[^>]*\bid=/.test(html)) html = html.replace(/<main(\s|>)/, '<main id="main-content"$1');
+  const { navHTML, footerHTML } = navMarkup(current, root, new Date().getFullYear());
+  html = replaceBetween(html, '<!--BUILD:nav-->', '<!--/BUILD:nav-->', navHTML.trim());
+  return replaceBetween(html, '<!--BUILD:footer-->', '<!--/BUILD:footer-->', footerHTML.trim());
+}
+
+function buildChrome() {
+  for (const [file, current, root] of chromePages) write(file, withChrome(read(file), current, root));
+  return chromePages.length;
+}
+
+/* ------------------------------------------------- page-level JSON-LD */
+
+const unesc = t => t.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+const pageDesc = file => unesc(read(file).match(/<meta name="description"\s+content="([^"]+)"/)[1]);
+const pageTitle = file => unesc(read(file).match(/<title>([^<]+)<\/title>/)[1]);
+
+function buildPageSchema() {
+  const pages = {
+    'operator.html': {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "@id": `${SITE}/operator#service`,
+      "url": `${SITE}/operator`,
+      "name": "AI strategy and systems consulting",
+      "serviceType": "Strategy and AI adoption consulting",
+      "description": pageDesc('operator.html'),
+      "provider": { "@id": PERSON_ID },
+      "areaServed": "Worldwide"
+    },
+    'creator.html': {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "url": `${SITE}/creator`,
+      "name": pageTitle('creator.html'),
+      "description": pageDesc('creator.html'),
+      "mainEntity": { "@id": PERSON_ID }
+    },
+    'work.html': {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "url": `${SITE}/work`,
+      "name": pageTitle('work.html'),
+      "description": pageDesc('work.html'),
+      "author": { "@id": PERSON_ID },
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": cases.map((c, i) => ({
+          "@type": "ListItem",
+          "position": i + 1,
+          "url": `${SITE}/work/${c.slug}`,
+          "name": c.question
+        }))
+      }
+    }
+  };
+  for (const [file, obj] of Object.entries(pages)) {
+    let html = read(file);
+    if (!html.includes('<!--BUILD:page-jsonld-->')) {
+      html = html.replace('</head>', '  <!--BUILD:page-jsonld--><!--/BUILD:page-jsonld-->\n</head>');
+    }
+    write(file, replaceBetween(html, '<!--BUILD:page-jsonld-->', '<!--/BUILD:page-jsonld-->', jsonLd(obj)));
+  }
+  return Object.keys(pages).length;
+}
+
 /* ------------------------------------------------------------------- run */
 
+const nChrome = buildChrome();
+const nSchema = buildPageSchema();
 const template = read(path.join('work', '_template.html'));
 const nPages = buildCasePages(template);
 const nFeatured = buildIndex();
@@ -506,4 +595,4 @@ buildHome();
 const nUrls = buildSitemap();
 const nPlaceholders = checkPlaceholders();
 
-console.log(`build.js: ✓ ${nPages} case pages, ${nFeatured} featured cards, ${nBuckets} buckets, ${nPerson} person blocks, ${nUrls} sitemap URLs, ${nPlaceholders} open placeholders`);
+console.log(`build.js: ✓ ${nChrome} pages with static nav, ${nSchema} page schemas, ${nPages} case pages, ${nFeatured} featured cards, ${nBuckets} buckets, ${nPerson} person blocks, ${nUrls} sitemap URLs, ${nPlaceholders} open placeholders`);

@@ -28,7 +28,7 @@
           <label class="form-label" for="cf-message-${location}">What's the project?</label>
           <textarea class="form-textarea" id="cf-message-${location}" name="message" rows="3" required></textarea>
         </div>
-        <button type="submit" class="btn btn-primary form-submit">Send →</button>
+        <button type="submit" class="btn btn-primary form-submit">Send</button>
       </form>
       <p class="form-status" role="status" aria-live="polite"></p>
     `;
@@ -70,7 +70,7 @@
         statusEl.textContent = 'Something went wrong — try emailing workwithakshatkharbanda@gmail.com directly.';
         statusEl.className = 'form-status form-status-error';
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Send →';
+        submitBtn.textContent = 'Send';
       }
     });
   }

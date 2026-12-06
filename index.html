@@ -47,15 +47,20 @@
 </head>
 
 <body class="page-chooser">
+  <!--BUILD:nav--><a href="#main-content" class="skip-link">Skip to content</a><nav aria-label="Main navigation" class="nav-chooser">
+        <div class="nav-inner">
+          <a href="./" class="nav-logo">Akshat Kharbanda<small>The Business Backpacker</small></a>
+        </div>
+      </nav><!--/BUILD:nav-->
 
-  <main class="page">
+  <main id="main-content" class="page">
     <div class="container chooser-wrap">
 
       <div class="chooser-intro">
-        <p class="section-label">The Business Backpacker / Akshat Kharbanda</p>
+        
         <div class="chooser-hero-row">
           <div>
-            <h1 class="chooser-headline page-title">I build the system behind your biggest <em>global bet.</em></h1>
+            <h1 class="chooser-headline page-title">I build the system behind your biggest global bet</h1>
             <p class="chooser-headline-note">(and share what I learn along the way.)</p>
             <!--BUILD:obsessions-->
             <div class="obsession" data-obsession>
@@ -76,20 +81,31 @@
         <a class="entrance-work" href="operator" onclick="if(typeof va==='function'){va('event',{name:'tool_entry_click',data:{source:'chooser',tool:'operator'}})}">
           <img src="public/images/spkimg2.jpeg" alt="Akshat presenting to a room" width="1280" height="960" />
           <div class="entrance-work-copy">
-            <div class="entrance-top"><span>01 / Work with me</span><span aria-hidden="true">↗</span></div>
+            <div class="entrance-top"><span>Work with me</span></div>
             <h2>Too important to ignore.<br>Too new to own?</h2>
-            <span class="entrance-link">Explore the work <span aria-hidden="true">→</span></span>
+            <span class="entrance-link">Explore the work</span>
           </div>
         </a>
         <a class="entrance-stories" href="creator" onclick="if(typeof va==='function'){va('event',{name:'tool_entry_click',data:{source:'chooser',tool:'creator'}})}">
           <img src="public/images/spkimg1.jpeg" alt="Akshat speaking to an audience" width="1280" height="1695" />
-          <div class="entrance-story-copy"><div class="entrance-top"><span>02 / Create with me</span><span aria-hidden="true">↗</span></div><h2>Notes from<br>a curious global mind.</h2><span class="entrance-link">Follow the detours <span aria-hidden="true">→</span></span></div>
+          <div class="entrance-story-copy"><div class="entrance-top"><span>Create with me</span></div><h2>Notes from<br>a curious global mind</h2><span class="entrance-link">Follow the detours</span></div>
         </a>
       </div>
-      <div class="entrance-bottom"><a href="about">A little about me →</a></div>
+      <div class="entrance-bottom"><a href="about">A little about me</a></div>
 
     </div>
   </main>
+  <!--BUILD:footer--><footer>
+        <div class="footer-inner">
+          <span class="footer-name"><svg class="footer-route" viewBox="0 0 160 50" aria-hidden="true"><use href="./public/images/field-marks.svg#route" /></svg>Akshat Kharbanda &copy; 2026</span>
+          <div class="footer-links">
+            <a href="https://linkedin.com/in/akshat-kharbanda" target="_blank">LinkedIn</a>
+            <a href="https://www.instagram.com/thebusinessbackpacker/" target="_blank">Instagram</a>
+            <a href="https://thebusinessbackpacker.substack.com" target="_blank">Substack</a>
+            <a href="mailto:workwithakshatkharbanda@gmail.com" onclick="if(typeof va==='function'){va('event',{name:'mailto_click',data:{location:'footer'}})}">Email</a>
+          </div>
+        </div>
+      </footer><!--/BUILD:footer-->
 
   <script>
     // "Currently obsessed with": a random pick per visit. Click the item for

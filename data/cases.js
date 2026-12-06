@@ -436,7 +436,7 @@ const allCases = [
     problem: "The channel had gone from tens of thousands to over a million subscribers in months. Growth wasn't the problem. Repeating it was. Which idea to make, which title and thumbnail to ship, where viewers drop off and what they watch next: all of it ran on instinct and one or two people's memory, with hundreds of past wins sitting in screenshots nobody could search.",
     what_i_did: "Came in as the founder's Chief Strategy and AI Officer (their name for the role) and turned the channel's decisions into systems. Built the data layer first: past tests, analytics exports and transcripts in one place. Then the tools on top of it: a forecast for every new upload, a weekly early warning, a list of older videos worth a new title or thumbnail, a scorecard for each upload's team review, a competitor radar, and AI assistants the team uses to check hooks and audience fit. The packaging checklist rewrites itself every day from the newest tests. Everything runs on a schedule, without anyone maintaining it.",
     outcomes: [
-      { number: "1M+ → ~2M", label: "subscribers over the engagement" },
+      { number: "1M+ → nearly 2M", label: "subscribers over the engagement" },
       { number: "10+", label: "live tools and AI assistants built for the team" },
       { number: "407", label: "past tests turned into rules that update daily" }
     ],

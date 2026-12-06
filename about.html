@@ -36,13 +36,31 @@
 </head>
 
 <body>
+  <!--BUILD:nav--><a href="#main-content" class="skip-link">Skip to content</a><nav aria-label="Main navigation">
+        <div class="nav-inner">
+          <a href="./" class="nav-logo">Akshat Kharbanda<small>The Business Backpacker</small></a>
+          <ul class="nav-links">
+            <li><a href="./work"  class="">Work</a></li><li><a href="./about" aria-current="page" class="active">About</a></li>
+            <li><a href="./operator#contact" class="nav-talk" onclick="if(typeof va==='function'){va('event',{name:'cta_click',data:{cta:'primary',section:'nav'}})}">Bring me the gap</a></li>
+          </ul>
+          <button class="nav-mobile-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu" onclick="toggleMobileMenu()">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+        <div class="nav-mobile-menu" id="mobileMenu">
+          <a href="./work"  class="">Work</a><a href="./about" aria-current="page" class="active">About</a>
+          <a href="./operator#contact" class="nav-talk" onclick="if(typeof va==='function'){va('event',{name:'cta_click',data:{cta:'primary',section:'nav'}})}">Bring me the gap</a>
+          <hr class="nav-mobile-divider" />
+          <a href="./creator"  class="">Writing & speaking</a>
+        </div>
+      </nav><!--/BUILD:nav-->
 
-  <main class="page">
+  <main id="main-content" class="page">
     <div class="container">
 
       <div style="margin-bottom: 2.5rem;">
-        <h1 class="page-title">Hey, I'm Akshat.</h1>
-        <p class="page-sub" style="margin-top: 0.5rem;">Also known online as <em>The Business Backpacker</em>.</p>
+        <h1 class="page-title">Hey, I'm Akshat</h1>
+        <p class="page-sub" style="margin-top: 0.5rem;">Also known online as The Business Backpacker.</p>
       </div>
 
       <!-- BIO -->
@@ -66,12 +84,12 @@
           planning the next
           trip. 40+ countries and counting :)
         </p>
-        <p class="about-cta"><a class="btn btn-primary" href="https://cal.com/akshatkharbanda/strategy-call" target="_blank" rel="noopener" onclick="if(typeof va==='function'){va('event',{name:'cta_click',data:{cta:'primary',section:'about_intro'}})}">Bring me the gap ↗</a><a class="text-link" href="#contact">Or send a note ↓</a></p>
+        <p class="about-cta"><a class="btn btn-primary" href="https://cal.com/akshatkharbanda/strategy-call" target="_blank" rel="noopener" onclick="if(typeof va==='function'){va('event',{name:'cta_click',data:{cta:'primary',section:'about_intro'}})}">Bring me the gap</a><a class="text-link" href="#contact">Or send a note</a></p>
       </div>
 
       <!-- TRAVEL MAP -->
 
-      <h2 class="section-label">The journey so far</h2>
+      <h2 class="section-title about-journey-title">The journey so far</h2>
       <div class="travel-map" style="margin-bottom: 2.5rem;">
 
         <!-- doodle + pin defs -->
@@ -209,17 +227,17 @@
         <div class="map-stop">
           <div class="map-text">
             <div class="map-marker">
-              <svg class="map-pin">
+              <svg aria-hidden="true" class="map-pin">
                 <use href="#map-pin" />
               </svg>
               <span class="map-number">01</span>
             </div>
             <h3 class="map-city">Gurgaon</h3>
             <div class="map-country">India</div>
-            <div class="map-dates">2025 – now</div>
-            <div class="map-role">Freelance · CHAI · LevelUp Labs</div>
+            <div class="map-dates">2025 to now</div>
+            <div class="map-role">Freelance, CHAI, LevelUp Labs</div>
             <p class="map-note">All roads lead home, eh? FAFOing now.</p>
-            <svg class="map-doodle">
+            <svg aria-hidden="true" class="map-doodle">
               <use href="#doodle-coffee" />
             </svg>
           </div>
@@ -236,18 +254,18 @@
         <div class="map-stop">
           <div class="map-text">
             <div class="map-marker">
-              <svg class="map-pin">
+              <svg aria-hidden="true" class="map-pin">
                 <use href="#map-pin" />
               </svg>
               <span class="map-number">02</span>
             </div>
             <h3 class="map-city">London</h3>
             <div class="map-country">United Kingdom</div>
-            <div class="map-dates">Jan – Sep 2025</div>
+            <div class="map-dates">Jan to Sep 2025</div>
             <div class="map-role">Novo Nordisk UK · Brand Strategy</div>
             <p class="map-note">I consumed a dangerous amount of caffeine and alcohol here. My lovely stint at Novo
               Nordisk (sadly) came to an end.</p>
-            <svg class="map-doodle">
+            <svg aria-hidden="true" class="map-doodle">
               <use href="#doodle-bus" />
             </svg>
           </div>
@@ -266,17 +284,17 @@
         <div class="map-stop">
           <div class="map-text">
             <div class="map-marker">
-              <svg class="map-pin">
+              <svg aria-hidden="true" class="map-pin">
                 <use href="#map-pin" />
               </svg>
               <span class="map-number">03</span>
             </div>
             <h3 class="map-city">Copenhagen</h3>
             <div class="map-country">Denmark</div>
-            <div class="map-dates">Apr – Dec 2024</div>
+            <div class="map-dates">Apr to Dec 2024</div>
             <div class="map-role">Novo Nordisk HQ · Strategy &amp; Insights</div>
             <p class="map-note">Closest thing we have to heaven on Earth. Don't ask me how I broke my arm :')</p>
-            <svg class="map-doodle">
+            <svg aria-hidden="true" class="map-doodle">
               <use href="#doodle-houses" />
             </svg>
           </div>
@@ -297,17 +315,17 @@
         <div class="map-stop">
           <div class="map-text">
             <div class="map-marker">
-              <svg class="map-pin">
+              <svg aria-hidden="true" class="map-pin">
                 <use href="#map-pin" />
               </svg>
               <span class="map-number">04</span>
             </div>
             <h3 class="map-city">Bengaluru</h3>
             <div class="map-country">India</div>
-            <div class="map-dates">Sep 2023 – Apr 2024</div>
+            <div class="map-dates">Sep 2023 to Apr 2024</div>
             <div class="map-role">Novo Nordisk India · Marketing Strategist</div>
             <p class="map-note">Are you a true BITSian if you don't end up here at some point?</p>
-            <svg class="map-doodle">
+            <svg aria-hidden="true" class="map-doodle">
               <use href="#doodle-book" />
             </svg>
           </div>
@@ -326,18 +344,18 @@
         <div class="map-stop">
           <div class="map-text">
             <div class="map-marker">
-              <svg class="map-pin">
+              <svg aria-hidden="true" class="map-pin">
                 <use href="#map-pin" />
               </svg>
               <span class="map-number">05</span>
             </div>
             <h3 class="map-city">Kolkata</h3>
             <div class="map-country">India</div>
-            <div class="map-dates">Jul – Sep 2023</div>
+            <div class="map-dates">Jul to Sep 2023</div>
             <div class="map-role">Tata Steel · Strategy Consultant</div>
             <p class="map-note">GOATed internship. Everything was sorted (except the work, still had to do that myself).
             </p>
-            <svg class="map-doodle">
+            <svg aria-hidden="true" class="map-doodle">
               <use href="#doodle-tram" />
             </svg>
           </div>
@@ -354,18 +372,18 @@
         <div class="map-stop">
           <div class="map-text">
             <div class="map-marker">
-              <svg class="map-pin">
+              <svg aria-hidden="true" class="map-pin">
                 <use href="#map-pin" />
               </svg>
               <span class="map-number">06</span>
             </div>
             <h3 class="map-city">Singapore</h3>
             <div class="map-country">Singapore</div>
-            <div class="map-dates">Jan – Aug 2023</div>
+            <div class="map-dates">Jan to Aug 2023</div>
             <div class="map-role">INSEAD Asia Campus · Master in Management</div>
             <p class="map-note">Second campus, different hemisphere. I think I broke a bunch of laws on my last day
               here...</p>
-            <svg class="map-doodle">
+            <svg aria-hidden="true" class="map-doodle">
               <use href="#doodle-palm" />
             </svg>
           </div>
@@ -384,18 +402,18 @@
         <div class="map-stop">
           <div class="map-text">
             <div class="map-marker">
-              <svg class="map-pin">
+              <svg aria-hidden="true" class="map-pin">
                 <use href="#map-pin" />
               </svg>
               <span class="map-number">07</span>
             </div>
             <h3 class="map-city">Fontainebleau</h3>
             <div class="map-country">France</div>
-            <div class="map-dates">Jul – Dec 2022</div>
+            <div class="map-dates">Jul to Dec 2022</div>
             <div class="map-role">INSEAD Europe Campus · Master in Management</div>
             <p class="map-note">Lovely cozy romantic French village. Weekend trips to Paris helped.
             </p>
-            <svg class="map-doodle">
+            <svg aria-hidden="true" class="map-doodle">
               <use href="#doodle-cap" />
             </svg>
           </div>
@@ -416,17 +434,17 @@
         <div class="map-stop">
           <div class="map-text">
             <div class="map-marker">
-              <svg class="map-pin">
+              <svg aria-hidden="true" class="map-pin">
                 <use href="#map-pin" />
               </svg>
               <span class="map-number">08</span>
             </div>
             <h3 class="map-city">Guru...Ugh, Gurgaon</h3>
             <div class="map-country">India</div>
-            <div class="map-dates">Feb – Apr 2022</div>
+            <div class="map-dates">Feb to Apr 2022</div>
             <div class="map-role">KPMG India · Consulting Intern</div>
             <p class="map-note">Lots of Powerpoint and Excel, again.</p>
-            <svg class="map-doodle">
+            <svg aria-hidden="true" class="map-doodle">
               <use href="#doodle-book" />
             </svg>
           </div>
@@ -445,18 +463,18 @@
         <div class="map-stop">
           <div class="map-text">
             <div class="map-marker">
-              <svg class="map-pin">
+              <svg aria-hidden="true" class="map-pin">
                 <use href="#map-pin" />
               </svg>
               <span class="map-number">09</span>
             </div>
             <h3 class="map-city">Mumbai</h3>
             <div class="map-country">India</div>
-            <div class="map-dates">Jul – Dec 2021</div>
+            <div class="map-dates">Jul to Dec 2021</div>
             <div class="map-role">Viacom18 · Corporate Strategy Intern</div>
             <p class="map-note">They get football streaming rights, and Messi lifts the World Cup. I'm telling my
               grandkids I was directly responsible.</p>
-            <svg class="map-doodle">
+            <svg aria-hidden="true" class="map-doodle">
               <use href="#doodle-boat" />
             </svg>
           </div>
@@ -473,17 +491,17 @@
         <div class="map-stop">
           <div class="map-text">
             <div class="map-marker">
-              <svg class="map-pin">
+              <svg aria-hidden="true" class="map-pin">
                 <use href="#map-pin" />
               </svg>
               <span class="map-number">10</span>
             </div>
             <h3 class="map-city">Delhi</h3>
             <div class="map-country">India</div>
-            <div class="map-dates">Apr – Jun 2021</div>
+            <div class="map-dates">Apr to Jun 2021</div>
             <div class="map-role">EY · Marketing Strategy Intern</div>
             <p class="map-note">Lots of Powerpoint and Excel.</p>
-            <svg class="map-doodle">
+            <svg aria-hidden="true" class="map-doodle">
               <use href="#doodle-chart" />
             </svg>
           </div>
@@ -500,17 +518,17 @@
         <div class="map-stop">
           <div class="map-text">
             <div class="map-marker">
-              <svg class="map-pin">
+              <svg aria-hidden="true" class="map-pin">
                 <use href="#map-pin" />
               </svg>
               <span class="map-number">11</span>
             </div>
             <h3 class="map-city">Goa</h3>
             <div class="map-country">India</div>
-            <div class="map-dates">2018 – 2022</div>
+            <div class="map-dates">2018 to 2022</div>
             <div class="map-role">BITS Pilani · B.E. Electrical &amp; Electronics</div>
             <p class="map-note">Yes yes, Goa. There was a beach 5 mins away ;)</p>
-            <svg class="map-doodle">
+            <svg aria-hidden="true" class="map-doodle">
               <use href="#doodle-palm" />
             </svg>
           </div>
@@ -527,7 +545,7 @@
         <div class="map-stop">
           <div class="map-text">
             <div class="map-marker">
-              <svg class="map-pin">
+              <svg aria-hidden="true" class="map-pin">
                 <use href="#map-pin" />
               </svg>
               <span class="map-number">12</span>
@@ -537,7 +555,7 @@
             <div class="map-dates">Third grade onwards</div>
             <div class="map-role">Delhi Public School</div>
             <p class="map-note">I was the shy nerdy fat first-bencher. How times change...</p>
-            <svg class="map-doodle">
+            <svg aria-hidden="true" class="map-doodle">
               <use href="#doodle-rickshaw" />
             </svg>
           </div>
@@ -551,7 +569,7 @@
 
       <!-- PICKED UP ALONG THE WAY (was the Side Quests page) -->
       <section class="picked-up" aria-labelledby="picked-up-title">
-        <h2 class="section-label" id="picked-up-title">Picked up along the way</h2>
+        <h2 class="section-title" id="picked-up-title">Picked up along the way</h2>
         <div class="picked-grid">
           <div>
             <h3>Credentials</h3>
@@ -601,14 +619,28 @@
 
       <!-- CTA -->
       <div class="cta-block" id="contact">
-        <h2 class="cta-title">Pull up a <em>chair.</em></h2>
+        <h2 class="cta-title">Pull up a chair</h2>
         <p class="cta-sub">Strategy projects, speaking invitations, brand collaborations, or just a good coffee.</p>
         <div class="contact-form-mount" data-location="about"></div>
-        <p class="cta-fallback">Prefer email? <a href="mailto:workwithakshatkharbanda@gmail.com" onclick="if(typeof va==='function'){va('event',{name:'mailto_click',data:{location:'about'}})}">workwithakshatkharbanda@gmail.com →</a></p>
+        <p class="cta-fallback">Prefer email? <a href="mailto:workwithakshatkharbanda@gmail.com" onclick="if(typeof va==='function'){va('event',{name:'mailto_click',data:{location:'about'}})}">workwithakshatkharbanda@gmail.com</a></p>
       </div>
 
     </div>
   </main>
+  <!--BUILD:footer--><footer>
+        <div class="footer-inner">
+          <span class="footer-name"><svg class="footer-route" viewBox="0 0 160 50" aria-hidden="true"><use href="./public/images/field-marks.svg#route" /></svg>Akshat Kharbanda &copy; 2026</span>
+          <nav class="footer-pages" aria-label="More pages">
+            <a href="./creator"  class="">Writing & speaking</a>
+          </nav>
+          <div class="footer-links">
+            <a href="https://linkedin.com/in/akshat-kharbanda" target="_blank">LinkedIn</a>
+            <a href="https://www.instagram.com/thebusinessbackpacker/" target="_blank">Instagram</a>
+            <a href="https://thebusinessbackpacker.substack.com" target="_blank">Substack</a>
+            <a href="mailto:workwithakshatkharbanda@gmail.com" onclick="if(typeof va==='function'){va('event',{name:'mailto_click',data:{location:'footer'}})}">Email</a>
+          </div>
+        </div>
+      </footer><!--/BUILD:footer-->
 
 </body>
 
