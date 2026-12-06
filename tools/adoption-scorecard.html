@@ -49,6 +49,11 @@
     -webkit-font-smoothing:antialiased;
   }
   .wrap{max-width:680px;margin:0 auto;padding:36px 24px 80px}
+  /* Hairline figure (lucasmarkes/hairline): the wish list. Palette mapped onto the site's tokens. */
+  .wishlist-fig{max-width:400px;margin:-24px 0 32px -16px;
+    --hairline-plate:var(--cream);--hairline-hi:var(--clay);--hairline-edge:#7F9384;--hairline-mid:#AEBDAF;--hairline-lo:#CBD5C8}
+  .wishlist-fig figcaption{margin:-8px 0 0 16px;font-size:13px;color:var(--muted);min-height:1lh}
+  @media (max-width:520px){.wishlist-fig{max-width:320px;margin-left:-8px}.wishlist-fig figcaption{margin-left:8px}}
 
   .brand{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
     border-bottom:1px solid var(--line);padding-bottom:16px}
@@ -167,7 +172,10 @@
 
   <!-- INTRO -->
   <section class="screen on" id="intro">
-    <div style="height:26px"></div>
+    <figure class="wishlist-fig" data-hairline-mount>
+      <div data-hairline-stage></div>
+      <figcaption data-hairline-read>49 ideas on the wish list</figcaption>
+    </figure>
     <h1>Where is your AI work actually stuck?</h1>
     <p class="lede">Three questions, under a minute. Most stuck AI work is stuck in one of three places: too many ideas, one person's head, or a pilot that never became a playbook. This tells you which.</p>
     <ul class="meta">
@@ -316,5 +324,8 @@ function show(id){
   });
 }
 </script>
+<script defer src="/public/js/hairline-kernel.js"></script>
+<script defer src="/public/js/hairline-mount.js"></script>
+<script type="module" src="/public/js/hairline-wishlist.js"></script>
 </body>
 </html>

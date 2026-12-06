@@ -538,7 +538,7 @@ img.logo-mark:hover {
 }
 .outcomes-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
   gap: 8px;
 }
 .outcome-card {
@@ -2466,3 +2466,18 @@ footer { background: var(--green); border-top: 0; }
 .picked-grid a { color: var(--text-primary); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 900px) { .picked-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .picked-grid { grid-template-columns: 1fr; gap: 24px; } .byline-list { columns: 1; } .audience-line { grid-column: auto; } }
+
+/* Case pages: reading progress as a 2px spine (Hallmark scroll pattern 3).
+   Static by default; it only fills where scroll timelines exist, motion is
+   welcome and the screen is wide enough to spare the gutter. */
+.read-spine { position: fixed; top: var(--nav-h); bottom: 0; left: max(16px, 2vw); width: 2px; background: var(--border); z-index: 50; pointer-events: none; }
+.read-spine::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform-origin: top; transform: scaleY(0); }
+@media (max-width: 40rem) { .read-spine { display: none; } }
+@supports not (animation-timeline: scroll()) { .read-spine { display: none; } }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 40rem) {
+    .read-spine::after { animation: spine-grow linear both; animation-timeline: scroll(root); }
+    @keyframes spine-grow { to { transform: scaleY(1); } }
+  }
+  @media (prefers-reduced-motion: reduce) { .read-spine { display: none; } }
+}
