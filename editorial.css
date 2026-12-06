@@ -345,3 +345,4 @@ h1, h2, h3 { text-wrap: balance; }
 .about-journey-title { margin-top: 96px; }
 /* Figures: equal-width digits so numbers line up and do not jitter. */
 .evidence-strip strong, .outcome-num, .follow-num, .stat-num, .capacity-line strong, .property-object { font-variant-numeric: tabular-nums; }
+
