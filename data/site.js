@@ -11,11 +11,11 @@
 const site = {
 
   // Homepage "Currently obsessed with:" line. A random pick on each page load
-  // (never auto-rotates). Visitors cycle by clicking the item, or by
-  // clicking the coffee cup. Add or remove categories freely; each needs a
-  // `noun` for screen readers, and items of { title, by? }.
+  // (never auto-rotates). Visitors cycle with the emoji buttons, or by
+  // clicking the coffee cup. Add or remove categories freely; each needs an
+  // emoji, a `noun` for screen readers, and items of { title, by? }.
   obsessions: [
-    { key: 'show', noun: 'Show', items: [
+    { key: 'show', emoji: '📺', noun: 'Show', items: [
       { title: 'The Mentalist' },
       { title: 'Dexter' },
       { title: 'The Sopranos' },
@@ -24,7 +24,7 @@ const site = {
       { title: 'Suits' },
       { title: 'The Haunting of Hill House' }
     ] },
-    { key: 'book', noun: 'Book', items: [
+    { key: 'book', emoji: '📚', noun: 'Book', items: [
       { title: 'Alchemy', by: 'Rory Sutherland' },
       { title: 'Before the Coffee Gets Cold', by: 'Toshikazu Kawaguchi' },
       { title: 'A Man Called Ove', by: 'Fredrik Backman' },
@@ -34,7 +34,7 @@ const site = {
       { title: 'The Vegetarian', by: 'Han Kang' },
       { title: 'Zero to Scale', by: 'Arindam Paul' }
     ] },
-    { key: 'song', noun: 'Song', items: [
+    { key: 'song', emoji: '🎧', noun: 'Song', items: [
       { title: '505', by: 'Arctic Monkeys' },
       { title: 'Meet Me Halfway', by: 'Black Eyed Peas' },
       { title: 'Instant Crush', by: 'Daft Punk' },

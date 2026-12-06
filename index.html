@@ -65,9 +65,9 @@
             <!--BUILD:obsessions-->
             <div class="obsession" data-obsession>
               <p class="obsession-now"><span class="obsession-label">Currently obsessed with:</span>
-                <span class="obsession-item" data-obsession-item><span class="visually-hidden">Show: </span><span class="obsession-title">The Mentalist</span></span></p>
+                <span class="obsession-item" data-obsession-item><span class="obsession-emoji" aria-hidden="true">📺</span><span class="visually-hidden">Show: </span><span class="obsession-title">The Mentalist</span></span></p>
             </div>
-            <script type="application/json" id="obsession-data">[{"key":"show","noun":"Show","items":[{"title":"The Mentalist"},{"title":"Dexter"},{"title":"The Sopranos"},{"title":"Modern Family"},{"title":"Better Call Saul"},{"title":"Suits"},{"title":"The Haunting of Hill House"}]},{"key":"book","noun":"Book","items":[{"title":"Alchemy","by":"Rory Sutherland"},{"title":"Before the Coffee Gets Cold","by":"Toshikazu Kawaguchi"},{"title":"A Man Called Ove","by":"Fredrik Backman"},{"title":"Contagious","by":"Jonah Berger"},{"title":"The Midnight Library","by":"Matt Haig"},{"title":"Beyond Belief","by":"Nir Eyal"},{"title":"The Vegetarian","by":"Han Kang"},{"title":"Zero to Scale","by":"Arindam Paul"}]},{"key":"song","noun":"Song","items":[{"title":"505","by":"Arctic Monkeys"},{"title":"Meet Me Halfway","by":"Black Eyed Peas"},{"title":"Instant Crush","by":"Daft Punk"},{"title":"Let It Happen","by":"Tame Impala"},{"title":"Mayonaka no Door (Stay With Me)","by":"Miki Matsubara"},{"title":"All the Stars","by":"Kendrick Lamar & SZA"},{"title":"Pompeii","by":"Bastille"},{"title":"Riptide","by":"Vance Joy"}]}]</script>
+            <script type="application/json" id="obsession-data">[{"key":"show","emoji":"📺","noun":"Show","items":[{"title":"The Mentalist"},{"title":"Dexter"},{"title":"The Sopranos"},{"title":"Modern Family"},{"title":"Better Call Saul"},{"title":"Suits"},{"title":"The Haunting of Hill House"}]},{"key":"book","emoji":"📚","noun":"Book","items":[{"title":"Alchemy","by":"Rory Sutherland"},{"title":"Before the Coffee Gets Cold","by":"Toshikazu Kawaguchi"},{"title":"A Man Called Ove","by":"Fredrik Backman"},{"title":"Contagious","by":"Jonah Berger"},{"title":"The Midnight Library","by":"Matt Haig"},{"title":"Beyond Belief","by":"Nir Eyal"},{"title":"The Vegetarian","by":"Han Kang"},{"title":"Zero to Scale","by":"Arindam Paul"}]},{"key":"song","emoji":"🎧","noun":"Song","items":[{"title":"505","by":"Arctic Monkeys"},{"title":"Meet Me Halfway","by":"Black Eyed Peas"},{"title":"Instant Crush","by":"Daft Punk"},{"title":"Let It Happen","by":"Tame Impala"},{"title":"Mayonaka no Door (Stay With Me)","by":"Miki Matsubara"},{"title":"All the Stars","by":"Kendrick Lamar & SZA"},{"title":"Pompeii","by":"Bastille"},{"title":"Riptide","by":"Vance Joy"}]}]</script>
             <!--/BUILD:obsessions-->
           </div>
           <aside class="hero-art" aria-label="Akshat Intelligence. Ideas fuelled by coffee and curiosity.">
@@ -132,7 +132,8 @@
       function render(c, i, announce) {
         var cat = cats[c], it = cat.items[i];
         current = { cat: c, item: i };
-        item.replaceChildren(el('span', 'visually-hidden', cat.noun + ': '), el('span', 'obsession-title', it.title));
+        var emoji = el('span', 'obsession-emoji', cat.emoji); emoji.setAttribute('aria-hidden', 'true');
+        item.replaceChildren(emoji, el('span', 'visually-hidden', cat.noun + ': '), el('span', 'obsession-title', it.title));
         if (it.by) item.append(' ', el('span', 'obsession-by', 'by ' + it.by));
         item.append(el('span', 'visually-hidden', '. Show another.'));
         if (announce) live.textContent = cat.noun + ': ' + it.title + (it.by ? ' by ' + it.by : '');

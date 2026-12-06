@@ -248,6 +248,7 @@
 .obsession-item.is-jiggling { animation: obsession-jiggle .5s ease-in-out; }
 .obsession-title { text-decoration: underline dotted var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
 .obsession-item:hover .obsession-title { text-decoration-style: solid; }
+.obsession-emoji { font-style: normal; margin-right: 6px; }
 .obsession-by { color: var(--text-secondary); }
 @keyframes obsession-jiggle { 0%,100% { transform: rotate(0); } 20% { transform: rotate(-2.5deg); } 40% { transform: rotate(2deg); } 60% { transform: rotate(-1.2deg); } 80% { transform: rotate(.6deg); } }
 /* The coffee cup: shake for another obsession, with spillage. */

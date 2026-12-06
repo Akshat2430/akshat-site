@@ -400,7 +400,7 @@ const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 
 // One obsession as HTML. Mirrors render() in index.html's inline script.
 function obsessionItemHTML(cat, item) {
-  return `<span class="visually-hidden">${esc(cat.noun)}: </span>` +
+  return `<span class="obsession-emoji" aria-hidden="true">${cat.emoji}</span><span class="visually-hidden">${esc(cat.noun)}: </span>` +
     `<span class="obsession-title">${ph(esc(item.title))}</span>${item.by ? ` <span class="obsession-by">by ${ph(esc(item.by))}</span>` : ''}`;
 }
 
@@ -410,7 +410,7 @@ function obsessionItemHTML(cat, item) {
 function renderObsessions() {
   const cats = (site.obsessions || []).filter(c => c && c.items && c.items.length);
   if (!cats.length) return '';
-  const data = cats.map(c => ({ key: c.key, noun: c.noun, items: c.items }));
+  const data = cats.map(c => ({ key: c.key, emoji: c.emoji, noun: c.noun, items: c.items }));
   return `
             <div class="obsession" data-obsession>
               <p class="obsession-now"><span class="obsession-label">Currently obsessed with:</span>
