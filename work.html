@@ -25,11 +25,34 @@
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
+  <!--BUILD:page-jsonld-->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"CollectionPage","url":"https://akshatkharbanda.com/work","name":"Work · Akshat Kharbanda (The Business Backpacker)","description":"Case studies from Akshat Kharbanda: picking the bets that matter, building the first version with AI, and staying until people use it. CHAI, Novo Nordisk and more.","author":{"@id":"https://akshatkharbanda.com/#person"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://akshatkharbanda.com/work/sell-to-customers-who-dont-need-you","name":"How do you sell to customers who think they don't need you?"},{"@type":"ListItem","position":2,"url":"https://akshatkharbanda.com/work/enter-worlds-most-complex-healthcare-market","name":"How do you enter the world's most complex healthcare market?"},{"@type":"ListItem","position":3,"url":"https://akshatkharbanda.com/work/patterns-7000-people-7-countries","name":"How do you find patterns across 7000 people in 7 countries?"},{"@type":"ListItem","position":4,"url":"https://akshatkharbanda.com/work/ai-pilot-that-actually-works","name":"How do you build an AI pilot that actually works?"},{"@type":"ListItem","position":5,"url":"https://akshatkharbanda.com/work/scale-ai-across-30-countries","name":"How do you roll out Generative AI across 30+ countries?"},{"@type":"ListItem","position":6,"url":"https://akshatkharbanda.com/work/shape-market-maternal-ai-devices","name":"How do you shape a market for AI-assisted ultrasound?"},{"@type":"ListItem","position":7,"url":"https://akshatkharbanda.com/work/build-a-ceo-an-ai-workforce","name":"How do you build a CEO an AI workforce that actually holds?"},{"@type":"ListItem","position":8,"url":"https://akshatkharbanda.com/work/brand-for-millions-across-15-countries","name":"How do you define a brand for millions of people across 15 countries?"},{"@type":"ListItem","position":9,"url":"https://akshatkharbanda.com/work/build-a-signal-scanner-for-a-pe-firm","name":"How do you turn a thousand updates into one brief a team actually reads?"},{"@type":"ListItem","position":10,"url":"https://akshatkharbanda.com/work/ai-roadmap-that-pays-back","name":"How do you turn AI wish lists into ROI?"},{"@type":"ListItem","position":11,"url":"https://akshatkharbanda.com/work/build-a-media-tech-business","name":"How do you build a media-tech business?"}]}}
+  </script>
+  <!--/BUILD:page-jsonld-->
 </head>
 
 <body class="page-work">
+  <!--BUILD:nav--><a href="#main-content" class="skip-link">Skip to content</a><nav aria-label="Main navigation">
+        <div class="nav-inner">
+          <a href="./" class="nav-logo">Akshat Kharbanda<small>The Business Backpacker</small></a>
+          <ul class="nav-links">
+            <li><a href="./work" aria-current="page" class="active">Work</a></li><li><a href="./about"  class="">About</a></li>
+            <li><a href="./operator#contact" class="nav-talk" onclick="if(typeof va==='function'){va('event',{name:'cta_click',data:{cta:'primary',section:'nav'}})}">Bring me the gap</a></li>
+          </ul>
+          <button class="nav-mobile-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu" onclick="toggleMobileMenu()">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+        <div class="nav-mobile-menu" id="mobileMenu">
+          <a href="./work" aria-current="page" class="active">Work</a><a href="./about"  class="">About</a>
+          <a href="./operator#contact" class="nav-talk" onclick="if(typeof va==='function'){va('event',{name:'cta_click',data:{cta:'primary',section:'nav'}})}">Bring me the gap</a>
+          <hr class="nav-mobile-divider" />
+          <a href="./creator"  class="">Writing & speaking</a>
+        </div>
+      </nav><!--/BUILD:nav-->
 
-  <main class="page">
+  <main id="main-content" class="page">
     <div class="container">
 
       <header class="illustrated-intro">
@@ -156,13 +179,27 @@
 
       <!-- CTA -->
       <div class="cta-block">
-        <h2 class="cta-title">Got a bet with <em>no owner?</em></h2>
+        <h2 class="cta-title">Got a bet with no owner?</h2>
         <p class="cta-sub">You've got the mandate. I'll build the system.</p>
         <div class="cal-embed-mount" data-location="work_bottom"></div>
       </div>
 
     </div>
   </main>
+  <!--BUILD:footer--><footer>
+        <div class="footer-inner">
+          <span class="footer-name"><svg class="footer-route" viewBox="0 0 160 50" aria-hidden="true"><use href="./public/images/field-marks.svg#route" /></svg>Akshat Kharbanda &copy; 2026</span>
+          <nav class="footer-pages" aria-label="More pages">
+            <a href="./creator"  class="">Writing & speaking</a>
+          </nav>
+          <div class="footer-links">
+            <a href="https://linkedin.com/in/akshat-kharbanda" target="_blank">LinkedIn</a>
+            <a href="https://www.instagram.com/thebusinessbackpacker/" target="_blank">Instagram</a>
+            <a href="https://thebusinessbackpacker.substack.com" target="_blank">Substack</a>
+            <a href="mailto:workwithakshatkharbanda@gmail.com" onclick="if(typeof va==='function'){va('event',{name:'mailto_click',data:{location:'footer'}})}">Email</a>
+          </div>
+        </div>
+      </footer><!--/BUILD:footer-->
 
   <script>
     const bucketMeta = [

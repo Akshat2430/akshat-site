@@ -40,7 +40,7 @@
     --mono:'IBM Plex Mono',ui-monospace,monospace;
   }
   *{box-sizing:border-box}
-  html,body{margin:0}
+  html,body{margin:0;overflow-x:clip}
   body{
     background:var(--cream);
     color:var(--body);
@@ -52,13 +52,13 @@
 
   .brand{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
     border-bottom:1px solid var(--line);padding-bottom:14px}
-  .kick{font-family:var(--sans);text-transform:uppercase;letter-spacing:.18em;font-size:11px;font-weight:600;color:var(--teal)}
+  .kick{font-family:var(--sans);letter-spacing: 0;font-size: 12px;font-weight:600;color:var(--teal)}
   .by{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--muted);white-space:nowrap}
 
   .top{display:flex;align-items:baseline;justify-content:flex-end;margin:26px 0 10px}
   .count{font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
   .bar{height:3px;background:var(--line);border-radius:2px;overflow:hidden}
-  .bar > i{display:block;height:100%;background:var(--clay);width:0;transition:width .35s ease}
+  .bar > i{display:block;height:100%;background:var(--clay);width:100%;transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
 
   .screen{display:none}
   .screen.on{display:block}
@@ -66,7 +66,6 @@
   @media (prefers-reduced-motion:reduce){ .screen,.bar>i{animation:none;transition:none} }
 
   h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.1;margin:0 0 18px;letter-spacing:-.01em;color:var(--ink)}
-  h1 em{font-style:italic;font-weight:500}
   .lede{font-size:18px;color:var(--body);max-width:54ch}
   .meta{margin:24px 0 0;font-size:14px;color:var(--muted);padding-left:18px}
   .meta li{margin:7px 0}
@@ -104,14 +103,15 @@
   .btn-line:hover{border-color:var(--teal)}
   .btn:disabled{opacity:.4;cursor:not-allowed}
   .btn:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+  .btn:active,.opt:active{transform:translateY(1px)}
 
-  .r-kicker{font-family:var(--sans);text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:600;color:var(--teal);margin:0 0 8px}
+  .r-kicker{font-family:var(--sans);letter-spacing: 0;font-size: 12px;font-weight:600;color:var(--teal);margin:0 0 8px}
   .r-pattern{font-family:var(--serif);font-size:42px;font-weight:600;margin:0 0 6px;letter-spacing:-.01em;line-height:1.08;color:var(--ink)}
   .r-band{font-family:var(--mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:22px}
   .callout{background:var(--teal-wash);border:1px solid var(--teal-soft);border-left:3px solid var(--teal);
     border-radius:9px;padding:14px 16px;margin:0 0 22px;font-size:15px;color:var(--ink)}
   .r-body{font-size:17px;line-height:1.62;color:var(--body);margin:0 0 30px}
-  .sec-h{font-family:var(--sans);text-transform:uppercase;letter-spacing:.14em;font-size:11px;color:var(--muted);margin:0 0 12px;font-weight:600}
+  .sec-h{font-family:var(--sans);letter-spacing: 0;font-size: 12px;color:var(--muted);margin:0 0 12px;font-weight:600}
   .weak{display:flex;flex-direction:column;gap:12px;margin-bottom:30px}
   .weak-card{border:1px solid var(--line);border-radius:11px;padding:16px 18px;background:var(--card)}
   .weak-card b{display:block;font-family:var(--serif);font-size:18px;margin-bottom:5px;color:var(--ink)}
@@ -119,7 +119,7 @@
   .weak-experiment{display:block;margin:2px 0 14px;font-size:15px;color:var(--body)}
   .weak-meta{display:flex;flex-wrap:wrap;gap:14px 24px;border-top:1px dashed var(--line);padding-top:12px}
   .weak-meta div{flex:1 1 150px;font-size:13px;color:var(--body)}
-  .weak-meta-label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:3px}
+  .weak-meta-label{display:block;font-size: 12px;letter-spacing: 0;color:var(--muted);margin-bottom:3px}
 
   .cost{border:1px solid var(--line);border-radius:12px;padding:22px;background:var(--card);margin-bottom:30px}
   .cost .big{font-family:var(--serif);font-size:30px;line-height:1.22;font-weight:600;color:var(--ink);letter-spacing:-.01em}
@@ -143,7 +143,7 @@
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
 ::selection { background: #E0A43C; color: #1F3A2B; }
 .situation-move{border-left:3px solid #E0A43C;background:var(--card);padding:16px 18px;margin:18px 0}
-.situation-move span{display:block;font-family:var(--sans);text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:600;color:var(--teal);margin-bottom:6px}
+.situation-move span{display:block;font-family:var(--sans);letter-spacing: 0;font-size: 12px;font-weight:600;color:var(--teal);margin-bottom:6px}
 .next .btn{text-decoration:none}
 .situation-what{font-family:var(--serif);font-size:22px;line-height:1.3;color:var(--ink);margin:22px 0 4px}
 </style>
@@ -168,14 +168,14 @@
   <!-- INTRO -->
   <section class="screen on" id="intro">
     <div style="height:26px"></div>
-    <h1>Where is your AI work <em>actually</em> stuck?</h1>
+    <h1>Where is your AI work actually stuck?</h1>
     <p class="lede">Three questions, under a minute. Most stuck AI work is stuck in one of three places: too many ideas, one person's head, or a pilot that never became a playbook. This tells you which.</p>
     <ul class="meta">
       <li>No email needed to see your result.</li>
       <li>You'll get the situation you're in, what I'd do about it, and one move for this week.</li>
     </ul>
     <div class="nav" style="justify-content:flex-start">
-      <button class="btn btn-primary" onclick="start()">Start the scorecard &rarr;</button>
+      <button class="btn btn-primary" onclick="start()">Start the scorecard</button>
     </div>
   </section>
 
@@ -248,7 +248,7 @@ function render(){
   const q0 = Q[i];
   document.getElementById('qnum').textContent = 'Question ' + (i+1);
   document.getElementById('count').textContent = (i+1) + ' / ' + Q.length;
-  document.getElementById('fill').style.width = (i/Q.length)*100 + '%';
+  document.getElementById('fill').style.transform = 'scaleX(' + (i/Q.length) + ')';
   document.getElementById('qtext').textContent = q0.text;
   const wrap = document.getElementById('opts');
   wrap.innerHTML = '';
@@ -260,7 +260,7 @@ function render(){
     wrap.appendChild(b);
   });
   document.getElementById('back').style.visibility = i===0 ? 'hidden':'visible';
-  document.getElementById('next').innerHTML = i===Q.length-1 ? 'See my result &rarr;' : 'Next &rarr;';
+  document.getElementById('next').innerHTML = i===Q.length-1 ? 'See my result' : 'Next';
   document.getElementById('next').disabled = answers[q0.id]===undefined;
 }
 
@@ -281,7 +281,7 @@ function situation(){
 }
 
 function finish(){
-  document.getElementById('fill').style.width='100%';
+  document.getElementById('fill').style.transform='scaleX(1)';
   document.getElementById('progress').style.display='none';
   const key = situation();
   const r = SITUATION[key];
@@ -294,13 +294,13 @@ function finish(){
     '<div class="situation-move"><span>One move this week</span>'+r.move+'</div>'+
     '<p class="r-body" style="font-size:13px">A read from three answers, not a diagnosis. Check it against what you actually see.</p>'+
     '<div class="related">'+
-      '<div class="related-item"><span>See it done</span><a href="'+r.caseLink.href+'">'+r.caseLink.label+' &rarr;</a></div>'+
-      (r.resource ? '<div class="related-item"><span>Free resource</span><a href="'+r.resource.href+'" target="_blank" rel="noopener">'+r.resource.label+' &rarr;</a></div>' : '')+
+      '<div class="related-item"><span>See it done</span><a href="'+r.caseLink.href+'">'+r.caseLink.label+'</a></div>'+
+      (r.resource ? '<div class="related-item"><span>Free resource</span><a href="'+r.resource.href+'" target="_blank" rel="noopener">'+r.resource.label+'</a></div>' : '')+
     '</div>'+
     '<div class="next">'+
       '<p class="sec-h">Want me to look at yours?</p>'+
       '<p>Bring the half-formed version. You’ll leave the call with a clearer next step, whether or not we work together.</p>'+
-      '<a class="btn btn-primary" href="'+cal+'" target="_blank" rel="noopener" onclick="track(\'consultation_click\',{source:\'scorecard_result\',situation:\''+key+'\'})">Bring me the gap &#8599;</a>'+
+      '<a class="btn btn-primary" href="'+cal+'" target="_blank" rel="noopener" onclick="track(\'consultation_click\',{source:\'scorecard_result\',situation:\''+key+'\'})">Bring me the gap</a>'+
     '</div>'+
     '<div class="restart"><button class="btn btn-ghost" onclick="location.reload()">Start again</button></div>'+
     '<p class="return-link"><a href="/operator">&larr; Back to working with me</a></p>';

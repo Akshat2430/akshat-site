@@ -47,22 +47,27 @@
 </head>
 
 <body class="page-chooser">
+  <!--BUILD:nav--><a href="#main-content" class="skip-link">Skip to content</a><nav aria-label="Main navigation" class="nav-chooser">
+        <div class="nav-inner">
+          <a href="./" class="nav-logo">Akshat Kharbanda<small>The Business Backpacker</small></a>
+        </div>
+      </nav><!--/BUILD:nav-->
 
-  <main class="page">
+  <main id="main-content" class="page">
     <div class="container chooser-wrap">
 
       <div class="chooser-intro">
-        <p class="section-label">The Business Backpacker / Akshat Kharbanda</p>
+        
         <div class="chooser-hero-row">
           <div>
-            <h1 class="chooser-headline page-title">I build the system behind your biggest <em>global bet.</em></h1>
+            <h1 class="chooser-headline page-title">I build the system behind your biggest global bet.</h1>
             <p class="chooser-headline-note">(and share what I learn along the way.)</p>
             <!--BUILD:obsessions-->
             <div class="obsession" data-obsession>
               <p class="obsession-now"><span class="obsession-label">Currently obsessed with:</span>
-                <span class="obsession-item" data-obsession-item><span class="obsession-emoji" aria-hidden="true">📺</span><span class="visually-hidden">Show: </span><span class="obsession-title">The Mentalist</span></span></p>
+                <span class="obsession-item" data-obsession-item><span class="visually-hidden">Show: </span><span class="obsession-title">The Mentalist</span></span></p>
             </div>
-            <script type="application/json" id="obsession-data">[{"key":"show","emoji":"📺","noun":"Show","items":[{"title":"The Mentalist"},{"title":"Dexter"},{"title":"The Sopranos"},{"title":"Modern Family"},{"title":"Better Call Saul"},{"title":"Suits"},{"title":"The Haunting of Hill House"}]},{"key":"book","emoji":"📚","noun":"Book","items":[{"title":"Alchemy","by":"Rory Sutherland"},{"title":"Before the Coffee Gets Cold","by":"Toshikazu Kawaguchi"},{"title":"A Man Called Ove","by":"Fredrik Backman"},{"title":"Contagious","by":"Jonah Berger"},{"title":"The Midnight Library","by":"Matt Haig"},{"title":"Beyond Belief","by":"Nir Eyal"},{"title":"The Vegetarian","by":"Han Kang"},{"title":"Zero to Scale","by":"Arindam Paul"}]},{"key":"song","emoji":"🎧","noun":"Song","items":[{"title":"505","by":"Arctic Monkeys"},{"title":"Meet Me Halfway","by":"Black Eyed Peas"},{"title":"Instant Crush","by":"Daft Punk"},{"title":"Let It Happen","by":"Tame Impala"},{"title":"Mayonaka no Door (Stay With Me)","by":"Miki Matsubara"},{"title":"All the Stars","by":"Kendrick Lamar & SZA"},{"title":"Pompeii","by":"Bastille"},{"title":"Riptide","by":"Vance Joy"}]}]</script>
+            <script type="application/json" id="obsession-data">[{"key":"show","noun":"Show","items":[{"title":"The Mentalist"},{"title":"Dexter"},{"title":"The Sopranos"},{"title":"Modern Family"},{"title":"Better Call Saul"},{"title":"Suits"},{"title":"The Haunting of Hill House"}]},{"key":"book","noun":"Book","items":[{"title":"Alchemy","by":"Rory Sutherland"},{"title":"Before the Coffee Gets Cold","by":"Toshikazu Kawaguchi"},{"title":"A Man Called Ove","by":"Fredrik Backman"},{"title":"Contagious","by":"Jonah Berger"},{"title":"The Midnight Library","by":"Matt Haig"},{"title":"Beyond Belief","by":"Nir Eyal"},{"title":"The Vegetarian","by":"Han Kang"},{"title":"Zero to Scale","by":"Arindam Paul"}]},{"key":"song","noun":"Song","items":[{"title":"505","by":"Arctic Monkeys"},{"title":"Meet Me Halfway","by":"Black Eyed Peas"},{"title":"Instant Crush","by":"Daft Punk"},{"title":"Let It Happen","by":"Tame Impala"},{"title":"Mayonaka no Door (Stay With Me)","by":"Miki Matsubara"},{"title":"All the Stars","by":"Kendrick Lamar & SZA"},{"title":"Pompeii","by":"Bastille"},{"title":"Riptide","by":"Vance Joy"}]}]</script>
             <!--/BUILD:obsessions-->
           </div>
           <aside class="hero-art" aria-label="Akshat Intelligence. Ideas fuelled by coffee and curiosity.">
@@ -76,20 +81,31 @@
         <a class="entrance-work" href="operator" onclick="if(typeof va==='function'){va('event',{name:'tool_entry_click',data:{source:'chooser',tool:'operator'}})}">
           <img src="public/images/spkimg2.jpeg" alt="Akshat presenting to a room" width="1280" height="960" />
           <div class="entrance-work-copy">
-            <div class="entrance-top"><span>01 / Work with me</span><span aria-hidden="true">↗</span></div>
+            <div class="entrance-top"><span>Work with me</span></div>
             <h2>Too important to ignore.<br>Too new to own?</h2>
-            <span class="entrance-link">Explore the work <span aria-hidden="true">→</span></span>
+            <span class="entrance-link">Explore the work</span>
           </div>
         </a>
         <a class="entrance-stories" href="creator" onclick="if(typeof va==='function'){va('event',{name:'tool_entry_click',data:{source:'chooser',tool:'creator'}})}">
           <img src="public/images/spkimg1.jpeg" alt="Akshat speaking to an audience" width="1280" height="1695" />
-          <div class="entrance-story-copy"><div class="entrance-top"><span>02 / Create with me</span><span aria-hidden="true">↗</span></div><h2>Notes from<br>a curious global mind.</h2><span class="entrance-link">Follow the detours <span aria-hidden="true">→</span></span></div>
+          <div class="entrance-story-copy"><div class="entrance-top"><span>Create with me</span></div><h2>Notes from<br>a curious global mind.</h2><span class="entrance-link">Follow the detours</span></div>
         </a>
       </div>
-      <div class="entrance-bottom"><a href="about">A little about me →</a></div>
+      <div class="entrance-bottom"><a href="about">A little about me</a></div>
 
     </div>
   </main>
+  <!--BUILD:footer--><footer>
+        <div class="footer-inner">
+          <span class="footer-name"><svg class="footer-route" viewBox="0 0 160 50" aria-hidden="true"><use href="./public/images/field-marks.svg#route" /></svg>Akshat Kharbanda &copy; 2026</span>
+          <div class="footer-links">
+            <a href="https://linkedin.com/in/akshat-kharbanda" target="_blank">LinkedIn</a>
+            <a href="https://www.instagram.com/thebusinessbackpacker/" target="_blank">Instagram</a>
+            <a href="https://thebusinessbackpacker.substack.com" target="_blank">Substack</a>
+            <a href="mailto:workwithakshatkharbanda@gmail.com" onclick="if(typeof va==='function'){va('event',{name:'mailto_click',data:{location:'footer'}})}">Email</a>
+          </div>
+        </div>
+      </footer><!--/BUILD:footer-->
 
   <script>
     // "Currently obsessed with": a random pick per visit. Click the item for
@@ -116,8 +132,7 @@
       function render(c, i, announce) {
         var cat = cats[c], it = cat.items[i];
         current = { cat: c, item: i };
-        var emoji = el('span', 'obsession-emoji', cat.emoji); emoji.setAttribute('aria-hidden', 'true');
-        item.replaceChildren(emoji, el('span', 'visually-hidden', cat.noun + ': '), el('span', 'obsession-title', it.title));
+        item.replaceChildren(el('span', 'visually-hidden', cat.noun + ': '), el('span', 'obsession-title', it.title));
         if (it.by) item.append(' ', el('span', 'obsession-by', 'by ' + it.by));
         item.append(el('span', 'visually-hidden', '. Show another.'));
         if (announce) live.textContent = cat.noun + ': ' + it.title + (it.by ? ' by ' + it.by : '');

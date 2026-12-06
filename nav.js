@@ -1,7 +1,12 @@
-// nav.js — shared navigation injected on every page
+// nav.js — shared navigation and footer.
 // Site is split into two zones (operator / creator) plus a chooser landing
 // page at the root. Each zone gets its own primary nav; the chooser gets a
 // stripped-down header with no persona-specific links.
+//
+// build.js calls navMarkup() at build time and writes the nav and footer into
+// each page between BUILD:nav / BUILD:footer markers, so crawlers that do not
+// run JavaScript (GPTBot, PerplexityBot, ClaudeBot) still see every link. In
+// the browser this file only injects them when a page was not pre-rendered.
 
 function getCurrentPage() {
   const path = window.location.pathname;
@@ -26,9 +31,7 @@ function getZone(current) {
   return 'operator'; // about and any unmatched page default here
 }
 
-function injectNav() {
-  const root = getRoot();
-  const current = getCurrentPage();
+function navMarkup(current, root, year) {
   const zone = getZone(current);
   const linkHTML = l => `<a href="${l.href}" ${current === l.key ? 'aria-current="page"' : ''} class="${current === l.key ? 'active' : ''}">${l.label}</a>`;
 
@@ -45,7 +48,7 @@ function injectNav() {
     footerHTML = `
       <footer>
         <div class="footer-inner">
-          <span class="footer-name"><svg class="footer-route" viewBox="0 0 160 50" aria-hidden="true"><use href="${root}public/images/field-marks.svg#route" /></svg>Akshat Kharbanda &copy; ${new Date().getFullYear()}</span>
+          <span class="footer-name"><svg class="footer-route" viewBox="0 0 160 50" aria-hidden="true"><use href="${root}public/images/field-marks.svg#route" /></svg>Akshat Kharbanda &copy; ${year}</span>
           <div class="footer-links">
             <a href="https://linkedin.com/in/akshat-kharbanda" target="_blank">LinkedIn</a>
             <a href="https://www.instagram.com/thebusinessbackpacker/" target="_blank">Instagram</a>
@@ -67,7 +70,7 @@ function injectNav() {
         ];
     // Operator zone uses the sitewide primary CTA label; creator keeps its own.
     const talkLink = isOperator
-      ? { href: `${root}operator#contact`, label: 'Bring me the gap ↗', track: 'nav' }
+      ? { href: `${root}operator#contact`, label: 'Bring me the gap', track: 'nav' }
       : { href: `${root}creator#contact`, label: "Let's talk" };
     const talkHTML = `<a href="${talkLink.href}" class="nav-talk"${talkLink.track ? ` onclick="if(typeof va==='function'){va('event',{name:'cta_click',data:{cta:'primary',section:'nav'}})}"` : ''}>${talkLink.label}</a>`;
     const secondaryLinks = isOperator
@@ -102,7 +105,7 @@ function injectNav() {
     footerHTML = `
       <footer>
         <div class="footer-inner">
-          <span class="footer-name"><svg class="footer-route" viewBox="0 0 160 50" aria-hidden="true"><use href="${root}public/images/field-marks.svg#route" /></svg>Akshat Kharbanda &copy; ${new Date().getFullYear()}</span>
+          <span class="footer-name"><svg class="footer-route" viewBox="0 0 160 50" aria-hidden="true"><use href="${root}public/images/field-marks.svg#route" /></svg>Akshat Kharbanda &copy; ${year}</span>
           <nav class="footer-pages" aria-label="More pages">
             ${secondaryLinks.map(linkHTML).join('')}
           </nav>
@@ -117,9 +120,15 @@ function injectNav() {
     `;
   }
 
+  return { navHTML, footerHTML };
+}
+
+function injectNav() {
   const main = document.querySelector('main');
   if (main) { main.id = 'main-content'; main.tabIndex = -1; main.setAttribute('aria-label', document.title.split(' · ')[0]); }
-  document.body.insertAdjacentHTML('afterbegin', navHTML);
+  const prerendered = !!document.querySelector('body > nav');
+  const { navHTML, footerHTML } = navMarkup(getCurrentPage(), getRoot(), new Date().getFullYear());
+  if (!prerendered) document.body.insertAdjacentHTML('afterbegin', navHTML);
   document.addEventListener('keydown', event => {
     const menu = document.getElementById('mobileMenu');
     if (event.key === 'Escape' && menu && menu.classList.contains('open')) {
@@ -136,7 +145,7 @@ function injectNav() {
       el.addEventListener('keydown', event => { if (event.key === 'Enter') el.click(); });
     }
   });
-  document.body.insertAdjacentHTML('beforeend', footerHTML);
+  if (!prerendered) document.body.insertAdjacentHTML('beforeend', footerHTML);
 }
 
 function toggleMobileMenu() {
@@ -145,4 +154,5 @@ function toggleMobileMenu() {
   document.querySelector('.nav-mobile-toggle').setAttribute('aria-expanded', String(open));
 }
 
-document.addEventListener('DOMContentLoaded', injectNav);
+if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded', injectNav);
+if (typeof module !== 'undefined') module.exports = { navMarkup };

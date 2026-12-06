@@ -52,13 +52,30 @@
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
 </head>
 <body>
+  <!--BUILD:nav--><a href="#main-content" class="skip-link">Skip to content</a><nav aria-label="Main navigation">
+        <div class="nav-inner">
+          <a href="../" class="nav-logo">Akshat Kharbanda<small>The Business Backpacker</small></a>
+          <ul class="nav-links">
+            <li><a href="../work" aria-current="page" class="active">Work</a></li><li><a href="../about"  class="">About</a></li>
+            <li><a href="../operator#contact" class="nav-talk" onclick="if(typeof va==='function'){va('event',{name:'cta_click',data:{cta:'primary',section:'nav'}})}">Bring me the gap</a></li>
+          </ul>
+          <button class="nav-mobile-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu" onclick="toggleMobileMenu()">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+        <div class="nav-mobile-menu" id="mobileMenu">
+          <a href="../work" aria-current="page" class="active">Work</a><a href="../about"  class="">About</a>
+          <a href="../operator#contact" class="nav-talk" onclick="if(typeof va==='function'){va('event',{name:'cta_click',data:{cta:'primary',section:'nav'}})}">Bring me the gap</a>
+          <hr class="nav-mobile-divider" />
+          <a href="../creator"  class="">Writing & speaking</a>
+        </div>
+      </nav><!--/BUILD:nav-->
 
-<main class="page">
+<main id="main-content" class="page">
   <div class="container">
     <div id="case-content"><!--BUILD:START-->
     <div class="case-hero">
-      <a href="../work" class="case-back">← Back to work</a>
-      <span class="tag tag-Scale">Scale</span>
+      <a href="../work" class="case-back">Back to work</a>
       <h1 class="case-title">How do you build a CEO an AI workforce that actually holds?</h1>
       <p class="case-subtitle">Hundred small extractions → one dedicated agent each</p>
       <div class="case-meta">
@@ -137,18 +154,32 @@
       <h2 class="cta-title">Got a similar problem?</h2>
       <p class="cta-sub">Tell me what you're working on. I'll tell you if it's a fit.</p>
       <div class="contact-form-mount" data-location="case_build-a-ceo-an-ai-workforce"></div>
-      <p class="cta-fallback">Prefer email? <a href="mailto:workwithakshatkharbanda@gmail.com" onclick="if(typeof va==='function'){va('event',{name:'mailto_click',data:{location:'case_build-a-ceo-an-ai-workforce'}})}">workwithakshatkharbanda@gmail.com →</a></p>
+      <p class="cta-fallback">Prefer email? <a href="mailto:workwithakshatkharbanda@gmail.com" onclick="if(typeof va==='function'){va('event',{name:'mailto_click',data:{location:'case_build-a-ceo-an-ai-workforce'}})}">workwithakshatkharbanda@gmail.com</a></p>
     </div>
 
     <hr class="divider" />
 
     <div class="case-nav">
-      <a href="shape-market-maternal-ai-devices" class="case-nav-btn">← How do you shape a market for AI-assiste…</a>
-      <a href="brand-for-millions-across-15-countries" class="case-nav-btn">How do you define a brand for millions o… →</a>
+      <a href="shape-market-maternal-ai-devices" class="case-nav-link"><span class="case-nav-dir">Previous case</span><span class="case-nav-q">How do you shape a market for AI-assisted ultrasound?</span></a>
+      <a href="brand-for-millions-across-15-countries" class="case-nav-link case-nav-next"><span class="case-nav-dir">Next case</span><span class="case-nav-q">How do you define a brand for millions of people across 15 countries?</span></a>
     </div>
   <!--BUILD:END--></div>
   </div>
 </main>
+  <!--BUILD:footer--><footer>
+        <div class="footer-inner">
+          <span class="footer-name"><svg class="footer-route" viewBox="0 0 160 50" aria-hidden="true"><use href="../public/images/field-marks.svg#route" /></svg>Akshat Kharbanda &copy; 2026</span>
+          <nav class="footer-pages" aria-label="More pages">
+            <a href="../creator"  class="">Writing & speaking</a>
+          </nav>
+          <div class="footer-links">
+            <a href="https://linkedin.com/in/akshat-kharbanda" target="_blank">LinkedIn</a>
+            <a href="https://www.instagram.com/thebusinessbackpacker/" target="_blank">Instagram</a>
+            <a href="https://thebusinessbackpacker.substack.com" target="_blank">Substack</a>
+            <a href="mailto:workwithakshatkharbanda@gmail.com" onclick="if(typeof va==='function'){va('event',{name:'mailto_click',data:{location:'footer'}})}">Email</a>
+          </div>
+        </div>
+      </footer><!--/BUILD:footer-->
 
 <script>
 // Progressive-enhancement fallback. Production pages ship the case body pre-rendered
@@ -205,8 +236,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   mount.innerHTML = `
     <div class="case-hero">
-      <a href="../work" class="case-back">← Back to work</a>
-      <span class="tag tag-${c.category}">${c.category}</span>
+      <a href="../work" class="case-back">Back to work</a>
       <h1 class="case-title">${c.question}</h1>
       <p class="case-subtitle">${c.subtitle}</p>
       <div class="case-meta">
@@ -272,14 +302,14 @@ document.addEventListener('DOMContentLoaded', function () {
       <h2 class="cta-title">Got a similar problem?</h2>
       <p class="cta-sub">Tell me what you're working on. I'll tell you if it's a fit.</p>
       <div class="contact-form-mount" data-location="case_${c.slug}"></div>
-      <p class="cta-fallback">Prefer email? <a href="mailto:workwithakshatkharbanda@gmail.com" onclick="if(typeof va==='function'){va('event',{name:'mailto_click',data:{location:'case_${c.slug}'}})}">workwithakshatkharbanda@gmail.com →</a></p>
+      <p class="cta-fallback">Prefer email? <a href="mailto:workwithakshatkharbanda@gmail.com" onclick="if(typeof va==='function'){va('event',{name:'mailto_click',data:{location:'case_${c.slug}'}})}">workwithakshatkharbanda@gmail.com</a></p>
     </div>
 
     <hr class="divider" />
 
     <div class="case-nav">
-      ${prev ? `<a href="${prev.slug}" class="case-nav-btn">← ${prev.question.substring(0, 40)}…</a>` : '<span></span>'}
-      ${next ? `<a href="${next.slug}" class="case-nav-btn">${next.question.substring(0, 40)}… →</a>` : '<span></span>'}
+      ${prev ? `<a href="${prev.slug}" class="case-nav-link"><span class="case-nav-dir">Previous case</span><span class="case-nav-q">${prev.question}</span></a>` : '<span></span>'}
+      ${next ? `<a href="${next.slug}" class="case-nav-link case-nav-next"><span class="case-nav-dir">Next case</span><span class="case-nav-q">${next.question}</span></a>` : '<span></span>'}
     </div>
   `;
 });
