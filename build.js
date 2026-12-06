@@ -372,7 +372,7 @@ function renderPratfalls() {
       <hr class="divider" />
 
       <section class="pratfall-section" aria-labelledby="pratfall-title">
-        <h2 id="pratfall-title" class="section-title">Bets I got wrong.</h2>
+        <h2 id="pratfall-title" class="section-title">Bets I got wrong</h2>
         <p class="pratfall-sub">(You learn more from the detours.)</p>
         <ol class="pratfall-list">${items.map(p => `
           <li class="pratfall">
