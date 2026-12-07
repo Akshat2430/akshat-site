@@ -137,6 +137,8 @@
 
   .next{border-top:1px solid var(--line);padding-top:24px;margin-bottom:20px}
   .next p{margin:0 0 16px;font-size:16px;line-height:1.6;color:var(--body)}
+  .next p.loom-offer{margin:20px 0 0;font-size:14px;color:var(--muted)}
+  .next p.loom-offer a{color:var(--teal);font-weight:600}
   .action-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
   .copied-flag{font-size:12px;color:var(--teal);margin-left:8px;font-weight:600}
 
@@ -230,17 +232,17 @@ const Q = [
 const SITUATION = {
   ideas: { name:'Too many ideas.',
     body:"Everyone has a list. Nobody has picked. Every idea gets a little attention, so none of them gets enough to work. The fix isn't another idea. It's a shorter list.",
-    what:'Pick the few bets that matter.',
+    what:'Pick the few bets that matter. That’s the Shortlist.',
     move:'Write down every AI idea in flight. Next to each, write who owns it and which decision it would change. Cross out every line where either answer is blank.',
     caseLink:{ href:'../work/enter-worlds-most-complex-healthcare-market', label:'From a vast market to 5 states, 7 channels and the first 100 customers' } },
   head: { name:"It lives in one person's head.",
     body:"Something works, but only because one person knows how to run it. It can't grow past them, and it walks out the door when they do.",
-    what:'Build the first version of the system with AI.',
+    what:'Build the first version of the system with AI. That’s the First Version.',
     move:'Ask that person to record themselves doing the task once, start to finish, talking out loud. That recording is the spec for the first version.',
     caseLink:{ href:'../work/build-a-ceo-an-ai-workforce', label:"A CEO's hundred small daily look-ups, now one agent each" } },
   pilot: { name:'The pilot never became a playbook.',
     body:"The pilot worked. Then the people it was built for went back to the old way, or its champion moved on. A pilot proves the tool works. A playbook changes what people do.",
-    what:'Stay until people actually use it. Then hand it over.',
+    what:'Stay until people actually use it. Then hand it over. That’s the Next Bet.',
     move:'Pick one person who should be using the pilot and isn’t. Sit with them for 30 minutes while they do one real task with it. Write down every place they get stuck.',
     caseLink:{ href:'../work/scale-ai-across-30-countries', label:'How CHAI went from a licence everyone has to a tool most people use' },
     resource:{ href:'../public/downloads/internal-ai-champions-playbook.pdf', label:'AI Champions Playbook (PDF)' } },
@@ -294,6 +296,7 @@ function finish(){
   const key = situation();
   const r = SITUATION[key];
   const cal = 'https://cal.com/akshatkharbanda/strategy-call';
+  const mail = 'mailto:workwithakshatkharbanda@gmail.com?subject=' + encodeURIComponent('Scorecard: ' + r.name.replace(/\.$/, ''));
   let html =
     '<p class="r-kicker">Where your AI work is stuck</p>'+
     '<h2 class="r-pattern">'+r.name+'</h2>'+
@@ -308,7 +311,8 @@ function finish(){
     '<div class="next">'+
       '<p class="sec-h">Want me to look at yours?</p>'+
       '<p>Bring the half-formed version. You’ll leave the call with a clearer next step, whether or not we work together.</p>'+
-      '<a class="btn btn-primary" href="'+cal+'" target="_blank" rel="noopener" onclick="track(\'consultation_click\',{source:\'scorecard_result\',situation:\''+key+'\'})">Bring me the gap</a>'+
+      '<a class="btn btn-primary" href="'+cal+'" target="_blank" rel="noopener" onclick="track(\'consultation_click\',{source:\'scorecard_result\',situation:\''+key+'\'})">Book a call</a>'+
+      '<p class="loom-offer">If a call feels early, email me your rollout or your idea list. I’ll send back a 15-minute Loom and a one-page fix list. <a href="'+mail+'" onclick="track(\'loom_request_click\',{situation:\''+key+'\'})">Email it to me</a></p>'+
     '</div>'+
     '<div class="restart"><button class="btn btn-ghost" onclick="location.reload()">Start again</button></div>'+
     '<p class="return-link"><a href="/operator">&larr; Back to working with me</a></p>';

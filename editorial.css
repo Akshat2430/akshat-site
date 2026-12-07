@@ -182,6 +182,10 @@
 .stall-fix-label { font: 400 27px/1.25 var(--font-serif); color: var(--text-primary); margin-bottom: 8px; }
 .stall-fix-label span { color: var(--accent); }
 .stall-fix p:not(.stall-fix-label) { font-size: 16px; line-height: 1.7; color: var(--text-primary); }
+.stall-entry { padding-top: 24px; border-top: 1px solid var(--border-strong); }
+.stall-entry p { font-size: 15px; line-height: 1.65; color: var(--text-secondary); max-width: 64ch; }
+.stall-entry a { color: var(--text-primary); text-decoration: underline; text-underline-offset: 3px; }
+.stall-entry strong { color: var(--text-primary); font-weight: 600; }
 
 /* Contact: honest scarcity and the end-of-page sign-off. */
 .capacity-line { display: inline-block; font-size: 14px; color: var(--text-primary); border: 1px dashed var(--border-strong); padding: 8px 16px; margin: 4px 0 0; }
