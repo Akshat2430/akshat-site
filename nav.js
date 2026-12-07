@@ -70,7 +70,7 @@ function navMarkup(current, root, year) {
         ];
     // Operator zone uses the sitewide primary CTA label; creator keeps its own.
     const talkLink = isOperator
-      ? { href: `${root}operator#contact`, label: 'Bring me the gap', track: 'nav' }
+      ? { href: `${root}operator#contact`, label: 'Book a call', track: 'nav' }
       : { href: `${root}creator#contact`, label: "Let's talk" };
     const talkHTML = `<a href="${talkLink.href}" class="nav-talk"${talkLink.track ? ` onclick="if(typeof va==='function'){va('event',{name:'cta_click',data:{cta:'primary',section:'nav'}})}"` : ''}>${talkLink.label}</a>`;
     const secondaryLinks = isOperator
