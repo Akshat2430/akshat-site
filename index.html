@@ -38,8 +38,10 @@
 
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="editorial.css" />
+  <script>document.documentElement.classList.add('js');</script>
   <script src="nav.js" defer></script>
   <script src="hello.js" defer></script>
+  <script src="public/js/hero-motion.js" defer></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
@@ -73,7 +75,32 @@
           </div>
           <aside class="hero-art" aria-label="Akshat Intelligence. Ideas fuelled by coffee and curiosity.">
             <p class="signature"><span class="visually-hidden">Akshat Intelligence, not artificial intelligence.</span><span aria-hidden="true"><s>Artificial</s> <em>Akshat</em></span><span aria-hidden="true">Intelligence.</span></p>
-            <svg class="coffee-art" viewBox="0 0 400 360" aria-hidden="true"><use href="public/images/field-marks.svg#coffee" /></svg>
+            <!-- Live portrait: hero-motion.js prints the photo as a two-tone dither on a canvas;
+                 the cursor (or a tap) develops the real photo. Without JS the photo shows as is. -->
+            <figure class="portrait" data-portrait>
+              <picture>
+                <source srcset="public/images/akshat-coffee.webp" type="image/webp" />
+                <img class="portrait-img" src="public/images/akshat-coffee.jpg" alt="Akshat Kharbanda smiling, holding a cup of coffee" width="960" height="1200" fetchpriority="high" />
+              </picture>
+            </figure>
+            <!-- The coffee drawing from field-marks.svg#coffee, inlined so steam, glass and drink can move. -->
+            <svg class="coffee-art" viewBox="0 0 400 360" fill="none" aria-hidden="true" data-live-cup>
+              <defs><clipPath id="cup-inside"><ellipse cx="206" cy="101" rx="83" ry="16" /><path d="m124 104 23 147c5 23 114 25 121-2l20-145z" /></clipPath></defs>
+              <circle cx="205" cy="167" r="125" fill="#E0A43C" />
+              <g stroke="#1F3A2B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                <path stroke="#E0A43C" d="m94 75-19-12m11 40-27-1m39 26-20 12" />
+                <path stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 7" d="M39 195c-54 63 51 128 65 89 11-32-58-4-36 49" />
+                <g class="cup-tilt">
+                  <g class="cup-steam" stroke="currentColor"><path d="M165 69c-18-18 16-24 4-43" /><path d="M201 61c-15-18 16-26 5-46" /><path d="M235 71c-11-13 15-23 8-35" /></g>
+                  <path fill="#DDE5DA" d="m122 102 25 149c5 23 114 25 121-2l22-147" />
+                  <ellipse cx="206" cy="101" rx="84" ry="17" fill="#DDE5DA" />
+                  <g clip-path="url(#cup-inside)"><g class="cup-drink"><path d="M100 112c38 15 132 15 210-1" /><path class="cup-drink-mid" d="M144 145c40 13 79 13 133 0" /></g></g>
+                  <path d="M159 215c13-31 56-32 75-5" />
+                  <path fill="#DDE5DA" d="M369 345c-30-37-35-58-54-73-10-9-31-16-45-20l-29-14c-18-9-29 8-14 20l28 18-56-14-35-29c-10-9-23 0-18 12l23 30-37-28-24-35c-9-12-24-3-17 11l18 38c13 18 29 36 47 47 20 12 60 8 83 16l28 28" />
+                  <path d="m164 234-8-27c-4-14-22-10-20 4l6 35M257 278l-27 5M316 293l17 24" />
+                </g>
+              </g>
+            </svg>
             <p class="hand-note">Serious about the work.<br>A little less about myself.</p>
           </aside>
         </div>
