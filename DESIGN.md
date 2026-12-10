@@ -65,3 +65,11 @@ Driven by Vercel Analytics (5 Oct to 1 Dec 2026, ~360 visitors).
 - **Nav:** operator zone is Work · About · Book a call (footer: Writing & speaking). Creator zone is About · Let's talk (footer: Working with me).
 - **Mobile homepage (≤700px):** pure-CSS reorder. `.chooser-intro`, `.chooser-hero-row` and its inner div become `display: contents`; `.chooser-wrap` is a one-column grid; a `::before` paints the green band behind rows 1 to 3 (label, headline, note); the doors are row 4; obsession and coffee art follow on light tokens. Every item must have `grid-column: 1` or the band pushes it into an implicit column.
 - **AI Scorecard (`tools/adoption-scorecard`):** now 3 questions, one option per situation (ideas / head / pilot). Majority wins; a three-way split goes to question 1. Events: `tool_start`, `tool_answer {q, step, situation}`, `tool_complete {situation}`, `consultation_click {source:'scorecard_result', situation}`, all with `version:'3q'`.
+
+## About as the entity page (Dec 2026, branch `about-entity-page`)
+About is the page AI answers cite for "who is Akshat Kharbanda", so it carries plain facts as well as the voice: At a glance, What I do (the Operator offer names), how pricing works (no numbers, by choice), Results (public figures only, each linked to its case), What people say (verbatim LinkedIn recommendations; mark cuts with "…"), the travel map, Picked up along the way, and Questions people ask.
+
+- **One-liner:** `ONE_LINER` in `data/person.js` is the Person `description`. Keep it word for word the same as the first FAQ answer, `llms.txt`, the GitHub profile README and the Substack about page.
+- **FAQ schema comes from the visible FAQ.** `build.js` reads each `<h3 class="faq-q">` + `<p class="faq-a">` pair on about.html into FAQPage JSON-LD and fails the build if none are found. Edit the page, never the schema.
+- **Freshness:** bump `ABOUT_UPDATED` in `data/person.js` when About content changes. It drives the visible "Last updated" line and ProfilePage `dateModified`.
+- FAQ answers are third person on purpose (the sentence a model lifts); the rest of the page stays first person.

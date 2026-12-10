@@ -31,7 +31,7 @@ const { execSync } = require('child_process');
 // Archived cases keep their content in data/cases.js but are not built, listed or
 // put in the sitemap. Their URLs redirect to /work (see vercel.json).
 const cases = require('./data/cases.js').filter(c => !c.archived);
-const { SITE, PERSON_ID, person } = require('./data/person.js');
+const { SITE, PERSON_ID, ABOUT_UPDATED, person } = require('./data/person.js');
 const site = require('./data/site.js');
 const { navMarkup } = require('./nav.js');
 
@@ -337,15 +337,46 @@ function buildPerson() {
     'index.html': { "@context": "https://schema.org", "@graph": [website, person] },
     'about.html': {
       "@context": "https://schema.org",
-      "@type": "ProfilePage",
-      "url": `${SITE}/about`,
-      "mainEntity": person
+      "@graph": [
+        {
+          "@type": "ProfilePage",
+          "@id": `${SITE}/about#profile`,
+          "url": `${SITE}/about`,
+          "name": pageTitle('about.html'),
+          "description": pageDesc('about.html'),
+          "dateModified": ABOUT_UPDATED,
+          "mainEntity": person
+        },
+        aboutFaq()
+      ]
     }
   };
   for (const [file, obj] of Object.entries(pages)) {
     write(file, replaceBetween(read(file), '<!--BUILD:person-jsonld-->', '<!--/BUILD:person-jsonld-->', jsonLd(obj)));
   }
+  // Visible freshness line under the About H1, from the same date as dateModified.
+  write('about.html', replaceBetween(read('about.html'), '<!--BUILD:about-updated-->', '<!--/BUILD:about-updated-->',
+    `<p class="about-updated">Last updated <time datetime="${ABOUT_UPDATED}">${FULL_MONTHS[+ABOUT_UPDATED.slice(5, 7) - 1]} ${ABOUT_UPDATED.slice(0, 4)}</time></p>`));
   return Object.keys(pages).length;
+}
+
+// FAQPage JSON-LD from the visible About FAQ, so the two can never drift.
+// Each question is <h3 class="faq-q"> followed by <p class="faq-a">.
+const FULL_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+function aboutFaq() {
+  const text = h => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
+  const pairs = [...read('about.html').matchAll(/<h3 class="faq-q">([\s\S]*?)<\/h3>\s*<p class="faq-a">([\s\S]*?)<\/p>/g)];
+  if (!pairs.length) throw new Error('build.js: no FAQ found on about.html (faq-q / faq-a classes)');
+  return {
+    "@type": "FAQPage",
+    "@id": `${SITE}/about#faq`,
+    "url": `${SITE}/about`,
+    "mainEntity": pairs.map(([, q, a]) => ({
+      "@type": "Question",
+      "name": text(q),
+      "acceptedAnswer": { "@type": "Answer", "text": text(a) }
+    }))
+  };
 }
 
 /* ---------------------------------------------- operator: capacity line */
