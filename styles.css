@@ -2416,27 +2416,30 @@ footer { background: var(--green); border-top: 0; }
   .page-chooser .chooser-hero-row,
   .page-chooser .chooser-hero-row > div { display: contents; }
   .page-chooser .chooser-wrap::before {
-    content: ''; grid-column: 1; grid-row: 1 / 4; z-index: 0;
+    content: ''; grid-column: 1; grid-row: 1 / 5; z-index: 0;
     background: var(--green); box-shadow: 0 0 0 100vmax var(--green);
     clip-path: inset(-400px -100vmax 0 -100vmax);
   }
   .page-chooser .chooser-intro > .section-label, .page-chooser .chooser-headline, .page-chooser .chooser-headline-note,
+  .page-chooser .home-cta,
   .page-chooser .entrance-grid, .page-chooser .obsession, .page-chooser .hero-art, .page-chooser .entrance-bottom { grid-column: 1; }
   .page-chooser .chooser-intro > .section-label { grid-row: 1; }
   .page-chooser .chooser-headline { grid-row: 2; margin-top: 16px; }
-  .page-chooser .chooser-headline-note { grid-row: 3; padding-bottom: 32px; }
+  .page-chooser .chooser-headline-note { grid-row: 3; }
+  .page-chooser .home-cta { grid-row: 4; margin-top: 20px; padding-bottom: 32px; }
   .page-chooser .chooser-intro > .section-label,
   .page-chooser .chooser-headline,
-  .page-chooser .chooser-headline-note { position: relative; z-index: 1; }
-  .page-chooser .entrance-grid { grid-row: 4; margin-top: 24px; }
+  .page-chooser .chooser-headline-note,
+  .page-chooser .home-cta { position: relative; z-index: 1; }
+  .page-chooser .entrance-grid { grid-row: 5; margin-top: 24px; }
   .page-chooser .entrance-work, .page-chooser .entrance-stories,
   .page-chooser .entrance-work-copy, .page-chooser .entrance-story-copy { min-height: 230px; }
   .page-chooser .entrance-work-copy h2, .page-chooser .entrance-story-copy h2 { font-size: 28px; padding-top: 20px; }
   .page-chooser .entrance-work-copy, .page-chooser .entrance-story-copy { padding: 24px 24px; }
   .page-chooser .entrance-grid { gap: 16px; }
-  .page-chooser .obsession { grid-row: 5; margin-top: 32px; }
-  .page-chooser .hero-art { grid-row: 6; margin-top: 16px; }
-  .page-chooser .entrance-bottom { grid-row: 7; }
+  .page-chooser .obsession { grid-row: 6; margin-top: 32px; }
+  .page-chooser .hero-art { grid-row: 7; margin-top: 16px; }
+  .page-chooser .entrance-bottom { grid-row: 8; }
   /* Below the doors these sit on light paper, so they take the light tokens back. */
   .page-chooser .chooser-intro .obsession, .page-chooser .chooser-intro .hero-art {
     --text-primary: #1F3A2B; --text-secondary: #4A5E51; --text-tertiary: #56685B;
