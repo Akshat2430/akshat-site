@@ -326,3 +326,104 @@ h1, h2, h3 { text-wrap: balance; }
 /* Figures: equal-width digits so numbers line up and do not jitter. */
 .evidence-strip strong, .outcome-num, .follow-num, .stat-num, .capacity-line strong, .property-object { font-variant-numeric: tabular-nums; }
 
+
+/* ---- Motion hero (Dec 2026, branch motion-hero) ----
+   References: era.world (handmade, paper) and Heliotrope (a live two-tone print
+   that answers the cursor). public/js/hero-motion.js does the moving; everything
+   here degrades to the static page without JS or with reduced motion. */
+
+/* Collage: signature over the top-left, the print on the right, the glass
+   overlapping its bottom-left corner, the hand note under it. */
+.page-chooser .hero-art { position: relative; padding: 0 0 48px; }
+.page-chooser .hero-art .signature { position: relative; z-index: 3; margin: 0 0 -28px 0; }
+.page-chooser .portrait { position: relative; width: 76%; margin: 0 0 0 auto; aspect-ratio: 4 / 5; z-index: 1; transform-origin: 50% 60%; will-change: transform; touch-action: pan-y; }
+.page-chooser .portrait-img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: opacity .3s; }
+.page-chooser .portrait-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.page-chooser .portrait.is-live .portrait-img { opacity: 0; }
+.page-chooser .hero-art .cup-refill,
+.page-chooser .hero-art > .coffee-art { position: absolute; left: -8%; bottom: 36px; width: 50%; z-index: 2; }
+.page-chooser .hero-art .coffee-art { max-height: none; }
+.page-chooser .hero-art .hand-note { left: auto; right: 0; bottom: 4px; z-index: 3; text-align: right; transform: rotate(-4deg); }
+/* The glass already moves on its own; the hover tilt would fight the script. */
+.js .page-chooser .cup-refill:hover .coffee-art { transform: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Words rise from behind their own line. Hidden only once JS has split them;
+     a failsafe shows the headline anyway if the script never runs. */
+  .js .chooser-headline { animation: hero-failsafe 0s 1.6s both; }
+  .js.hero-go .chooser-headline { animation: none; }
+  .chooser-headline .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
+  .chooser-headline .wi { display: inline-block; transform: translateY(110%); }
+  .hero-go .chooser-headline .wi { animation: word-rise .9s cubic-bezier(.2,.75,.2,1) both; animation-delay: calc(var(--i) * 60ms + 120ms); }
+  .js .chooser-headline-note, .js .page-chooser .home-cta, .js .page-chooser .obsession { opacity: 0; }
+  .hero-go .chooser-headline-note, .hero-go .page-chooser .home-cta, .hero-go .page-chooser .obsession { animation: fade-up .7s ease-out both; }
+  .hero-go .chooser-headline-note { animation-delay: .65s; }
+  .hero-go .page-chooser .home-cta { animation-delay: .8s; }
+  .hero-go .page-chooser .obsession { animation-delay: .95s; }
+
+  /* Signature: "Artificial" gets struck through live, then "Akshat" writes in. */
+  .js .page-chooser .signature s { text-decoration: none; background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 0 2px; }
+  .hero-go .page-chooser .signature s { animation: strike-draw .45s cubic-bezier(.6,0,.3,1) 1.15s both; }
+  .js .page-chooser .signature em { display: inline-block; clip-path: inset(-10% 100% -10% 0); }
+  .hero-go .page-chooser .signature em { animation: write-in .7s cubic-bezier(.5,0,.3,1) 1.6s both; }
+  .js .page-chooser .hero-art .hand-note { clip-path: inset(-20% 100% -20% 0); }
+  .hero-go .page-chooser .hero-art .hand-note { animation: write-in 1.1s cubic-bezier(.5,0,.3,1) 2.3s both; }
+}
+@keyframes hero-failsafe { from { opacity: 0; } to { opacity: 1; } }
+@keyframes word-rise { to { transform: translateY(0); } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes strike-draw { to { background-size: 100% 2px; } }
+@keyframes write-in { to { clip-path: inset(-20% 0 -20% 0); } }
+
+@media (max-width: 1050px) {
+  .page-chooser .portrait { width: 84%; }
+}
+/* Phones: the doors stay on the first screen (the door-click measurement depends
+   on it), so the print and the glass sit below them on paper. The print gets its
+   own green plate there because the pale dots vanish on light paper. */
+@media (max-width: 700px) {
+  .page-chooser .hero-art { height: auto; padding: 0 0 56px; }
+  .page-chooser .hero-art .signature { position: relative; top: auto; left: auto; margin: 0 0 16px 8px; font-size: 27px; }
+  .page-chooser .portrait { width: 100%; max-width: 420px; margin: 0 0 0 auto; background: var(--green); }
+  .page-chooser .hero-art .cup-refill,
+  .page-chooser .hero-art > .coffee-art { position: absolute; left: -8px; right: auto; top: auto; bottom: 28px; width: 46%; max-width: 200px; }
+  .page-chooser .hero-art .hand-note { position: absolute; right: 0; left: auto; bottom: 0; font-size: 19px; }
+}
+
+/* ---- Page motion (Dec 2026, branch motion-hero): public/js/motion.js ----
+   Nothing is hidden until the script has set up (.motion-ready), and reduced
+   motion never gets here. Elements on screen at load are left alone. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Page titles: words rise from behind their line. Failsafe shows the title if JS dies. */
+  .js main h1.page-title:not(.chooser-headline) { animation: hero-failsafe 0s 1.6s both; }
+  .js main h1.page-title.split-title { animation: none; }
+  .split-title .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
+  .split-title .wi { display: inline-block; animation: word-rise-in .9s cubic-bezier(.2,.75,.2,1) both; animation-delay: calc(var(--i) * 55ms + 80ms); }
+  @keyframes word-rise-in { from { transform: translateY(110%); } to { transform: translateY(0); } }
+
+  /* Scroll reveals, staggered within a batch. motion.js removes .rv afterwards. */
+  .motion-ready .rv { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .9s cubic-bezier(.2,.75,.2,1); transition-delay: calc(var(--rv-i, 0) * 80ms); }
+  .motion-ready .rv.rv-in { opacity: 1; transform: none; }
+
+  /* How bets stall: the failure gets struck through as the row arrives, then the fix slides in. */
+  .motion-ready .stall-row .stall-strike { transition: background-size .55s cubic-bezier(.6,0,.3,1) .35s; }
+  .motion-ready .stall-row:not(.is-struck) .stall-strike { background-size: 0 2px; }
+  .motion-ready .stall-row .stall-fix { transition: opacity .6s ease .75s, transform .8s cubic-bezier(.2,.75,.2,1) .75s; }
+  .motion-ready .stall-row:not(.is-struck) .stall-fix { opacity: 0; transform: translateX(28px); }
+  .motion-ready .stall-row .stall-fail h3 { transition: color .5s ease .5s; }
+  .motion-ready .stall-row:not(.is-struck) .stall-fail h3 { color: var(--text-primary); }
+
+  /* Operator doodle: the org chart inks itself, then the gap pops in. */
+  .hero-doodle svg.is-drawing .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ink-draw .7s cubic-bezier(.5,0,.3,1) forwards; animation-delay: calc(var(--d) * 70ms + 250ms); }
+  .hero-doodle svg.is-drawing .d-label text { animation: fade-up .5s ease-out both; animation-delay: .9s; }
+  .hero-doodle svg.is-drawing .d-gap { animation: gap-pop .55s cubic-bezier(.3,1.5,.5,1) 1.35s both; transform-box: fill-box; transform-origin: 50% 100%; }
+  .hero-doodle svg.is-drawing .d-note { animation: fade-up .6s ease-out 1.7s both; }
+  @keyframes ink-draw { to { stroke-dashoffset: 0; } }
+  @keyframes gap-pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+
+  /* About travel map: route draws with scroll (mask), prints drop in and settle. */
+  .map-connector .route-reveal { stroke: #fff; stroke-width: 10; stroke-dasharray: 1 2; stroke-dashoffset: 1; fill: none; }
+  .motion-ready .photo-frame.drop { transition: opacity .45s ease, transform .9s cubic-bezier(.3,1.45,.5,1); transition-delay: calc(var(--drop-i) * 130ms); }
+  .motion-ready .photo-frame.drop:not(.dropped) { opacity: 0; transform: translateY(-36px) rotate(calc(var(--r, 0deg) + 10deg)); }
+  .map-photos { will-change: transform; }
+}
