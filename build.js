@@ -185,7 +185,7 @@ function renderCaseJsonLd(c, url, desc) {
     "description": desc,
     "url": url,
     "mainEntityOfPage": url,
-    "image": `${SITE}/public/images/og-image.jpeg`,
+    "image": caseImage(c).url,
     "datePublished": c.published,
     "dateModified": c.updated,
     "articleSection": "Case study",
@@ -203,6 +203,18 @@ function renderCaseJsonLd(c, url, desc) {
     ]
   };
   return [article, breadcrumbs, faq].map(jsonLd).join('');
+}
+
+// Each case's link-preview image, made by scripts/og/make_og_images.py.
+// A case without one yet falls back to the homepage image, with a build warning.
+let missingCaseImages = [];
+function caseImage(c) {
+  const rel = `public/images/og/${c.slug}.png`;
+  if (fs.existsSync(path.join(ROOT, rel))) {
+    return { url: `${SITE}/${rel}`, alt: `Case study: ${c.question} ${c.subtitle}` };
+  }
+  if (!missingCaseImages.includes(c.slug)) missingCaseImages.push(c.slug);
+  return { url: `${SITE}/public/images/og-image.jpeg`, alt: 'Akshat Kharbanda, The Business Backpacker' };
 }
 
 function buildCasePages(template) {
@@ -224,6 +236,9 @@ function buildCasePages(template) {
     html = replaceToken(html, '{{PAGE_TITLE}}', title);
     html = replaceToken(html, '{{PAGE_DESC}}', desc);
     html = replaceToken(html, '{{CANONICAL_URL}}', url);
+    const img = caseImage(c);
+    html = replaceToken(html, '{{OG_IMAGE}}', img.url);
+    html = replaceToken(html, '{{OG_IMAGE_ALT}}', img.alt.replace(/"/g, '&quot;'));
     html = replaceToken(html, '{{PUBLISHED}}', c.published);
     html = replaceToken(html, '{{UPDATED}}', c.updated);
     html = replaceBetween(html, '<!--BUILD:JSONLD-->', '<!--/BUILD:JSONLD-->', renderCaseJsonLd(c, url, desc));
@@ -631,4 +646,5 @@ buildHome();
 const nUrls = buildSitemap();
 const nPlaceholders = checkPlaceholders();
 
+if (missingCaseImages.length) console.warn(`build.js: ⚠ no preview image for ${missingCaseImages.join(', ')}; using the homepage image. Run python3 scripts/og/make_og_images.py`);
 console.log(`build.js: ✓ ${nChrome} pages with static nav, ${nSchema} page schemas, ${nPages} case pages, ${nFeatured} featured cards, ${nBuckets} buckets, ${nPerson} person blocks, ${nUrls} sitemap URLs, ${nPlaceholders} open placeholders`);
