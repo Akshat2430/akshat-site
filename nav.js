@@ -107,7 +107,8 @@ function navMarkup(current, root, year) {
         <div class="footer-inner">
           <span class="footer-name"><svg class="footer-route" viewBox="0 0 160 50" aria-hidden="true"><use href="${root}public/images/field-marks.svg#route" /></svg>Akshat Kharbanda &copy; ${year}</span>
           <nav class="footer-pages" aria-label="More pages">
-            ${secondaryLinks.map(linkHTML).join('')}
+            ${secondaryLinks.map(linkHTML).join('')}${isOperator ? `
+            <a href="${root}operator#contact" class="footer-book" onclick="if(typeof va==='function'){va('event',{name:'cta_click',data:{cta:'primary',section:'footer'}})}">Book a call</a>` : ''}
           </nav>
           <div class="footer-links">
             <a href="https://linkedin.com/in/akshat-kharbanda" target="_blank">LinkedIn</a>
