@@ -46,7 +46,7 @@
     mounts.forEach(function (mount, i) {
       // A usable destination remains available if the provider cannot load.
       const fallback = document.createElement('p');
-      fallback.className = 'cta-fallback';
+      fallback.className = 'contact-fallback';
       fallback.innerHTML = '<a href="https://cal.com/' + (mount.dataset.calLink || DEFAULT_CAL_LINK) + '" target="_blank" rel="noopener">Open the booking calendar in a new tab</a>';
       mount.before(fallback);
       if (!('IntersectionObserver' in window)) { mountCalendar(mount, i); return; }

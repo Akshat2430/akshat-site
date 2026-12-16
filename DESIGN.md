@@ -1,7 +1,49 @@
-# The Business Backpacker redesign
+# The Business Backpacker: design system
+
+This top section is the locked system (Hallmark redesign, December 2026, branch `hallmark-redesign`). It overrides everything in the history below. New pages and changes use it as written.
+
+## The system
+
+**One stylesheet.** `site.css` styles every page. It replaced `styles.css` and `editorial.css`. Its first lines are the Hallmark stamp and the waivers on the record; keep them at the top. Every colour and font goes through a token in its `:root` block; no literal colour past it.
+
+**Ground.** Dark racing green is the default ground (`--color-paper #1F3A2B`), with pale paper ink (`--color-ink #F1F4EC`). Marigold (`--color-accent #E0A43C`) is for actions, rules above lists and the hand-drawn marks, never body text on pale.
+
+**Pale bands.** Add `.band-light` to a section to flip it onto pale paper. It redefines the same tokens, so buttons, rules, drawings, logos and focus rings follow without per-component colours. Pale bands carry proof (homepage logos and org chart), outcomes, "At a glance", writing, quotes and every contact block. Alternate dark and pale; never two pale bands back to back.
+
+**Type.** Prata for headings (one weight, no italics), Manrope for everything else (400/500/700), Caveat only for short hand-written notes (`.hand-note`, `.bet-aka`, map dates). Labels are Manrope, a step smaller, sentence case, untracked. No uppercase eyebrows, no middle-dot meta strings (show separate facts as separate spans), no arrows glued to links.
+
+**Layout.** `.container` caps at 1440px with 64/24/16px gutters. Page types:
+- Homepage: full-screen hero (headline left, the live portrait right), pale proof band, the three bets, pale contact, sign-off.
+- Inner page head (`.page-head`): h1 and lead on 7 columns, a drawing on 5.
+- Index rows (Work cases, talks, results, FAQ, offers): a marigold rule on top, hairline between rows, Prata titles, small muted meta above.
+- Case pages: reading header, two-column sections (h2 left, prose right), pale outcomes band, learnings as Prata pull quotes, prev/next, pale contact with the form.
+- Contact block (`.contact.band-light`): heading block left, the sub, actions and fallback right. One booking link everywhere (cal.com strategy-call).
+
+**Drawings.** Akshat's hand-drawn marks are the imagery: org chart, the three bet drawings, coffee glass, stage, flags, travel doodles, dog. They use the `--d-*` tokens so they recolour on pale. Photographs are documentary: no tape, no tilts.
+
+**Chrome.** `nav.js` renders one row (wordmark, Work, Speaking, About, Book a call); `build.js` pre-renders it into every page. No hamburger.
+
+## Motion
+
+Motion is a separate layer on purpose: Hallmark sets the system, and `public/js/motion.js` (GSAP 3.13 with ScrollTrigger and SplitText, plus Lenis, all vendored in `public/vendor/`) adds the scroll story. Rules:
+- The HTML and CSS are the finished page. The script sets its own start states, ends on the static state, never hides anything already on screen, and does nothing under `prefers-reduced-motion` or if the libraries fail to load.
+- Transform and opacity only (plus stroke-dashoffset for drawings).
+- Every page: the h1 rises line by line; rows, cards and section heads rise in as they arrive; outcome and follower numbers count up; the contact heading lights up word by word and its underline draws.
+- Homepage: the org chart inks itself and steps through "your bet, Akshat, your team" with the scroll; logos drift (move the `img`, never its cell, or the multiply blend breaks); the three bets pin and slide sideways, each drawing acting out its problem. Under 60rem nothing pins; the drawings play once.
+- About: the twelve-stop journey pins and runs sideways, the dashed route filling in (`.journey-wide`, 60rem wide and 44rem tall or more). Otherwise it stacks and each dashed connector draws with the scroll.
+- `public/js/hero-motion.js` keeps the live portrait, coffee glass and their guard: a canvas the browser won't let us read keeps the plain photo.
+
+## Checks before shipping a design change
+
+`node build.js --strict`, then `node ~/.claude/skills/hallmark/scripts/sloplint.mjs <pages> --render`. Expected: 0 FAIL except 30a on the homepage obsession emojis, which Akshat chose to keep (recorded in the stamp). Check 320, 390, 1440 and 1920px, with motion on and with reduced motion.
+
+---
+
+# History
+
 
 ## Architecture and audit
-Static HTML and vanilla JavaScript, deployed through Vercel. `styles.css` is the shared component system; `nav.js` injects navigation/footer. `data/cases.js` is the authoritative case content and `build.js` renders 17 case pages from `work/_template.html`, homepage featured entries, and Work categories. Keep BUILD markers intact. The two interactive tools have isolated inline styling and scoring logic. Contact forms, Cal.com, analytics, and embedded media are independent integrations.
+Static HTML and vanilla JavaScript, deployed through Vercel. (Historical: `styles.css` was the shared component system until the December 2026 redesign; `nav.js` injects navigation/footer. `data/cases.js` is the authoritative case content and `build.js` renders 17 case pages from `work/_template.html`, homepage featured entries, and Work categories. Keep BUILD markers intact. The two interactive tools have isolated inline styling and scoring logic. Contact forms, Cal.com, analytics, and embedded media are independent integrations.
 
 The original layout constrained every page and eight navigation links to 720px, used repeating rounded cards and a continuously moving, greyed-out logo strip. Mobile navigation lacked expanded state and keyboard dismissal; several project links were pointer-only. The site already pre-renders cases and uses video facades and lazy images; preserve these advantages. External fonts, media, and booking still depend on third-party availability.
 

@@ -77,7 +77,13 @@
       c.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
     }
 
+    // A canvas the browser won't let us read (the page opened from disk, say) keeps the plain photo.
+    var dead = false;
     function build() {
+      if (dead) return;
+      try { buildPrint(); } catch (err) { dead = true; canvas.remove(); fig.classList.remove('is-live'); }
+    }
+    function buildPrint() {
       var rect = fig.getBoundingClientRect();
       W = Math.round(rect.width); H = Math.round(rect.height);
       if (!W || !H) return;

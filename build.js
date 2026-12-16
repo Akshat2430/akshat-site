@@ -85,82 +85,65 @@ function ph(text) {
 // output and the progressive-enhancement output are identical.
 function renderCaseBody(c, prev, next) {
   return `
-    <div class="case-hero">
+    <header class="container case-hero">
       <a href="../work" class="case-back">Back to work</a>
-      <h1 class="case-title">${c.question}</h1>
-      <p class="case-subtitle">${c.subtitle}</p>
-      <div class="case-meta">
-        <div class="case-meta-item">
-          <div class="case-meta-label">Client</div>
-          <div class="case-meta-val">${c.client}</div>
-        </div>
-        <div class="case-meta-item">
-          <div class="case-meta-label">Context</div>
-          <div class="case-meta-val">${c.context}</div>
-        </div>
-        <div class="case-meta-item">
-          <div class="case-meta-label">Category</div>
-          <div class="case-meta-val">${c.category}</div>
-        </div>
-        <div class="case-meta-item">
-          <div class="case-meta-label">Updated</div>
-          <div class="case-meta-val"><time datetime="${c.updated}">${displayDate(c.updated)}</time></div>
+      <h1>${c.question}</h1>
+      <p class="lead">${c.subtitle}</p>
+      <dl class="case-meta">
+        <div><dt>Client</dt><dd>${c.client}</dd></div>
+        <div><dt>Context</dt><dd>${c.context}</dd></div>
+        <div><dt>Category</dt><dd>${c.category}</dd></div>
+        <div><dt>Updated</dt><dd><time datetime="${c.updated}">${displayDate(c.updated)}</time></dd></div>
+      </dl>
+    </header>
+
+    <section class="case-section" aria-labelledby="problem-title">
+      <div class="container case-section-in">
+        <h2 id="problem-title">The problem</h2>
+        <div class="prose"><p>${c.problem}</p></div>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="did-title">
+      <div class="container case-section-in">
+        <h2 id="did-title">What I did</h2>
+        <div class="prose"><p>${c.what_i_did}</p></div>
+      </div>
+    </section>
+
+    <section class="case-outcomes band-light" aria-labelledby="outcomes-title">
+      <div class="container">
+        <h2 id="outcomes-title" class="label">Outcomes</h2>
+        <ul class="outcome-list">${c.outcomes.map(o => `
+          <li class="outcome"><span class="outcome-num">${o.number}</span><span class="outcome-label">${o.label}</span></li>`).join('')}
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-section case-learned" aria-labelledby="learned-title">
+      <div class="container case-section-in">
+        <h2 id="learned-title">What I learned</h2>
+        <div class="case-learnings">${c.learnings.map(l => `
+          <blockquote class="learning"><p>${l}</p></blockquote>`).join('')}
         </div>
       </div>
-    </div>
+    </section>
 
-    <hr class="divider" />
-
-    <div class="case-section">
-      <h2 class="case-section-title">The problem</h2>
-      <p class="case-body">${c.problem}</p>
-    </div>
-
-    <div class="case-section">
-      <h2 class="case-section-title">What I did</h2>
-      <p class="case-body">${c.what_i_did}</p>
-    </div>
-
-    <hr class="divider" />
-
-    <div class="case-section">
-      <h2 class="case-section-title">Outcomes</h2>
-      <div class="outcomes-grid">
-        ${c.outcomes.map(o => `
-          <div class="outcome-card">
-            <div class="outcome-num">${o.number}</div>
-            <div class="outcome-label">${o.label}</div>
-          </div>
-        `).join('')}
-      </div>
-    </div>
-
-    <hr class="divider" />
-
-    <div class="case-section">
-      <h2 class="case-section-title">What I learned</h2>
-      ${c.learnings.map(l => `
-        <div class="learning-item">
-          <p class="learning-text">${l}</p>
-        </div>
-      `).join('')}
-    </div>
-
-    <hr class="divider" />
-
-    <div class="cta-block">
-      <h2 class="cta-title">Got a similar problem?</h2>
-      <p class="cta-sub">Tell me what you're working on. I'll tell you if it's a fit.</p>
-      <div class="contact-form-mount" data-location="case_${c.slug}"></div>
-      <p class="cta-fallback">Prefer email? <a href="mailto:workwithakshatkharbanda@gmail.com" onclick="if(typeof va==='function'){va('event',{name:'mailto_click',data:{location:'case_${c.slug}'}})}">workwithakshatkharbanda@gmail.com</a></p>
-    </div>
-
-    <hr class="divider" />
-
-    <div class="case-nav">
+    <nav class="container case-nav" aria-label="More cases">
       ${prev ? `<a href="${prev.slug}" class="case-nav-link"><span class="case-nav-dir">Previous case</span><span class="case-nav-q">${prev.question}</span></a>` : '<span></span>'}
       ${next ? `<a href="${next.slug}" class="case-nav-link case-nav-next"><span class="case-nav-dir">Next case</span><span class="case-nav-q">${next.question}</span></a>` : '<span></span>'}
-    </div>
+    </nav>
+
+    <section id="contact" class="contact band-light" aria-labelledby="contact-title">
+      <div class="container contact-in">
+        <div class="contact-head">
+          <h2 id="contact-title">Got a similar problem?</h2>
+        </div>
+        <p class="contact-sub">Tell me what you're working on. I'll tell you if it's a fit.</p>
+        <div class="contact-form-mount" data-location="case_${c.slug}"></div>
+        <p class="contact-fallback">Prefer email? <a href="mailto:workwithakshatkharbanda@gmail.com" onclick="if(typeof va==='function'){va('event',{name:'mailto_click',data:{location:'case_${c.slug}'}})}">workwithakshatkharbanda@gmail.com</a></p>
+      </div>
+    </section>
   `;
 }
 
@@ -305,13 +288,11 @@ const bucketMeta = [
 
 function caseCard(c) {
   return `
-            <a href="work/${c.slug}" class="case-card${c.highlight ? ' case-card-highlight' : ''}">
-              ${c.highlight ? '<span class="case-card-star" aria-label="Highlight" title="Highlight project">★</span>' : ''}
-              <span class="case-card-client">${c.client} · ${c.context}</span>
-              <div class="case-card-q">${c.question}</div>
-              <div class="case-card-sub">${c.subtitle}</div>
-              <span class="case-card-arrow">→</span>
-            </a>`;
+              <li><a href="work/${c.slug}" class="case-row${c.highlight ? ' is-highlight' : ''}">
+                <span class="case-row-meta"><span>${c.client}</span><span>${c.context}</span>${c.highlight ? '<span class="case-row-flag">a highlight</span>' : ''}</span>
+                <span class="case-row-q">${c.question}</span>
+                <span class="case-row-sub">${c.subtitle}</span>
+              </a></li>`;
 }
 
 function renderBucketRows() {
@@ -321,14 +302,17 @@ function renderBucketRows() {
 
   return bucketMeta.map(b => {
     const ordered = [...byBucket[b.key]].sort((a, z) => (z.highlight === true) - (a.highlight === true));
+    const id = `bucket-${b.key.toLowerCase()}`;
     return `
-        <section class="case-bucket">
-          <div class="case-bucket-head">
-            <h2 class="case-bucket-title">${b.title}</h2>
-            <svg class="bucket-route" aria-hidden="true" focusable="false"><use href="public/images/field-marks.svg#route" /></svg>
-          </div>
-          <p class="case-bucket-blurb">${b.blurb}</p>
-          <div class="case-grid">${ordered.map(caseCard).join('')}
+        <section class="case-bucket" aria-labelledby="${id}">
+          <div class="container case-bucket-in">
+            <div class="case-bucket-head">
+              <h2 id="${id}">${b.title}</h2>
+              <p class="case-bucket-blurb">${b.blurb}</p>
+              <svg class="case-bucket-route" aria-hidden="true" focusable="false"><use href="public/images/field-marks.svg#route" /></svg>
+            </div>
+            <ol class="case-list">${ordered.map(caseCard).join('')}
+            </ol>
           </div>
         </section>`;
   }).join('') + '\n      ';
@@ -413,7 +397,7 @@ function renderCapacity() {
     return '';
   }
   const status = c.open > 0 ? `<strong>${ph(c.open)} open</strong> for ${ph(c.quarterLabel)}.` : `<strong>Fully booked</strong> for ${ph(c.quarterLabel)}.`;
-  return `\n        <p class="capacity-line">I take on ${ph(c.perQuarter)} new bets a quarter. ${status}</p>\n        `;
+  return `<p class="capacity">I take on ${ph(c.perQuarter)} new bets a quarter. ${status}</p>`;
 }
 
 /* ------------------------------------------- homepage: bets I got wrong */
@@ -423,22 +407,22 @@ function renderPratfalls() {
   const items = (site.pratfalls || []).filter(p => p && p.believed && p.happened && p.now);
   if (!items.length) return '';
   return `
-      <hr class="divider" />
-
-      <section class="pratfall-section" aria-labelledby="pratfall-title">
-        <h2 id="pratfall-title" class="section-title">Bets I got wrong</h2>
-        <p class="pratfall-sub">(You learn more from the detours.)</p>
-        <ol class="pratfall-list">${items.map(p => `
-          <li class="pratfall">
-            <dl>
-              <div class="pratfall-believed"><dt>What I believed</dt><dd>${ph(p.believed)}</dd></div>
-              <div><dt>What actually happened</dt><dd>${ph(p.happened)}</dd></div>
-              <div class="pratfall-now"><dt>What I do differently now</dt><dd>${ph(p.now)}</dd></div>
-            </dl>
-          </li>`).join('')}
-        </ol>
-      </section>
-      `;
+    <section class="section container pratfall-section" aria-labelledby="pratfall-title">
+      <div class="section-head">
+        <h2 id="pratfall-title">Bets I got wrong</h2>
+        <p class="lead">(You learn more from the detours.)</p>
+      </div>
+      <ol class="faq-list pratfall-list">${items.map(p => `
+        <li class="faq-item">
+          <p class="faq-q">${ph(p.believed)}</p>
+          <dl class="faq-a">
+            <dt class="visually-hidden">What actually happened</dt><dd>${ph(p.happened)}</dd>
+            <dt class="label">What I do differently now</dt><dd>${ph(p.now)}</dd>
+          </dl>
+        </li>`).join('')}
+      </ol>
+    </section>
+    `;
 }
 
 function buildOffer() {
@@ -466,12 +450,12 @@ function renderObsessions() {
   if (!cats.length) return '';
   const data = cats.map(c => ({ key: c.key, emoji: c.emoji, noun: c.noun, items: c.items }));
   return `
-            <div class="obsession" data-obsession>
-              <p class="obsession-now"><span class="obsession-label">Currently obsessed with:</span>
-                <span class="obsession-item" data-obsession-item>${obsessionItemHTML(cats[0], cats[0].items[0])}</span></p>
-            </div>
-            <script type="application/json" id="obsession-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
-            `;
+          <div class="obsession" data-obsession>
+            <p class="obsession-label">Currently obsessed with</p>
+            <span class="obsession-item" data-obsession-item>${obsessionItemHTML(cats[0], cats[0].items[0])}</span>
+          </div>
+          <script type="application/json" id="obsession-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
+          `;
 }
 
 function buildHome() {
