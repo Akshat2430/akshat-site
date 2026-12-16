@@ -6,14 +6,14 @@
  * bakes that content into the served HTML so search engines and link-preview
  * bots see it without running JS:
  *   - work/<slug>.html      generated in full from work/_template.html
- *   - index.html            "Selected work" cards written between BUILD markers
+ *   - index.html            "Dispatches from the field" cards written between BUILD markers
  *   - work.html             the three category buckets written between BUILD markers
  *   - index.html, about.html Person JSON-LD from data/person.js
  *   - sitemap.xml           regenerated from the page list below (lastmod from git)
- *   - operator.html, index.html  the "Alchemy" bits from data/site.js
+ *   - index.html            the "Alchemy" bits from data/site.js (capacity, pratfalls, obsessions)
  *   - every page using nav.js     the nav and footer, from navMarkup() in nav.js,
  *                                 so crawlers that skip JavaScript see every link
- *   - operator, creator, work     page-level JSON-LD (Service, ProfilePage, CollectionPage)
+ *   - index, speaking, work      page-level JSON-LD (Service, ProfilePage, CollectionPage)
  *
  * Placeholders: any [[AKSHAT: ...]] left in data/site.js or a served page is
  * highlighted locally and on previews, and fails the build on Vercel
@@ -281,14 +281,17 @@ function renderFeaturedCards() {
 }
 
 function buildIndex() {
-  let html = read('operator.html');
+  let html = read('index.html');
+  // The homepage dropped its Dispatches list (Dec 2026); the cards link to cases directly.
+  // Put the markers back in index.html to bring it back.
+  if (!html.includes('<!--BUILD:featured-cases-->')) return 0;
   html = replaceBetween(
     html,
     '<!--BUILD:featured-cases-->',
     '<!--/BUILD:featured-cases-->',
     renderFeaturedCards()
   );
-  write('operator.html', html);
+  write('index.html', html);
   return cases.filter(c => c.featured).length;
 }
 
@@ -399,7 +402,7 @@ function aboutFaq() {
   };
 }
 
-/* ---------------------------------------------- operator: capacity line */
+/* ---------------------------------------------- homepage: capacity line */
 
 // Honest scarcity: renders only when every value is real and still current.
 function renderCapacity() {
@@ -413,7 +416,7 @@ function renderCapacity() {
   return `\n        <p class="capacity-line">I take on ${ph(c.perQuarter)} new bets a quarter. ${status}</p>\n        `;
 }
 
-/* ------------------------------------------- operator: bets I got wrong */
+/* ------------------------------------------- homepage: bets I got wrong */
 
 // Pratfall. Real stories only; an empty list hides the whole section.
 function renderPratfalls() {
@@ -438,11 +441,11 @@ function renderPratfalls() {
       `;
 }
 
-function buildOperator() {
-  let html = read('operator.html');
+function buildOffer() {
+  let html = read('index.html');
   html = replaceBetween(html, '<!--BUILD:capacity-->', '<!--/BUILD:capacity-->', renderCapacity());
   html = replaceBetween(html, '<!--BUILD:pratfalls-->', '<!--/BUILD:pratfalls-->', renderPratfalls());
-  write('operator.html', html);
+  write('index.html', html);
 }
 
 /* ------------------------------------------- homepage: obsession line */
@@ -505,8 +508,7 @@ function checkPlaceholders() {
 
 const sitemapPages = [
   ['index.html', '1.0'],
-  ['operator.html', '0.95'],
-  ['creator.html', '0.95'],
+  ['speaking.html', '0.9'],
   ['about.html', '0.9'],
   ['work.html', '0.9'],
   ['tools/adoption-scorecard.html', '0.8']
@@ -553,8 +555,7 @@ function buildSitemap() {
 // [file, current page key nav.js uses, relative root]
 const chromePages = [
   ['index.html', '', './'],
-  ['operator.html', 'operator', './'],
-  ['creator.html', 'creator', './'],
+  ['speaking.html', 'speaking', './'],
   ['about.html', 'about', './'],
   ['work.html', 'work', './'],
   [path.join('work', '_template.html'), 'work', '../']
@@ -585,23 +586,23 @@ const pageTitle = file => unesc(read(file).match(/<title>([^<]+)<\/title>/)[1]);
 
 function buildPageSchema() {
   const pages = {
-    'operator.html': {
+    'index.html': {
       "@context": "https://schema.org",
       "@type": "Service",
-      "@id": `${SITE}/operator#service`,
-      "url": `${SITE}/operator`,
+      "@id": `${SITE}/#service`,
+      "url": `${SITE}/`,
       "name": "AI strategy and systems consulting",
       "serviceType": "Strategy and AI adoption consulting",
-      "description": pageDesc('operator.html'),
+      "description": pageDesc('index.html'),
       "provider": { "@id": PERSON_ID },
       "areaServed": "Worldwide"
     },
-    'creator.html': {
+    'speaking.html': {
       "@context": "https://schema.org",
       "@type": "ProfilePage",
-      "url": `${SITE}/creator`,
-      "name": pageTitle('creator.html'),
-      "description": pageDesc('creator.html'),
+      "url": `${SITE}/speaking`,
+      "name": pageTitle('speaking.html'),
+      "description": pageDesc('speaking.html'),
       "mainEntity": { "@id": PERSON_ID }
     },
     'work.html': {
@@ -641,7 +642,7 @@ const nPages = buildCasePages(template);
 const nFeatured = buildIndex();
 const nBuckets = buildWork();
 const nPerson = buildPerson();
-buildOperator();
+buildOffer();
 buildHome();
 const nUrls = buildSitemap();
 const nPlaceholders = checkPlaceholders();
