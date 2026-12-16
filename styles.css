@@ -2064,7 +2064,7 @@ footer {
 }
 /* Green bands: the banner look. Anything built on tokens flips inside. */
 body > nav, footer, .green-scope, .cta-block,
-.page-chooser .chooser-intro, :is(.page-operator,.page-creator) .page > .container > .hero {
+.page-chooser .chooser-intro, :is(.page-home,.page-speaking) .page > .container > .hero {
   --bg: var(--green); --surface: #284A37; --surface-hover: #2F5541;
   --text-primary: var(--pale); --text-secondary: #B9C7BC; --text-tertiary: #A9BAAD;
   --accent: var(--marigold); --accent-display: var(--marigold); --accent-light: rgba(224,164,60,.22);
@@ -2351,7 +2351,6 @@ h2.section-label { font-weight: 500; }
 }
 
 /* ---- Chooser landing page (index.html) ---- */
-.nav-chooser .nav-inner { justify-content: center; }
 .page-chooser .page { display: flex; align-items: center; min-height: calc(100vh - var(--nav-h) - 100px); }
 .chooser-wrap { max-width: 900px; margin: 0 auto; text-align: center; }
 .chooser-intro { margin-bottom: 56px; }
@@ -2388,13 +2387,13 @@ footer { background: var(--green); border-top: 0; }
 .footer-links a:hover, .footer-pages a:hover { color: var(--marigold); }
 .footer-route { color: var(--marigold); }
 /* Full-bleed hero band: paint the band past the container without causing scroll. */
-.page-chooser .chooser-intro, :is(.page-operator,.page-creator) .page > .container > .hero {
+.page-chooser .chooser-intro, :is(.page-home,.page-speaking) .page > .container > .hero {
   background: var(--green);
   box-shadow: 0 0 0 100vmax var(--green);
   clip-path: inset(-400px -100vmax 0 -100vmax);
 }
 .page-chooser .chooser-intro { padding-bottom: 52px; margin-bottom: 56px; }
-:is(.page-operator,.page-creator) .page > .container > .hero { margin-bottom: 40px; }
+:is(.page-home,.page-speaking) .page > .container > .hero { margin-bottom: 40px; }
 /* Large accent words on green use full marigold; underline swooshes too. */
 /* CTA blocks become green cards, like the "What needs moving?" banner. */
 .cta-block { background: var(--green); border: 0; border-radius: var(--radius-lg); padding: 44px 44px 40px; }
@@ -2405,11 +2404,10 @@ footer { background: var(--green); border-top: 0; }
 @media(max-width:560px) { .cta-block { padding: 32px 24px 28px; } }
 
 
-/* ---- Mobile homepage (Dec 2026): the two doors sit on the first screen.
-   Analytics: phones picked a door at about half the desktop rate, because the
-   headline + coffee art filled the first screen. On phones the green band holds
-   only the label and headline; the doors follow; the obsession line and coffee
-   art come after them on light paper. Pure CSS reorder, no duplicated markup. ---- */
+/* ---- Mobile homepage hero. On phones the green band holds the headline, the
+   who-it's-for line and Book a call; the obsession line and coffee art follow on
+   light paper. Pure CSS reorder, no duplicated markup. (The two doors that used
+   to sit here were removed in the Dec 2026 simplification.) ---- */
 @media (max-width: 700px) {
   .page-chooser .chooser-wrap { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; }
   .page-chooser .chooser-intro,
@@ -2421,8 +2419,7 @@ footer { background: var(--green); border-top: 0; }
     clip-path: inset(-400px -100vmax 0 -100vmax);
   }
   .page-chooser .chooser-intro > .section-label, .page-chooser .chooser-headline, .page-chooser .chooser-headline-note,
-  .page-chooser .home-cta,
-  .page-chooser .entrance-grid, .page-chooser .obsession, .page-chooser .hero-art, .page-chooser .entrance-bottom { grid-column: 1; }
+  .page-chooser .home-cta, .page-chooser .obsession, .page-chooser .hero-art { grid-column: 1; }
   .page-chooser .chooser-intro > .section-label { grid-row: 1; }
   .page-chooser .chooser-headline { grid-row: 2; margin-top: 16px; }
   .page-chooser .chooser-headline-note { grid-row: 3; }
@@ -2431,16 +2428,9 @@ footer { background: var(--green); border-top: 0; }
   .page-chooser .chooser-headline,
   .page-chooser .chooser-headline-note,
   .page-chooser .home-cta { position: relative; z-index: 1; }
-  .page-chooser .entrance-grid { grid-row: 5; margin-top: 24px; }
-  .page-chooser .entrance-work, .page-chooser .entrance-stories,
-  .page-chooser .entrance-work-copy, .page-chooser .entrance-story-copy { min-height: 230px; }
-  .page-chooser .entrance-work-copy h2, .page-chooser .entrance-story-copy h2 { font-size: 28px; padding-top: 20px; }
-  .page-chooser .entrance-work-copy, .page-chooser .entrance-story-copy { padding: 24px 24px; }
-  .page-chooser .entrance-grid { gap: 16px; }
-  .page-chooser .obsession { grid-row: 6; margin-top: 32px; }
-  .page-chooser .hero-art { grid-row: 7; margin-top: 16px; }
-  .page-chooser .entrance-bottom { grid-row: 8; }
-  /* Below the doors these sit on light paper, so they take the light tokens back. */
+  .page-chooser .obsession { grid-row: 5; margin-top: 32px; }
+  .page-chooser .hero-art { grid-row: 6; margin-top: 16px; }
+  /* Below the band these sit on light paper, so they take the light tokens back. */
   .page-chooser .chooser-intro .obsession, .page-chooser .chooser-intro .hero-art {
     --text-primary: #1F3A2B; --text-secondary: #4A5E51; --text-tertiary: #56685B;
     --accent: #8A5A0E; --accent-display: #A06A14; --border-strong: #8FA394;

@@ -44,43 +44,53 @@
       "permanent": true
     },
     {
+      "source": "/operator",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/operator.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/creator",
+      "destination": "/speaking",
+      "permanent": true
+    },
+    {
+      "source": "/creator.html",
+      "destination": "/speaking",
+      "permanent": true
+    },
+    {
       "source": "/method",
-      "destination": "/operator",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/method.html",
-      "destination": "/operator",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/writing",
-      "destination": "/creator",
+      "destination": "/speaking",
       "permanent": true
     },
     {
       "source": "/writing.html",
-      "destination": "/creator",
+      "destination": "/speaking",
       "permanent": true
     },
     {
       "source": "/content",
-      "destination": "/creator",
+      "destination": "/speaking",
       "permanent": true
     },
     {
       "source": "/content.html",
-      "destination": "/creator",
-      "permanent": true
-    },
-    {
-      "source": "/speaking",
-      "destination": "/creator",
-      "permanent": true
-    },
-    {
-      "source": "/speaking.html",
-      "destination": "/creator",
+      "destination": "/speaking",
       "permanent": true
     },
     {
@@ -95,22 +105,22 @@
     },
     {
       "source": "/resources",
-      "destination": "/operator",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/resources.html",
-      "destination": "/operator",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/tools/first-agent-picker",
-      "destination": "/operator",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/tools/first-agent-picker.html",
-      "destination": "/operator",
+      "destination": "/",
       "permanent": true
     },
     {

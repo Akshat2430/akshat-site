@@ -1,7 +1,7 @@
 // nav.js — shared navigation and footer.
-// Site is split into two zones (operator / creator) plus a chooser landing
-// page at the root. Each zone gets its own primary nav; the chooser gets a
-// stripped-down header with no persona-specific links.
+// One menu on every page (Dec 2026 simplification): Work · Speaking · About ·
+// Book a call. The homepage used to be a chooser with no menu and two doors
+// (work with me / create with me); it now carries the consulting pitch itself.
 //
 // build.js calls navMarkup() at build time and writes the nav and footer into
 // each page between BUILD:nav / BUILD:footer markers, so crawlers that do not
@@ -11,8 +11,7 @@
 function getCurrentPage() {
   const path = window.location.pathname;
   if (path === '/' || path.endsWith('/')) return '';
-  if (path.includes('/operator')) return 'operator';
-  if (path.includes('/creator')) return 'creator';
+  if (path.includes('/speaking')) return 'speaking';
   if (path.includes('/work')) return 'work';
   if (path.includes('/about')) return 'about';
   return '';
@@ -24,91 +23,41 @@ function getRoot() {
   return './';
 }
 
-function getZone(current) {
-  if (current === '') return 'chooser';
-  if (['operator', 'work'].includes(current)) return 'operator';
-  if (current === 'creator') return 'creator';
-  return 'operator'; // about and any unmatched page default here
-}
-
 function navMarkup(current, root, year) {
-  const zone = getZone(current);
   const linkHTML = l => `<a href="${l.href}" ${current === l.key ? 'aria-current="page"' : ''} class="${current === l.key ? 'active' : ''}">${l.label}</a>`;
+  const links = [
+    { href: `${root}work`, label: 'Work', key: 'work' },
+    { href: `${root}speaking`, label: 'Speaking', key: 'speaking' },
+    { href: `${root}about`, label: 'About', key: 'about' },
+  ];
+  // Book a call goes to the contact band at the bottom of the homepage.
+  const talk = section => `<a href="${root}#contact" class="${section === 'footer' ? 'footer-book' : 'nav-talk'}" onclick="if(typeof va==='function'){va('event',{name:'cta_click',data:{cta:'primary',section:'${section}'}})}">Book a call</a>`;
 
-  let navHTML, footerHTML;
-
-  if (zone === 'chooser') {
-    navHTML = `
-      <a href="#main-content" class="skip-link">Skip to content</a><nav aria-label="Main navigation" class="nav-chooser">
-        <div class="nav-inner">
-          <a href="${root}" class="nav-logo">Akshat Kharbanda<small>The Business Backpacker</small></a>
-        </div>
-      </nav>
-    `;
-    footerHTML = `
-      <footer>
-        <div class="footer-inner">
-          <span class="footer-name"><svg class="footer-route" viewBox="0 0 160 50" aria-hidden="true"><use href="${root}public/images/field-marks.svg#route" /></svg>Akshat Kharbanda &copy; ${year}</span>
-          <div class="footer-links">
-            <a href="https://linkedin.com/in/akshat-kharbanda" target="_blank">LinkedIn</a>
-            <a href="https://www.instagram.com/thebusinessbackpacker/" target="_blank">Instagram</a>
-            <a href="https://thebusinessbackpacker.substack.com" target="_blank">Substack</a>
-            <a href="mailto:workwithakshatkharbanda@gmail.com" onclick="if(typeof va==='function'){va('event',{name:'mailto_click',data:{location:'footer'}})}">Email</a>
-          </div>
-        </div>
-      </footer>
-    `;
-  } else {
-    const isOperator = zone === 'operator';
-    const primaryLinks = isOperator
-      ? [
-          { href: `${root}work`, label: 'Work', key: 'work' },
-          { href: `${root}about`, label: 'About', key: 'about' },
-        ]
-      : [
-          { href: `${root}about`, label: 'About', key: 'about' },
-        ];
-    // Operator zone uses the sitewide primary CTA label; creator keeps its own.
-    const talkLink = isOperator
-      ? { href: `${root}operator#contact`, label: 'Book a call', track: 'nav' }
-      : { href: `${root}creator#contact`, label: "Let's talk" };
-    const talkHTML = `<a href="${talkLink.href}" class="nav-talk"${talkLink.track ? ` onclick="if(typeof va==='function'){va('event',{name:'cta_click',data:{cta:'primary',section:'nav'}})}"` : ''}>${talkLink.label}</a>`;
-    const secondaryLinks = isOperator
-      ? [
-          { href: `${root}creator`, label: 'Writing & speaking', key: 'creator' },
-        ]
-      : [
-          { href: `${root}operator`, label: 'Working with me', key: 'operator' },
-        ];
-
-    navHTML = `
+  const navHTML = `
       <a href="#main-content" class="skip-link">Skip to content</a><nav aria-label="Main navigation">
         <div class="nav-inner">
           <a href="${root}" class="nav-logo">Akshat Kharbanda<small>The Business Backpacker</small></a>
           <ul class="nav-links">
-            ${primaryLinks.map(l => `<li>${linkHTML(l)}</li>`).join('')}
-            <li>${talkHTML}</li>
+            ${links.map(l => `<li>${linkHTML(l)}</li>`).join('')}
+            <li>${talk('nav')}</li>
           </ul>
           <button class="nav-mobile-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu" onclick="toggleMobileMenu()">
             <span></span><span></span><span></span>
           </button>
         </div>
         <div class="nav-mobile-menu" id="mobileMenu">
-          ${primaryLinks.map(linkHTML).join('')}
-          ${talkHTML}
-          <hr class="nav-mobile-divider" />
-          ${secondaryLinks.map(linkHTML).join('')}
+          ${links.map(linkHTML).join('')}
+          ${talk('nav')}
         </div>
       </nav>
     `;
 
-    footerHTML = `
+  const footerHTML = `
       <footer>
         <div class="footer-inner">
           <span class="footer-name"><svg class="footer-route" viewBox="0 0 160 50" aria-hidden="true"><use href="${root}public/images/field-marks.svg#route" /></svg>Akshat Kharbanda &copy; ${year}</span>
           <nav class="footer-pages" aria-label="More pages">
-            ${secondaryLinks.map(linkHTML).join('')}${isOperator ? `
-            <a href="${root}operator#contact" class="footer-book" onclick="if(typeof va==='function'){va('event',{name:'cta_click',data:{cta:'primary',section:'footer'}})}">Book a call</a>` : ''}
+            ${talk('footer')}
           </nav>
           <div class="footer-links">
             <a href="https://linkedin.com/in/akshat-kharbanda" target="_blank">LinkedIn</a>
@@ -119,7 +68,6 @@ function navMarkup(current, root, year) {
         </div>
       </footer>
     `;
-  }
 
   return { navHTML, footerHTML };
 }
