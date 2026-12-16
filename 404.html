@@ -10,8 +10,10 @@
 
   <link rel="icon" type="image/jpeg" href="/public/images/favicon-180.jpg" />
   <!-- Absolute paths: this page is served for any missing URL, at any depth. -->
-  <link rel="stylesheet" href="/styles.css" />
-  <link rel="stylesheet" href="/editorial.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;500;700&family=Caveat:wght@500;700&display=swap" />
+  <link rel="stylesheet" href="/site.css" />
   <script src="/hello.js" defer></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -22,23 +24,20 @@
 
 <body class="page-notfound">
 
-  <nav aria-label="Main navigation" class="nav-chooser">
-    <div class="nav-inner">
-      <a href="/" class="nav-logo">Akshat Kharbanda<small>The Business Backpacker</small></a>
+  <header class="nav">
+    <div class="container nav-in">
+      <a class="wordmark" href="/">Akshat Kharbanda <span>The Business Backpacker</span></a>
     </div>
-  </nav>
+  </header>
 
-  <main class="page" id="main-content" aria-label="Page not found">
+  <main id="main-content" aria-label="Page not found">
     <div class="container notfound">
-      
-      <h1 class="page-title">You've wandered off the map. Very on‑brand</h1>
+      <h1>You've wandered off the map. Very on&#8209;brand</h1>
       <svg class="notfound-route" viewBox="0 0 160 50" aria-hidden="true" focusable="false"><use href="/public/images/field-marks.svg#route" /></svg>
-      <div class="hero-actions">
-        <a href="/" class="btn btn-primary">Back to the start</a>
-        <span class="cta-secondary">
-          <a href="/tools/adoption-scorecard" class="btn btn-secondary" onclick="if(typeof va==='function'){va('event',{name:'tool_entry_click',data:{source:'not_found',tool:'adoption_scorecard'}})}">Take the AI scorecard</a>
-          <span class="cta-micro">3 questions, free, no email</span>
-        </span>
+      <div class="actions">
+        <a href="/" class="btn">Back to the start</a>
+        <a href="/tools/adoption-scorecard" class="text-link" onclick="if(typeof va==='function'){va('event',{name:'tool_entry_click',data:{source:'not_found',tool:'adoption_scorecard'}})}">Take the AI scorecard</a>
+        <span class="cta-micro">3 questions, free, no email</span>
       </div>
     </div>
   </main>

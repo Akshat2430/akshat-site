@@ -36,12 +36,18 @@
   </script>
   <!--/BUILD:person-jsonld-->
 
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="editorial.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;500;700&family=Caveat:wght@500;700&display=swap" />
+  <link rel="stylesheet" href="site.css" />
   <script>document.documentElement.classList.add('js');</script>
   <script src="nav.js" defer></script>
   <script src="hello.js" defer></script>
   <script src="public/js/hero-motion.js" defer></script>
+  <script src="public/vendor/gsap.min.js" defer></script>
+  <script src="public/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="public/vendor/SplitText.min.js" defer></script>
+  <script src="public/vendor/lenis.min.js" defer></script>
   <script src="public/js/motion.js" defer></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -54,84 +60,73 @@
   <!--/BUILD:page-jsonld-->
 </head>
 
-<body class="home page-chooser page-home">
-  <!--BUILD:nav--><a href="#main-content" class="skip-link">Skip to content</a><nav aria-label="Main navigation">
-        <div class="nav-inner">
-          <a href="./" class="nav-logo">Akshat Kharbanda<small>The Business Backpacker</small></a>
-          <ul class="nav-links">
-            <li><a href="./work"  class="">Work</a></li><li><a href="./speaking"  class="">Speaking</a></li><li><a href="./about"  class="">About</a></li>
-            <li><a href="./#contact" class="nav-talk" onclick="if(typeof va==='function'){va('event',{name:'cta_click',data:{cta:'primary',section:'nav'}})}">Book a call</a></li>
-          </ul>
-          <button class="nav-mobile-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu" onclick="toggleMobileMenu()">
-            <span></span><span></span><span></span>
-          </button>
+<body class="page-home">
+  <!--BUILD:nav--><a class="skip" href="#main-content">Skip to content</a>
+      <header class="nav">
+        <div class="container nav-in">
+          <a class="wordmark" href="./">Akshat Kharbanda <span>The Business Backpacker</span></a>
+          <nav class="nav-links" aria-label="Main navigation">
+            <a href="./work">Work</a>
+            <a href="./speaking">Speaking</a>
+            <a href="./about">About</a>
+            <a class="btn btn-sm nav-talk" href="./#contact" onclick="if(typeof va==='function'){va('event',{name:'cta_click',data:{cta:'primary',section:'nav'}})}">Book a call</a>
+          </nav>
         </div>
-        <div class="nav-mobile-menu" id="mobileMenu">
-          <a href="./work"  class="">Work</a><a href="./speaking"  class="">Speaking</a><a href="./about"  class="">About</a>
-          <a href="./#contact" class="nav-talk" onclick="if(typeof va==='function'){va('event',{name:'cta_click',data:{cta:'primary',section:'nav'}})}">Book a call</a>
-        </div>
-      </nav><!--/BUILD:nav-->
+      </header><!--/BUILD:nav-->
 
-  <main id="main-content" class="page">
-    <div class="container chooser-wrap">
-
-      <div class="chooser-intro">
-        
-        <div class="chooser-hero-row">
-          <div>
-            <h1 class="chooser-headline page-title">I build the system behind your biggest global bet</h1>
-            <p class="chooser-headline-note">(and share what I learn along the way.)</p>
-            <p class="home-cta"><a class="btn btn-primary" href="https://cal.com/akshatkharbanda/strategy-call" target="_blank" rel="noopener" onclick="if(typeof va==='function'){va('event',{name:'cta_click',data:{cta:'primary',section:'home_hero'}})}">Book a call</a></p>
-            <!--BUILD:obsessions-->
-            <div class="obsession" data-obsession>
-              <p class="obsession-now"><span class="obsession-label">Currently obsessed with:</span>
-                <span class="obsession-item" data-obsession-item><span class="obsession-emoji" aria-hidden="true">📺</span><span class="visually-hidden">Show: </span><span class="obsession-title">The Mentalist</span></span></p>
-            </div>
-            <script type="application/json" id="obsession-data">[{"key":"show","emoji":"📺","noun":"Show","items":[{"title":"The Mentalist"},{"title":"Dexter"},{"title":"The Sopranos"},{"title":"Modern Family"},{"title":"Better Call Saul"},{"title":"Suits"},{"title":"The Haunting of Hill House"}]},{"key":"book","emoji":"📚","noun":"Book","items":[{"title":"Alchemy","by":"Rory Sutherland"},{"title":"Before the Coffee Gets Cold","by":"Toshikazu Kawaguchi"},{"title":"A Man Called Ove","by":"Fredrik Backman"},{"title":"Contagious","by":"Jonah Berger"},{"title":"The Midnight Library","by":"Matt Haig"},{"title":"Beyond Belief","by":"Nir Eyal"},{"title":"The Vegetarian","by":"Han Kang"},{"title":"Zero to Scale","by":"Arindam Paul"}]},{"key":"song","emoji":"🎧","noun":"Song","items":[{"title":"505","by":"Arctic Monkeys"},{"title":"Meet Me Halfway","by":"Black Eyed Peas"},{"title":"Instant Crush","by":"Daft Punk"},{"title":"Let It Happen","by":"Tame Impala"},{"title":"Mayonaka no Door (Stay With Me)","by":"Miki Matsubara"},{"title":"All the Stars","by":"Kendrick Lamar & SZA"},{"title":"Pompeii","by":"Bastille"},{"title":"Riptide","by":"Vance Joy"}]}]</script>
-            <!--/BUILD:obsessions-->
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-in">
+        <div class="hero-copy">
+          <h1 id="hero-title">I build the system behind your biggest global bet</h1>
+          <p class="lead">(and share what I learn along the way.)</p>
+          <p class="actions"><a class="btn" href="https://cal.com/akshatkharbanda/strategy-call" target="_blank" rel="noopener" onclick="if(typeof va==='function'){va('event',{name:'cta_click',data:{cta:'primary',section:'home_hero'}})}">Book a call</a></p>
+          <!--BUILD:obsessions-->
+          <div class="obsession" data-obsession>
+            <p class="obsession-label">Currently obsessed with</p>
+            <span class="obsession-item" data-obsession-item><span class="obsession-emoji" aria-hidden="true">📺</span><span class="visually-hidden">Show: </span><span class="obsession-title">The Mentalist</span></span>
           </div>
-          <aside class="hero-art" aria-label="Akshat Intelligence. Ideas fuelled by coffee and curiosity.">
-            <p class="signature"><span class="visually-hidden">Akshat Intelligence, not artificial intelligence.</span><span aria-hidden="true"><s>Artificial</s> <em>Akshat</em></span><span aria-hidden="true">Intelligence.</span></p>
-            <!-- Live portrait: hero-motion.js prints the photo as a two-tone dither on a canvas;
-                 the cursor (or a tap) develops the real photo. Without JS the photo shows as is. -->
-            <figure class="portrait" data-portrait>
-              <picture>
-                <source srcset="public/images/akshat-coffee.webp" type="image/webp" />
-                <img class="portrait-img" src="public/images/akshat-coffee.jpg" alt="Akshat Kharbanda smiling, holding a cup of coffee" width="960" height="1200" fetchpriority="high" />
-              </picture>
-            </figure>
-            <!-- The coffee drawing from field-marks.svg#coffee, inlined so steam, glass and drink can move. -->
-            <svg class="coffee-art" viewBox="0 0 400 360" fill="none" aria-hidden="true" data-live-cup>
+          <script type="application/json" id="obsession-data">[{"key":"show","emoji":"📺","noun":"Show","items":[{"title":"The Mentalist"},{"title":"Dexter"},{"title":"The Sopranos"},{"title":"Modern Family"},{"title":"Better Call Saul"},{"title":"Suits"},{"title":"The Haunting of Hill House"}]},{"key":"book","emoji":"📚","noun":"Book","items":[{"title":"Alchemy","by":"Rory Sutherland"},{"title":"Before the Coffee Gets Cold","by":"Toshikazu Kawaguchi"},{"title":"A Man Called Ove","by":"Fredrik Backman"},{"title":"Contagious","by":"Jonah Berger"},{"title":"The Midnight Library","by":"Matt Haig"},{"title":"Beyond Belief","by":"Nir Eyal"},{"title":"The Vegetarian","by":"Han Kang"},{"title":"Zero to Scale","by":"Arindam Paul"}]},{"key":"song","emoji":"🎧","noun":"Song","items":[{"title":"505","by":"Arctic Monkeys"},{"title":"Meet Me Halfway","by":"Black Eyed Peas"},{"title":"Instant Crush","by":"Daft Punk"},{"title":"Let It Happen","by":"Tame Impala"},{"title":"Mayonaka no Door (Stay With Me)","by":"Miki Matsubara"},{"title":"All the Stars","by":"Kendrick Lamar & SZA"},{"title":"Pompeii","by":"Bastille"},{"title":"Riptide","by":"Vance Joy"}]}]</script>
+          <!--/BUILD:obsessions-->
+        </div>
+        <div class="hero-art">
+          <p class="signature"><span class="visually-hidden">Akshat Intelligence, not artificial intelligence.</span><span aria-hidden="true"><s>Artificial</s> <span class="sig-hand">Akshat</span></span> <span aria-hidden="true">Intelligence.</span></p>
+          <figure class="portrait" data-portrait>
+            <picture>
+              <source srcset="public/images/akshat-coffee.webp" type="image/webp" />
+              <img class="portrait-img" src="public/images/akshat-coffee.jpg" alt="Akshat Kharbanda smiling, holding a cup of coffee" width="960" height="1200" fetchpriority="high" />
+            </picture>
+          </figure>
+          <svg class="coffee-art" viewBox="0 0 400 360" fill="none" aria-hidden="true" data-live-cup>
               <defs><clipPath id="cup-inside"><ellipse cx="206" cy="101" rx="83" ry="16" /><path d="m124 104 23 147c5 23 114 25 121-2l20-145z" /></clipPath></defs>
-              <circle cx="205" cy="167" r="125" fill="#E0A43C" />
-              <g stroke="#1F3A2B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-                <path stroke="#E0A43C" d="m94 75-19-12m11 40-27-1m39 26-20 12" />
+              <circle cx="205" cy="167" r="125" style="fill:var(--color-marigold)" />
+              <g style="stroke:var(--color-green)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                <path style="stroke:var(--color-marigold)" d="m94 75-19-12m11 40-27-1m39 26-20 12" />
                 <path stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 7" d="M39 195c-54 63 51 128 65 89 11-32-58-4-36 49" />
                 <g class="cup-tilt">
                   <g class="cup-steam" stroke="currentColor"><path d="M165 69c-18-18 16-24 4-43" /><path d="M201 61c-15-18 16-26 5-46" /><path d="M235 71c-11-13 15-23 8-35" /></g>
-                  <path fill="#DDE5DA" d="m122 102 25 149c5 23 114 25 121-2l22-147" />
-                  <ellipse cx="206" cy="101" rx="84" ry="17" fill="#DDE5DA" />
+                  <path style="fill:var(--color-pale)" d="m122 102 25 149c5 23 114 25 121-2l22-147" />
+                  <ellipse cx="206" cy="101" rx="84" ry="17" style="fill:var(--color-pale)" />
                   <g clip-path="url(#cup-inside)"><g class="cup-drink"><path d="M100 112c38 15 132 15 210-1" /><path class="cup-drink-mid" d="M144 145c40 13 79 13 133 0" /></g></g>
                   <path d="M159 215c13-31 56-32 75-5" />
-                  <path fill="#DDE5DA" d="M369 345c-30-37-35-58-54-73-10-9-31-16-45-20l-29-14c-18-9-29 8-14 20l28 18-56-14-35-29c-10-9-23 0-18 12l23 30-37-28-24-35c-9-12-24-3-17 11l18 38c13 18 29 36 47 47 20 12 60 8 83 16l28 28" />
+                  <path style="fill:var(--color-pale)" d="M369 345c-30-37-35-58-54-73-10-9-31-16-45-20l-29-14c-18-9-29 8-14 20l28 18-56-14-35-29c-10-9-23 0-18 12l23 30-37-28-24-35c-9-12-24-3-17 11l18 38c13 18 29 36 47 47 20 12 60 8 83 16l28 28" />
                   <path d="m164 234-8-27c-4-14-22-10-20 4l6 35M257 278l-27 5M316 293l17 24" />
                 </g>
               </g>
             </svg>
-            <p class="hand-note">Serious about the work.<br>A little less about myself.</p>
-          </aside>
+          <p class="hand-note">Serious about the work.<br>A little less about myself.</p>
+          
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="container home-body">
-
-      <!-- Proof band: the org-chart doodle, which acts out what I do (the bet with no owner, then me,
-           then your team), beside where I've worked (static logo wall, hover stamp only). -->
-      <div class="proof-band">
+    <!-- Proof band: the org-chart doodle acts out what I do (the bet with no owner, then me, then
+         your team), beside where I've worked. Pale paper, like the contact band. -->
+    <section class="proof band-light" aria-labelledby="logo-wall-title">
+      <div class="container proof-in">
         <div class="proof-doodle">
-          <p class="logo-wall-label">Every big bet needs an owner</p>
-        <figure class="hero-doodle stall-doodle" data-state="gap">
+          <p class="label">Every big bet needs an owner</p>
+          <figure class="hero-doodle stall-doodle" data-state="gap">
           <svg viewBox="0 0 440 340" focusable="false" aria-hidden="true">
             <g class="d-ink">
               <path d="M171 31 L270 30 L271 75 L170 76 Z" />
@@ -165,8 +160,8 @@
           </svg>
         </figure>
         </div>
-        <section class="logo-wall" aria-labelledby="logo-wall-title">
-          <h2 id="logo-wall-title" class="logo-wall-label">Across classrooms &amp; boardrooms</h2>
+        <div class="proof-logos">
+          <h2 class="label" id="logo-wall-title">Across classrooms &amp; boardrooms</h2>
           <ul class="logo-wall-list">
             <li class="is-emblem"><img src="public/images/bits-pilani.png" alt="BITS Pilani" loading="lazy" /></li>
             <li><img src="public/images/insead.png" alt="INSEAD" loading="lazy" /></li>
@@ -181,95 +176,99 @@
             <li class="is-emblem"><img src="public/images/levelup-labs.png" alt="LevelUp Labs" loading="lazy" /></li>
             <li class="is-wordmark"><img src="public/images/viacom.png" alt="Viacom" loading="lazy" /></li>
           </ul>
-        </section>
-        <!-- Doodle: every team has a box except the bet. Clicking it acts out the method
-             (? → Akshat → Your team → next bet). Script at the bottom of the page. -->
+        </div>
       </div>
+    </section>
 
-      <!-- Where work gets stuck, problem first. One drawing does the explaining; a few words do the rest. -->
-      <section class="bets-section" aria-labelledby="bets-title">
+    <!-- Where work gets stuck: three problems, each with its drawing. motion.js pins these and
+         slides them sideways on wide screens; without it they stack. -->
+    <section class="bets" aria-labelledby="bets-title">
+      <div class="container">
         <h2 id="bets-title" class="visually-hidden">Where work gets stuck</h2>
-        
-        <ol class="bet-cards">
-          <li class="bet-card">
-            <svg class="bet-art" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
-              <path d="M106 16 L214 17 L213 166 C 213 180, 200 186, 186 183 L 107 185 Z" />
-              <path d="M141 9 L179 9 L181 24 L139 24 Z" />
-              <path d="M124 42 L150 42 M156 42 L192 42 M124 62 L168 62 M124 82 L142 82 M148 82 L196 82 M124 102 L160 102 M166 102 L186 102 M124 122 L176 122 M124 142 L150 142 M156 142 L198 142 M124 162 L170 162" />
-              <ellipse class="acc" cx="160" cy="102" rx="54" ry="14" transform="rotate(-2 160 102)" />
-              <path class="acc" d="M66 58 C 84 58, 96 50, 104 38 M96 36 L105 37 L103 46" />
-              <text x="14" y="76">wish list</text>
-              <path class="acc" d="M262 140 C 252 120, 238 108, 220 104 M229 99 L219 104 L227 111" />
-              <text x="232" y="166">worth it</text>
-            </svg>
-            <p class="bet-aka">your CEO calls it <strong>AI Transformation</strong></p>
-            <h3>Too many ideas</h3>
-            <p>I find the two or three worth real money.</p>
-            <a class="bet-proof" href="work/ai-roadmap-that-pays-back">29 use cases sized in 30 working days</a>
-          </li>
-          <li class="bet-card">
-            <svg class="bet-art" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
-              <path class="acc" d="M18 72 C 18 62, 30 64, 160 62 C 290 60, 302 62, 302 72" />
-              <text x="118" y="50">rolled out</text>
-              <rect class="lit" x="20" y="90" width="48" height="32" rx="3" />
-              <path d="M14 128 L74 128 M78 128 L132 128 M136 128 L190 128 M194 128 L248 128 M252 128 L310 128" />
-              <rect x="78" y="90" width="48" height="32" rx="3" />
-              <rect x="136" y="90" width="48" height="32" rx="3" />
-              <rect x="194" y="90" width="48" height="32" rx="3" />
-              <rect x="252" y="90" width="48" height="32" rx="3" />
-              <text class="zz" x="92" y="113">zz</text><text class="zz" x="150" y="113">zz</text><text class="zz" x="208" y="113">zz</text><text class="zz" x="266" y="113">zz</text>
-              <path class="acc" d="M30 84 L26 76 M44 82 L44 72 M58 84 L62 76" />
-              <path class="acc" d="M92 172 C 70 172, 50 160, 46 136 M40 144 L46 134 L53 143" />
-              <text x="98" y="180">actually used</text>
-            </svg>
-            <p class="bet-aka">your CHRO calls it <strong>AI Adoption</strong></p>
-            <h3>Launched. Then ignored.</h3>
-            <p>I stay until people use it.</p>
-            <a class="bet-proof" href="work/scale-ai-across-30-countries">&gt;80% of 1,500 people using it monthly</a>
-          </li>
-          <li class="bet-card">
-            <svg class="bet-art" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
-              <circle cx="62" cy="142" r="28" />
-              <circle class="dot" cx="53" cy="138" r="2.4" /><circle class="dot" cx="71" cy="138" r="2.4" />
-              <path d="M53 151 Q 62 157 71 151" />
-              <circle cx="80" cy="106" r="3" /><circle cx="90" cy="94" r="5" />
-              <ellipse cx="112" cy="58" rx="64" ry="30" />
-              <rect x="72" y="51" width="18" height="13" rx="2" /><rect x="102" y="51" width="18" height="13" rx="2" /><rect x="132" y="51" width="18" height="13" rx="2" />
-              <path d="M90 57 L102 57 M120 57 L132 57" />
-              <path class="acc" d="M182 52 C 206 52, 220 66, 222 94 M214 86 L222 96 L230 86" />
-              <rect class="lit" x="186" y="112" width="34" height="24" rx="3" /><rect class="lit" x="232" y="112" width="34" height="24" rx="3" /><rect class="lit" x="278" y="112" width="34" height="24" rx="3" />
-              <path d="M220 124 L232 124 M266 124 L278 124 M182 150 L316 150" />
-              <text x="16" y="194">one head</text>
-              <text x="206" y="182">team runs it</text>
-            </svg>
-            <p class="bet-aka">your COO calls it <strong>AI Delivery</strong></p>
-            <h3>It all lives in one head</h3>
-            <p>I turn it into a system your team runs.</p>
-            <a class="bet-proof" href="work/build-a-media-tech-business">10+ tools built, 1M to ~2M subscribers</a>
-          </li>
-        </ol>
-      </section>
+        <div class="bets-pin">
+          <ol class="bet-cards bets-track">
+            <li class="bet-card bet-panel">
+              <svg class="bet-art art-list" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+                <path class="ink" d="M106 16 L214 17 L213 166 C 213 180, 200 186, 186 183 L 107 185 Z" />
+                <path class="ink" d="M141 9 L179 9 L181 24 L139 24 Z" />
+                <path class="item" d="M124 42 L150 42 M156 42 L192 42" /><path class="item" d="M124 62 L168 62" /><path class="item" d="M124 82 L142 82 M148 82 L196 82" /><path class="item keep" d="M124 102 L160 102 M166 102 L186 102" /><path class="item" d="M124 122 L176 122" /><path class="item" d="M124 142 L150 142 M156 142 L198 142" /><path class="item" d="M124 162 L170 162" />
+                <path class="strike acc" d="M118 45 L200 39" /><path class="strike acc" d="M118 65 L176 59" /><path class="strike acc" d="M118 85 L202 79" /><path class="strike acc" d="M118 125 L184 119" /><path class="strike acc" d="M118 145 L204 139" /><path class="strike acc" d="M118 165 L178 159" />
+                <ellipse class="circle acc" cx="160" cy="102" rx="54" ry="14" transform="rotate(-2 160 102)" />
+                <path class="note-line acc" d="M66 58 C 84 58, 96 50, 104 38 M96 36 L105 37 L103 46" />
+                <text class="note" x="14" y="76">wish list</text>
+                <path class="note-line acc" d="M262 140 C 252 120, 238 108, 220 104 M229 99 L219 104 L227 111" />
+                <text class="note" x="232" y="166">worth it</text>
+              </svg>
+              <div class="bet-text">
+                <h3>Too many ideas</h3>
+                <p class="bet-aka">your CEO calls it <strong>AI Transformation</strong></p>
+                <p>I find the two or three worth real money.</p>
+                <a class="bet-proof" href="work/ai-roadmap-that-pays-back">29 use cases sized in 30 working days</a>
+              </div>
+            </li>
+            <li class="bet-card bet-panel">
+              <svg class="bet-art art-seats" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+                <path class="bracket acc" d="M18 72 C 18 62, 30 64, 160 62 C 290 60, 302 62, 302 72" />
+                <text class="note" x="118" y="50">rolled out</text>
+                <path class="ink" d="M14 128 L74 128 M78 128 L132 128 M136 128 L190 128 M194 128 L248 128 M252 128 L310 128" />
+                <rect class="glow keep" x="20" y="90" width="48" height="32" rx="3" /><rect class="glow" x="78" y="90" width="48" height="32" rx="3" /><rect class="glow" x="136" y="90" width="48" height="32" rx="3" /><rect class="glow" x="194" y="90" width="48" height="32" rx="3" /><rect class="glow" x="252" y="90" width="48" height="32" rx="3" />
+                <rect class="ink" x="20" y="90" width="48" height="32" rx="3" /><rect class="ink" x="78" y="90" width="48" height="32" rx="3" /><rect class="ink" x="136" y="90" width="48" height="32" rx="3" /><rect class="ink" x="194" y="90" width="48" height="32" rx="3" /><rect class="ink" x="252" y="90" width="48" height="32" rx="3" />
+                <text class="zz" x="92" y="113">zz</text><text class="zz" x="150" y="113">zz</text><text class="zz" x="208" y="113">zz</text><text class="zz" x="266" y="113">zz</text>
+                <path class="spark acc" d="M30 84 L26 76 M44 82 L44 72 M58 84 L62 76" />
+                <path class="note-line acc" d="M92 172 C 70 172, 50 160, 46 136 M40 144 L46 134 L53 143" />
+                <text class="note" x="98" y="180">actually used</text>
+              </svg>
+              <div class="bet-text">
+                <h3>Launched, then ignored</h3>
+                <p class="bet-aka">your CHRO calls it <strong>AI Adoption</strong></p>
+                <p>I stay until people use it.</p>
+                <a class="bet-proof" href="work/scale-ai-across-30-countries">&gt;80% of 1,500 people using it monthly</a>
+              </div>
+            </li>
+            <li class="bet-card bet-panel">
+              <svg class="bet-art art-head" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+                <g class="head"><circle class="ink" cx="62" cy="142" r="28" /><circle class="dot" cx="53" cy="138" r="2.4" /><circle class="dot" cx="71" cy="138" r="2.4" /><path class="ink" d="M53 151 Q 62 157 71 151" /></g>
+                <circle class="ink puff" cx="80" cy="106" r="3" /><circle class="ink puff" cx="90" cy="94" r="5" />
+                <ellipse class="ink bubble" cx="112" cy="58" rx="64" ry="30" />
+                <g class="idea"><rect class="ink" x="72" y="51" width="18" height="13" rx="2" /><rect class="ink" x="102" y="51" width="18" height="13" rx="2" /><rect class="ink" x="132" y="51" width="18" height="13" rx="2" /><path class="ink" d="M90 57 L102 57 M120 57 L132 57" /></g>
+                <path class="flow acc" d="M182 52 C 206 52, 220 66, 222 94 M214 86 L222 96 L230 86" />
+                <rect class="lit team" x="186" y="112" width="34" height="24" rx="3" /><rect class="lit team" x="232" y="112" width="34" height="24" rx="3" /><rect class="lit team" x="278" y="112" width="34" height="24" rx="3" />
+                <path class="ink" d="M220 124 L232 124 M266 124 L278 124 M182 150 L316 150" />
+                <text class="note" x="16" y="194">one head</text>
+                <text class="note" x="206" y="182">team runs it</text>
+              </svg>
+              <div class="bet-text">
+                <h3>It all lives in one head</h3>
+                <p class="bet-aka">your COO calls it <strong>AI Delivery</strong></p>
+                <p>I turn it into a system your team runs.</p>
+                <a class="bet-proof" href="work/build-a-media-tech-business">10+ tools built, 1M to ~2M subscribers</a>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
 
-      <!-- BETS I GOT WRONG: pratfall. Hidden entirely when data/site.js has none -->
-      <!--BUILD:pratfalls--><!--/BUILD:pratfalls-->
+    <!-- BETS I GOT WRONG: pratfall. Hidden entirely when data/site.js has none -->
+    <!--BUILD:pratfalls--><!--/BUILD:pratfalls-->
 
-      <!-- CONTACT: the peak and the end -->
-      <section id="contact" class="cta-block cta-letter">
-        <img class="cta-face" src="public/images/akshat-face.jpg" alt="Akshat Kharbanda" width="84" height="84" loading="lazy" />
-        <h2 class="cta-title">Got a bet with <span class="cta-mark">no owner?<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 C 50 2, 110 3, 197 6 M20 11 C 80 7, 140 8, 180 9" /></svg></span></h2>
-        <p class="cta-sub">Bring the half-formed version. You'll leave the call with a clearer next step, whether or not we work together.</p>
-        <!--BUILD:capacity-->
-        <p class="capacity-line">I take on 3 new bets a quarter. <strong>1 open</strong> for Q1 2027.</p>
-        <!--/BUILD:capacity-->
-        <p class="contact-direct"><a class="btn btn-primary" href="https://cal.com/akshatkharbanda/strategy-call" target="_blank" rel="noopener" onclick="if(typeof va==='function'){va('event',{name:'consultation_click',data:{source:'home_contact'}})}">Book a call</a></p>
-        <p class="cta-fallback">Prefer email? <a href="mailto:workwithakshatkharbanda@gmail.com" onclick="if(typeof va==='function'){va('event',{name:'mailto_click',data:{location:'home_contact'}})}">workwithakshatkharbanda@gmail.com</a></p>
-        <svg class="cta-route" viewBox="0 0 160 50" aria-hidden="true"><use href="public/images/field-marks.svg#route" /></svg>
-      </section>
+    <!-- CONTACT: the peak and the end -->
+    <section id="contact" class="contact band-light" aria-labelledby="contact-title">
+      <div class="container contact-in">
+        <div class="contact-head">
+          <img class="contact-face" src="public/images/akshat-face.jpg" alt="Akshat Kharbanda" width="84" height="84" loading="lazy" />
+          <h2 id="contact-title">Got a bet with <span class="underlined">no owner?<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 C 50 2, 110 3, 197 6 M20 11 C 80 7, 140 8, 180 9" /></svg></span></h2>
+        </div>
+        <p class="contact-sub">Bring the half-formed version. You'll leave the call with a clearer next step, whether or not we work together.</p>
+        <!--BUILD:capacity--><p class="capacity">I take on 3 new bets a quarter. <strong>1 open</strong> for Q1 2027.</p><!--/BUILD:capacity-->
+        <p class="actions"><a class="btn" href="https://cal.com/akshatkharbanda/strategy-call" target="_blank" rel="noopener" onclick="if(typeof va==='function'){va('event',{name:'consultation_click',data:{source:'home_contact'}})}">Book a call</a></p>
+        <p class="contact-fallback">Prefer email? <a href="mailto:workwithakshatkharbanda@gmail.com" onclick="if(typeof va==='function'){va('event',{name:'mailto_click',data:{location:'home_contact'}})}">workwithakshatkharbanda@gmail.com</a></p>
+      </div>
+    </section>
 
-      <div class="signoff">
-        <p>You scrolled all the way down. That's either diligence or procrastination. Either way, I respect it.</p>
-        <!-- A golden retriever, also impressed. Decorative. Tail wags a few times on arrival and on hover. -->
-        <svg class="signoff-dog" viewBox="0 0 200 160" aria-hidden="true" focusable="false">
+    <div class="container signoff">
+      <p>You scrolled all the way down. That's either diligence or procrastination. Either way, I respect it.</p>
+      <svg class="signoff-dog" viewBox="0 0 200 160" aria-hidden="true" focusable="false">
           <path class="dog-ground" d="M18 146 L188 146" />
           <path class="dog-tail" d="M134 120 C 150 116, 162 104, 166 86 C 168 80, 172 82, 171 88 C 171 94, 167 95, 168 100 C 164 106, 160 104, 159 110 C 154 116, 150 114, 148 120 C 143 125, 140 124, 138 128" />
           <path class="dog-fill" d="M62 74 C 54 95, 52 120, 56 141 L 124 141 C 138 140, 141 128, 136 116 C 130 95, 110 80, 90 72 Z" />
@@ -281,22 +280,18 @@
           <ellipse class="dog-dot" cx="36" cy="60" rx="3.6" ry="3" />
           <circle class="dog-dot" cx="61" cy="49" r="2.3" />
         </svg>
-      </div>
-
     </div>
   </main>
-  <!--BUILD:footer--><footer>
-        <div class="footer-inner">
-          <span class="footer-name"><svg class="footer-route" viewBox="0 0 160 50" aria-hidden="true"><use href="./public/images/field-marks.svg#route" /></svg>Akshat Kharbanda &copy; 2026</span>
-          <nav class="footer-pages" aria-label="More pages">
-            <a href="./#contact" class="footer-book" onclick="if(typeof va==='function'){va('event',{name:'cta_click',data:{cta:'primary',section:'footer'}})}">Book a call</a>
-          </nav>
-          <div class="footer-links">
-            <a href="https://linkedin.com/in/akshat-kharbanda" target="_blank">LinkedIn</a>
-            <a href="https://www.instagram.com/thebusinessbackpacker/" target="_blank">Instagram</a>
-            <a href="https://thebusinessbackpacker.substack.com" target="_blank">Substack</a>
+  <!--BUILD:footer--><footer class="footer">
+        <div class="container footer-in">
+          <p class="footer-name">Akshat Kharbanda, 2026</p>
+          <a class="footer-book" href="./#contact" onclick="if(typeof va==='function'){va('event',{name:'cta_click',data:{cta:'primary',section:'footer'}})}">Book a call</a>
+          <nav class="footer-links" aria-label="Elsewhere">
+            <a href="https://linkedin.com/in/akshat-kharbanda" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://www.instagram.com/thebusinessbackpacker/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://thebusinessbackpacker.substack.com" target="_blank" rel="noopener">Substack</a>
             <a href="mailto:workwithakshatkharbanda@gmail.com" onclick="if(typeof va==='function'){va('event',{name:'mailto_click',data:{location:'footer'}})}">Email</a>
-          </div>
+          </nav>
         </div>
       </footer><!--/BUILD:footer-->
 
@@ -388,7 +383,7 @@
         dogIo.observe(dog);
       }
 
-      // Org-chart doodle (beside "Every big bet needs Akshat on it"): plays the method once when it comes into view
+      // Org-chart doodle (in the proof band): plays the method once when it comes into view
       // (? → Akshat → Your team → next bet?), then stops. Clicks step through it.
       // Hover, focus or a click takes over; no autoplay under reduced motion.
       const doodle = document.querySelector('.hero-doodle');
@@ -433,7 +428,9 @@
 
         // Each step 3s apart (about 7s in all). It runs once, and hover, focus or a click stops it (WCAG 2.2.2).
         const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (!still && 'IntersectionObserver' in window) {
+        // On wide screens with motion, motion.js drives the chart from the scroll instead.
+        const scrolled = window.gsap && window.matchMedia('(min-width: 60rem)').matches;
+        if (!still && !scrolled && 'IntersectionObserver' in window) {
           const io = new IntersectionObserver(entries => {
             if (!entries.some(e => e.isIntersecting)) return;
             io.disconnect();
