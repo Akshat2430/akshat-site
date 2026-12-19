@@ -11,9 +11,9 @@ const PERSON_ID = `${SITE}/#person`;
 
 // Bump when the About page content changes. Drives the visible "Last updated"
 // line and ProfilePage dateModified.
-const ABOUT_UPDATED = '2026-12-10';
+const ABOUT_UPDATED = '2026-12-19';
 
-const ONE_LINER = "Akshat Kharbanda (The Business Backpacker) is a GTM and AI strategist based in Gurugram, India. He helps leaders pick the few AI bets worth making, builds the first version, and stays until people use it. INSEAD and BITS Pilani; formerly Novo Nordisk in Bengaluru, Copenhagen and London.";
+const ONE_LINER = "Akshat Kharbanda (The Business Backpacker) is a product marketer and AI strategist based in Gurugram, India. He helps leaders pick the few AI bets worth making, builds the first version, and stays until people use it. INSEAD and BITS Pilani; formerly Novo Nordisk in Bengaluru, Copenhagen and London.";
 
 const credential = (name, org, url) => ({
   "@type": "EducationalOccupationalCredential",
@@ -33,9 +33,10 @@ const person = {
   "url": `${SITE}/`,
   "mainEntityOfPage": `${SITE}/about`,
   "image": `${SITE}/public/images/akshat-avatar.jpg`,
-  "jobTitle": "GTM and AI strategist",
+  "jobTitle": "Product marketer and AI strategist",
   "description": ONE_LINER,
   "knowsAbout": [
+    "Product marketing",
     "Go-to-market strategy",
     "AI strategy",
     "AI adoption",
